@@ -1,0 +1,103 @@
+/*
+ * Design tokens copied directly from the Spor2u app's own source
+ * (css/styles.css, read 13 Dec 2026) -- not guessed from screenshots.
+ * If the app's palette/fonts change, re-sync this file from there.
+ */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  src: url('fonts/Inter-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600 800;
+  src: url('fonts/Sora-Variable.woff2') format('woff2');
+}
+
+:root {
+  /* -- app tokens (css/styles.css) -- */
+  --blue: #0B5FFF;
+  --blue-dark: #063FC0;
+  --bg: #F3F6FF;
+  --card: #FFFFFF;
+  --text: #151726;
+  --muted: #6B7280;
+  --border: #E3E8F5;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(11, 95, 255, 0.08);
+  --header-gradient: linear-gradient(135deg, var(--blue), var(--blue-dark));
+
+  /* -- league tag-chip accents (ours, not the app's -- see handover doc,
+     Blake can change these) -- */
+  --league-nba: #F26B1D;
+  --league-nrl: #1FA35C;
+  --league-afl: #D7263D;
+  --league-epl: #7B3FE4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, .brand { font-family: 'Sora', sans-serif; }
+
+.league-chip {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #fff;
+}
+.league-chip.nba { background: var(--league-nba); }
+.league-chip.nrl { background: var(--league-nrl); }
+.league-chip.afl { background: var(--league-afl); }
+.league-chip.epl { background: var(--league-epl); }
+
+/* The "mini Predict screen" callout -- lifted from the app's own
+   .picks-card component (index.html / css/styles.css) so the final
+   slide/frame looks like a real screenshot of the app, not an approximation. */
+.picks-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.picks-card-header {
+  background: var(--header-gradient);
+  color: #fff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.picks-card-logo { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.05rem; }
+.picks-card-tagline { font-size: 0.72rem; opacity: 0.9; }
+.picks-card-body { padding: 18px; }
+.picks-card-cta {
+  background: var(--blue);
+  color: #fff;
+  border-radius: 14px;
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 20px;
+  margin-top: 18px;
+}
+.picks-card-footer {
+  background: #F7F9FF;
+  color: var(--blue-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-align: center;
+  padding: 10px;
+}

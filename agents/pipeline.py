@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from agents import researcher, scout, writer
+from agents import designer, researcher, scout, writer
 from agents.common import DATA_DIR, get_logger, load_json, save_json, today_str
 
 log = get_logger("pipeline")
@@ -16,8 +16,8 @@ log = get_logger("pipeline")
 QUEUE_PATH = DATA_DIR / "queue.json"
 
 STAGES = ["scout", "research", "write", "design", "approve"]
-# Phase C (designer) and D (approver) land in later checkpoints.
-NOT_YET_BUILT = {"design", "approve"}
+# Phase D (approver) lands in a later checkpoint.
+NOT_YET_BUILT = {"approve"}
 
 
 def run(until: str = "approve") -> None:
@@ -59,6 +59,23 @@ def run(until: str = "approve") -> None:
         print(json.dumps(post, indent=2))
 
     if until == "write":
+        return
+
+    from playwright.sync_api import sync_playwright
+
+    live_comps = designer.load_live_comps()
+    date = today_str()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        print(f"\n=== Designer: rendering {len(drafts)} items ===")
+        for slot, post in drafts.items():
+            media_urls = designer.render_item(post, date, page, live_comps)
+            print(f"\n--- {slot}: [{post['league']}] {post['headline']} ---")
+            print(json.dumps(media_urls, indent=2))
+        browser.close()
+
+    if until == "design":
         return
 
     raise NotImplementedError(

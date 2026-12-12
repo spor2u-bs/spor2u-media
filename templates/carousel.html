@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  html, body { margin: 0; padding: 0; }
+  .slide {
+    width: 1080px; height: 1350px; background: var(--bg);
+    display: flex; flex-direction: column;
+  }
+  .header-bar {
+    background: var(--header-gradient); color: #fff;
+    padding: 36px 48px 28px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wordmark { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 34px; }
+  .body-area { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 56px; }
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 56px 48px; }
+  .slide-title { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.15; color: var(--text); margin: 0 0 24px 0; }
+  .slide-body { font-size: 30px; line-height: 1.45; color: var(--text); margin: 0 0 32px 0; }
+  .stat-block { background: #F7F9FF; border-radius: 16px; padding: 28px 32px; text-align: center; }
+  .stat-value { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 72px; color: var(--blue-dark); line-height: 1; }
+  .footer-bar { padding: 24px 56px 40px 56px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-text { color: var(--muted); font-weight: 600; font-size: 20px; }
+
+  .predict-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .predict-card-outer { width: 860px; }
+  .predict-cta-headline { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 40px; margin: 0 0 16px 0; color: var(--text); }
+  .predict-cta-subtext { font-size: 26px; color: var(--muted); margin: 0 0 24px 0; }
+  .predict-cta-button { font-size: 30px; }
+</style>
+</head>
+<body>
+{% if is_cta %}
+  <div class="slide">
+    <div class="predict-wrap">
+      <div class="predict-card-outer picks-card">
+        <div class="picks-card-header">
+          <span class="picks-card-logo">&#127942; Spor2u</span>
+          <span class="picks-card-tagline">&middot; Predict. Compete. Win.</span>
+        </div>
+        <div class="picks-card-body">
+          <h2 class="predict-cta-headline">{{ cta_headline }}</h2>
+          <p class="predict-cta-subtext">{{ cta_subtext }}</p>
+          <div class="picks-card-cta predict-cta-button">{{ cta_button_text }}</div>
+        </div>
+        <div class="picks-card-footer">spor2u.app</div>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="slide">
+    <div class="header-bar">
+      <div class="wordmark">&#127942; Spor2u</div>
+      <span class="league-chip {{ league_class }}">{{ league }}</span>
+    </div>
+    <div class="body-area">
+      <div class="card">
+        <h1 class="slide-title">{{ title }}</h1>
+        <p class="slide-body">{{ body }}</p>
+        {% if stat %}
+        <div class="stat-block"><div class="stat-value">{{ stat }}</div></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">{{ slide_num }} / {{ slide_total }}</span>
+      <span class="footer-text">spor2u.app</span>
+    </div>
+  </div>
+{% endif %}
+</body>
+</html>

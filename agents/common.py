@@ -30,6 +30,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 # pacing) by default and only needed if you point GEMINI_MODEL at a model
 # with a tight RPM limit.
 GEMINI_CALL_DELAY_SECONDS = float(os.environ.get("GEMINI_CALL_DELAY_SECONDS", "0"))
+MEDIA_BASE_URL = os.environ.get("MEDIA_BASE_URL", "https://spor2u-bs.github.io/spor2u-media")
 
 logging.basicConfig(
     level=os.environ.get("LOG_LEVEL", "INFO"),

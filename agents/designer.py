@@ -1,0 +1,220 @@
+"""Renders carousel PNG slides + reel MP4s into docs/media/<date>/<item_id>/."""
+
+from __future__ import annotations
+
+import subprocess
+from datetime import timedelta
+from pathlib import Path
+
+import imageio_ffmpeg
+from jinja2 import Environment, FileSystemLoader
+
+from agents.common import (
+    DATA_DIR,
+    DOCS_MEDIA_DIR,
+    MEDIA_BASE_URL,
+    TEMPLATES_DIR,
+    get_logger,
+    load_json,
+    now_sydney,
+)
+
+log = get_logger("designer")
+
+LIVE_COMPS_PATH = DATA_DIR / "live_comps.json"
+DEFAULT_LIVE_COMPS = {"NBA": True, "NRL": False, "AFL": False, "EPL": False}
+
+CAROUSEL_SIZE = (1080, 1350)
+REEL_SIZE = (1080, 1920)
+BEAT_SECONDS = 2.5
+CROSSFADE_SECONDS = 0.3
+
+LEAGUE_CLASS = {"NBA": "nba", "NRL": "nrl", "AFL": "afl", "EPL": "epl"}
+
+FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
+_jinja_env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+
+
+def load_live_comps() -> dict:
+    return load_json(LIVE_COMPS_PATH, DEFAULT_LIVE_COMPS)
+
+
+def build_utm_link(item_id: str, medium: str = "bio") -> str:
+    return f"https://spor2u.app/?utm_source=instagram&utm_medium={medium}&utm_campaign={item_id}"
+
+
+def _cta_button_text(league: str, live_comps: dict) -> str:
+    if live_comps.get(league, False):
+        return "Make your pick → link in bio"
+    return "Coming soon to Spor2u"
+
+
+def _render_html_to_image(template_name: str, context: dict, out_path: Path, size: tuple, page, image_type: str = "png") -> None:
+    html = _jinja_env.get_template(template_name).render(**context)
+    # Write the temp HTML inside templates/, not next to the output PNG --
+    # brand.css and fonts/ are linked with paths relative to the template's
+    # own location, so rendering from anywhere else silently loses all
+    # styling (CSS link 404s quietly; the browser just falls back to
+    # unstyled HTML rather than erroring).
+    tmp_html = TEMPLATES_DIR / f".render_{out_path.stem}.html"
+    tmp_html.write_text(html)
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    page.goto(tmp_html.resolve().as_uri())
+    page.screenshot(path=str(out_path), type=image_type)
+    tmp_html.unlink()
+
+
+def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[Path]:
+    slides = post["slides"]
+    league = post["league"]
+    paths = []
+    for i, slide in enumerate(slides):
+        is_last = i == len(slides) - 1
+        out_path = out_dir / f"slide_{i + 1}.png"
+        if is_last:
+            context = {
+                "is_cta": True,
+                "cta_headline": slide.get("title", ""),
+                "cta_subtext": slide.get("body", ""),
+                "cta_button_text": _cta_button_text(league, live_comps),
+            }
+        else:
+            context = {
+                "is_cta": False,
+                "league": league,
+                "league_class": LEAGUE_CLASS.get(league, ""),
+                "title": slide.get("title", ""),
+                "body": slide.get("body", ""),
+                "stat": slide.get("stat", ""),
+                "slide_num": i + 1,
+                "slide_total": len(slides),
+            }
+        _render_html_to_image("carousel.html", context, out_path, CAROUSEL_SIZE, page)
+        paths.append(out_path)
+    return paths
+
+
+def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tuple[list[Path], Path]:
+    beats = post["beats"]
+    league = post["league"]
+    frame_paths = []
+    for i, beat_text in enumerate(beats):
+        is_last = i == len(beats) - 1
+        out_path = out_dir / f"frame_{i + 1}.png"
+        if is_last:
+            context = {
+                "is_cta": True,
+                "cta_headline": beat_text,
+                "cta_subtext": post.get("story_poll", {}).get("question", ""),
+                "cta_button_text": _cta_button_text(league, live_comps),
+            }
+        else:
+            context = {"is_cta": False, "beat_text": beat_text}
+        _render_html_to_image("reel_frame.html", context, out_path, REEL_SIZE, page)
+        frame_paths.append(out_path)
+
+    cover_path = out_dir / "cover.jpg"
+    _render_html_to_image(
+        "reel_frame.html",
+        {"is_cta": False, "beat_text": post.get("cover_text", beats[0])},
+        cover_path,
+        REEL_SIZE,
+        page,
+        image_type="jpeg",
+    )
+    return frame_paths, cover_path
+
+
+def _zoompan_filter(input_index: int, label: str) -> str:
+    d = int(BEAT_SECONDS * 30)
+    w, h = REEL_SIZE
+    return (
+        f"[{input_index}:v]zoompan=z='min(zoom+0.0008,1.08)':d={d}:"
+        f"s={w}x{h}:fps=30[{label}]"
+    )
+
+
+def stitch_reel(frame_paths: list[Path], out_mp4_path: Path) -> None:
+    n = len(frame_paths)
+    cmd = [FFMPEG_EXE, "-y"]
+    for p in frame_paths:
+        # Deliberately no -loop/-framerate/-t here: zoompan only applies its
+        # single-image zoom idiom (one input frame -> `d` output frames) when
+        # it sees a genuine single-frame input. Looping the image first turns
+        # it into a continuous frame stream, and zoompan then holds `d`
+        # frames *per incoming frame*, compounding forever (a 4-beat reel
+        # came out as 3m14s instead of ~9s before this fix).
+        cmd += ["-i", str(p)]
+    cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+
+    zoompan_parts = [_zoompan_filter(i, f"v{i}") for i in range(n)]
+    xfade_parts = []
+    prev_label = "v0"
+    for i in range(1, n):
+        offset = i * (BEAT_SECONDS - CROSSFADE_SECONDS)
+        out_label = f"vx{i}" if i < n - 1 else "vout"
+        xfade_parts.append(
+            f"[{prev_label}][v{i}]xfade=transition=fade:duration={CROSSFADE_SECONDS}:offset={offset}[{out_label}]"
+        )
+        prev_label = out_label
+
+    filter_complex = ";".join(zoompan_parts + xfade_parts)
+    cmd += [
+        "-filter_complex", filter_complex,
+        "-map", "[vout]", "-map", f"{n}:a",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
+        str(out_mp4_path),
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed: {result.stderr[-4000:]}")
+
+
+def render_item(post: dict, date: str, page, live_comps: dict) -> dict:
+    item_id = post["item_id"]
+    out_dir = DOCS_MEDIA_DIR / date / item_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    media_urls = {}
+    if post["format"] == "carousel":
+        slide_paths = render_carousel(post, out_dir, page, live_comps)
+        media_urls["slides"] = [
+            f"{MEDIA_BASE_URL}/{date}/{item_id}/{p.name}" for p in slide_paths
+        ]
+    else:
+        frame_paths, cover_path = render_reel_frames(post, out_dir, page, live_comps)
+        mp4_path = out_dir / "reel.mp4"
+        stitch_reel(frame_paths, mp4_path)
+        media_urls["video"] = f"{MEDIA_BASE_URL}/{date}/{item_id}/reel.mp4"
+        media_urls["cover"] = f"{MEDIA_BASE_URL}/{date}/{item_id}/{cover_path.name}"
+
+    media_urls["bio_link_url"] = build_utm_link(item_id)
+    log.info("Rendered %s (%s) -> %s", item_id, post["format"], out_dir)
+    return media_urls
+
+
+def cleanup_old_media(posted_ids: set, max_age_days: int = 7, hard_cap_days: int = 30) -> None:
+    if not DOCS_MEDIA_DIR.exists():
+        return
+    cutoff_soft = now_sydney().date() - timedelta(days=max_age_days)
+    cutoff_hard = now_sydney().date() - timedelta(days=hard_cap_days)
+    for date_dir in DOCS_MEDIA_DIR.iterdir():
+        if not date_dir.is_dir():
+            continue
+        try:
+            from datetime import date as _date
+
+            folder_date = _date.fromisoformat(date_dir.name)
+        except ValueError:
+            continue
+        for item_dir in date_dir.iterdir():
+            if not item_dir.is_dir():
+                continue
+            was_posted = item_dir.name in posted_ids
+            if (folder_date < cutoff_soft and was_posted) or folder_date < cutoff_hard:
+                log.info("Cleaning up old media: %s", item_dir)
+                for f in item_dir.iterdir():
+                    f.unlink()
+                item_dir.rmdir()
+        if not any(date_dir.iterdir()):
+            date_dir.rmdir()

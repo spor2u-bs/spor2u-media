@@ -6,7 +6,13 @@ google-genai
 cryptography<=48.0.1
 requests
 feedparser
-playwright
+# Pinned: a newer Playwright's bundled Node driver needs a libc++ symbol
+# (__libcpp_verbose_abort) that macOS 12's Xcode Command Line Tools doesn't
+# ship. 1.47.0's driver works there; pinned for local/CI parity too.
+playwright==1.47.0
+# Static ffmpeg binary via pip -- no system install/Homebrew/sudo needed,
+# same philosophy as Playwright's own `playwright install` browser download.
+imageio-ffmpeg
 jinja2
 python-dotenv
 tzdata
