@@ -97,11 +97,10 @@ def _fixture_result_items(league: str) -> list[dict]:
             return [
                 {
                     "league": league,
-                    "headline": f"{g.get('visitor_team', {}).get('full_name', '?')} @ "
-                    f"{g.get('home_team', {}).get('full_name', '?')}",
+                    "headline": f"{g.get('visitor_team', '?')} @ {g.get('home_team', '?')}",
                     "source": "balldontlie",
                     "url": "",
-                    "published": g.get("date", ""),
+                    "published": g.get("date_sydney", ""),
                 }
                 for g in games
             ]
@@ -111,11 +110,10 @@ def _fixture_result_items(league: str) -> list[dict]:
             return [
                 {
                     "league": league,
-                    "headline": f"{m.get('homeTeam', {}).get('name', '?')} vs "
-                    f"{m.get('awayTeam', {}).get('name', '?')}",
+                    "headline": f"{m.get('home_team', '?')} vs {m.get('away_team', '?')}",
                     "source": "football-data.org",
                     "url": "",
-                    "published": m.get("utcDate", ""),
+                    "published": m.get("date_sydney", ""),
                 }
                 for m in matches
             ]
@@ -137,6 +135,21 @@ def _fixture_result_items(league: str) -> list[dict]:
     except Exception as e:
         log.warning("Could not fetch fixtures/results for %s: %s", league, e)
     return []
+
+
+def _normalize_score(score) -> float:
+    """The scout prompt asks for a single 'score' but the model sometimes
+    returns the per-dimension breakdown (heat/aussie_angle/etc.) as a nested
+    object instead -- coerce either shape down to one float so every
+    downstream sort/compare can assume a plain number."""
+    if isinstance(score, dict):
+        if isinstance(score.get("overall"), (int, float)):
+            return float(score["overall"])
+        numeric_vals = [v for v in score.values() if isinstance(v, (int, float))]
+        return sum(numeric_vals) / len(numeric_vals) if numeric_vals else 0.0
+    if isinstance(score, (int, float)):
+        return float(score)
+    return 0.0
 
 
 def _recent_topics(days: int = RECENT_TOPICS_DAYS) -> list[str]:
@@ -183,6 +196,7 @@ def run() -> list[dict]:
     for i, c in enumerate(candidates):
         c["id"] = f"{date}-{i}"
         c["status"] = "scouted"
+        c["score"] = _normalize_score(c.get("score"))
 
     save_json(QUEUE_PATH, {"date": date, "items": candidates})
     log.info("Scout produced %d candidates for %s", len(candidates), date)

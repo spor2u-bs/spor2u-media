@@ -23,6 +23,7 @@ from agents.common import (
     load_json,
     now_sydney,
     render_prompt,
+    to_sydney_display,
     require_env,
     save_json,
 )
@@ -69,6 +70,26 @@ def _bdl_get(path: str, params: dict | None = None):
     return data
 
 
+def _slim_bdl_game(g: dict) -> dict:
+    """Keep only what a researcher/writer prompt should ever cite -- not
+    balldontlie's dozens of quarter-by-quarter/timeout fields -- and convert
+    the UTC datetime to Sydney time so it never leaks into copy unconverted
+    (this is exactly how a raw "20:00:00.000Z" ended up in a carousel slide)."""
+    return {
+        "date_sydney": to_sydney_display(g.get("datetime") or ""),
+        "home_team": (g.get("home_team") or {}).get("full_name"),
+        "visitor_team": (g.get("visitor_team") or {}).get("full_name"),
+        "home_team_score": g.get("home_team_score"),
+        "visitor_team_score": g.get("visitor_team_score"),
+        "status": g.get("status_state"),
+        "postseason": g.get("postseason"),
+    }
+
+
+def _slim_bdl_games_response(resp: dict | None) -> dict:
+    return {"data": [_slim_bdl_game(g) for g in (resp or {}).get("data", [])]}
+
+
 def fetch_nba() -> dict:
     """Today's and yesterday's games, plus upcoming games in the next 7 days."""
     today = now_sydney().date()
@@ -77,10 +98,14 @@ def fetch_nba() -> dict:
 
     def fetch():
         return {
-            "yesterday_games": _bdl_get("/games", {"dates[]": str(yesterday)}),
-            "today_games": _bdl_get("/games", {"dates[]": str(today)}),
-            "upcoming_games": _bdl_get(
-                "/games", {"start_date": str(today), "end_date": str(in_7_days)}
+            "yesterday_games": _slim_bdl_games_response(
+                _bdl_get("/games", {"dates[]": str(yesterday)})
+            ),
+            "today_games": _slim_bdl_games_response(
+                _bdl_get("/games", {"dates[]": str(today)})
+            ),
+            "upcoming_games": _slim_bdl_games_response(
+                _bdl_get("/games", {"start_date": str(today), "end_date": str(in_7_days)})
             ),
         }
 
@@ -103,6 +128,27 @@ def _fd_get(path: str, params: dict | None = None):
     return resp.json()
 
 
+def _slim_fd_match(m: dict) -> dict:
+    """Drop crests/referees/lastUpdated/etc, convert utcDate to Sydney time,
+    and -- important given the no-betting-language rule -- drop the 'odds'
+    key football-data.org includes by default (just an "activate odds
+    package" message on our tier, but not something a prompt should see)."""
+    full_time = ((m.get("score") or {}).get("fullTime")) or {}
+    return {
+        "date_sydney": to_sydney_display(m.get("utcDate", "")),
+        "home_team": (m.get("homeTeam") or {}).get("name"),
+        "away_team": (m.get("awayTeam") or {}).get("name"),
+        "status": m.get("status"),
+        "matchday": m.get("matchday"),
+        "home_score": full_time.get("home"),
+        "away_score": full_time.get("away"),
+    }
+
+
+def _slim_fd_matches_response(resp: dict | None) -> dict:
+    return {"matches": [_slim_fd_match(m) for m in (resp or {}).get("matches", [])]}
+
+
 def fetch_epl() -> dict:
     today = now_sydney().date()
     in_7_days = today + timedelta(days=7)
@@ -111,13 +157,17 @@ def fetch_epl() -> dict:
         return {
             "standings": _fd_get("/competitions/PL/standings"),
             "scorers": _fd_get("/competitions/PL/scorers"),
-            "recent_matches": _fd_get(
-                "/competitions/PL/matches",
-                {"dateFrom": str(today - timedelta(days=1)), "dateTo": str(today)},
+            "recent_matches": _slim_fd_matches_response(
+                _fd_get(
+                    "/competitions/PL/matches",
+                    {"dateFrom": str(today - timedelta(days=1)), "dateTo": str(today)},
+                )
             ),
-            "upcoming_matches": _fd_get(
-                "/competitions/PL/matches",
-                {"dateFrom": str(today), "dateTo": str(in_7_days)},
+            "upcoming_matches": _slim_fd_matches_response(
+                _fd_get(
+                    "/competitions/PL/matches",
+                    {"dateFrom": str(today), "dateTo": str(in_7_days)},
+                )
             ),
         }
 

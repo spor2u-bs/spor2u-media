@@ -26,6 +26,10 @@ SYDNEY_TZ = ZoneInfo("Australia/Sydney")
 DRY_RUN = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+# Free-tier requests-per-minute caps vary a lot by model; this is 0 (no
+# pacing) by default and only needed if you point GEMINI_MODEL at a model
+# with a tight RPM limit.
+GEMINI_CALL_DELAY_SECONDS = float(os.environ.get("GEMINI_CALL_DELAY_SECONDS", "0"))
 
 logging.basicConfig(
     level=os.environ.get("LOG_LEVEL", "INFO"),
@@ -39,6 +43,23 @@ def get_logger(name: str) -> logging.Logger:
 
 def now_sydney() -> datetime:
     return datetime.now(SYDNEY_TZ)
+
+
+def to_sydney_display(iso_utc_str: str) -> str:
+    """Parse a UTC ISO8601 timestamp (as returned by balldontlie,
+    football-data.org, etc.) into a human-readable Sydney-time string, e.g.
+    "7:00 AM AEDT, Mon 14 Dec". Raw UTC timestamps have leaked into post copy
+    before (e.g. "20:00:00.000Z") because the model was handed them
+    unconverted -- fetchers should convert before building a fact sheet."""
+    if not iso_utc_str:
+        return ""
+    cleaned = iso_utc_str.replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(cleaned)
+    except ValueError:
+        return iso_utc_str
+    sydney_dt = dt.astimezone(SYDNEY_TZ)
+    return sydney_dt.strftime("%-I:%M %p %Z, %a %d %b")
 
 
 def today_str() -> str:
@@ -111,6 +132,8 @@ def call_gemini_json(prompt_text: str, retry: bool = True):
     last_error = None
     text = ""
     for attempt in range(attempts):
+        if GEMINI_CALL_DELAY_SECONDS:
+            time.sleep(GEMINI_CALL_DELAY_SECONDS)
         try:
             response = client.models.generate_content(
                 model=GEMINI_MODEL,
