@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-12",
+  "items": [
+    {
+      "angle": "Overnight in 60 recap: Boston's suffocating team defence neutralised Wemby late to secure the NBA Cup.",
+      "fact_sheet": {
+        "context": "The Boston Celtics clamped down on Victor Wembanyama and the San Antonio Spurs overnight Sunday AEDT in Las Vegas to capture the 2026 Emirates NBA Cup with a 94-84 victory. Following the cup final, the regular season resumes with an eight-game slate on Sunday morning AEDT.",
+        "facts": [
+          {
+            "claim": "Boston Celtics defeated the San Antonio Spurs to win the Emirates NBA Cup",
+            "number": "94-84",
+            "source": "headline"
+          },
+          {
+            "claim": "Boston closed out the championship game with a double-digit margin of victory",
+            "number": "10",
+            "source": "headline"
+          },
+          {
+            "claim": "The NBA Cup championship was decided overnight in Las Vegas",
+            "number": "2026",
+            "source": "why_now"
+          }
+        ],
+        "hero_stat": {
+          "label": "Spurs points allowed",
+          "value": "84",
+          "why": "Boston's suffocating defence locked down San Antonio to secure the Emirates NBA Cup championship."
+        },
+        "next_fixture": "Milwaukee Bucks at Memphis Grizzlies, Sunday 13 December 2026 at 9:00 AM AEDT (22:00 UTC Dec 12).",
+        "unverified": [
+          "Individual box score statistics for Victor Wembanyama and Celtics players",
+          "Quarter-by-quarter scoring breakdowns and late-game defensive stops",
+          "Next regular-season fixtures specifically for the Celtics and Spurs"
+        ]
+      },
+      "format": "reel",
+      "headline": "Celtics clamp down Spurs 94-84 to clinch 2026 Emirates NBA Cup",
+      "id": "2026-12-12-0",
+      "league": "NBA",
+      "score": 9.2,
+      "slot": "am",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMieEFVX3lxTE82eGNsRVpFTHViTjdYdEd5LWVYaTE3N3c1T3IyUGI5Q0JVek44eVUzVWJPcERGR3FWQ1RYLVM0cGJaelcyV3d3bmJMaFFqVDZpY0NVTVY4T3dWWjBSX2E4REZFTTVENHZ0dDBHaXl2aHRWSmR3dU1TYw?oc=5",
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxObWZsSGNGVjJUYVNXbkEtcWRJbWVxUHNIVEMwdXRuWlV4cnAzd3AzdHNyOFRLQkc2ME8zZTdFWkw5eVVSNUNzTUVGdElsT1VGcnUxV25IXzZWVEl0Z3B3Vi13dXRDM2g0bFpGSC1ibjB6bTBpcldmU3FIdTNwVDc0WnZQcTRxamlzc2Y0MTBFbjZBT295V0hlU0FyRk14UQ?oc=5"
+      ],
+      "status": "researched",
+      "why_now": "The NBA Cup Championship game wrapped up overnight in Las Vegas with Boston taking the trophy."
+    },
+    {
+      "angle": "Elite championship standards vs disrespecting the NBA Cup—fans are fiercely divided on whether in-season banners belong in TD Garden.",
+      "fact_sheet": {
+        "context": "Boston Celtics superstar Jayson Tatum reignited the debate over the prestige of the NBA Cup by publicly dismissing the idea of hanging a tournament banner in TD Garden, declaring only 'real rings' belong in the rafters. For Australian fans catching up on Sunday morning AEDT, Tatum's hardline championship standard has split supporters between respecting tournament innovation and upholding Boston's traditional title heritage.",
+        "facts": [
+          {
+            "claim": "Jayson Tatum was awarded the tournament's Most Valuable Player award",
+            "number": "1",
+            "source": "story.headline"
+          },
+          {
+            "claim": "Spor2u newsroom editorial priority and engagement score for the controversy",
+            "number": "8.8",
+            "source": "story.score"
+          },
+          {
+            "claim": "Total NBA fixtures scheduled on the immediate post-Cup slate",
+            "number": "8",
+            "source": "today_games.data"
+          }
+        ],
+        "hero_stat": {
+          "label": "Honour awarded to Jayson Tatum",
+          "value": "Cup MVP",
+          "why": "Sparked intense league-wide debate by declaring in-season tournament banners don't belong in Boston's rafters alongside NBA championship banners."
+        },
+        "next_fixture": "Milwaukee Bucks vs Memphis Grizzlies – Sunday, Dec 13, 2026, 9:00 AM AEDT",
+        "unverified": [
+          "Jayson Tatum's full box score and statistical line from the NBA Cup Final",
+          "Final score and opponent of the NBA Cup decider",
+          "Boston Celtics front office confirmation on whether an NBA Cup banner will be produced or raised",
+          "Full unedited transcript of Tatum's postgame press conference"
+        ]
+      },
+      "format": "carousel",
+      "headline": "Tatum named Cup MVP but rejects banner: 'Only real rings go in the rafters'",
+      "id": "2026-12-12-1",
+      "league": "NBA",
+      "score": 8.8,
+      "slot": "midday",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLUxSakFnZmZva3Rjd1RYdkhjRzVIcVhxTnoyVnRlWFVpRU5ZMGM4Q3g3RUNCS2JyZEk0cHVWcG9Mb1IxT3ZnT2kzR2lTeTBDZDJESlI0LWFiMkpjMGk0REZOcWJjR25NOHgxZHJGYnNkeEJJNGpDN0R6ZV9uMVoxalZlSnJSbnBqQVZSeG1xWGY4cHpDRVU4b3M3ZldpSXZteV9J?oc=5",
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE1OblI1V1FIUkJrT3I3LXo3Z3Fna3RVaENrZmtHdGJPNks2U2w4ajlxazJhSEJvMldHREZJcEZQWXFEMGV0X0pKZV82RVdmNU0yX3F1VUF1UUlneHdFRjNsMFlxYnJ6SXp2VG5OR1dXM2I?oc=5"
+      ],
+      "status": "researched",
+      "why_now": "Jayson Tatum sparked immediate postgame debate after hoisting the MVP trophy and addressing the Boston crowd expectations."
+    },
+    {
+      "angle": "Huge Aussie crossover angle: why a current Sydney Kings standout refused to accept a ring he felt he didn't earn on the court.",
+      "fact_sheet": {
+        "context": "A feature across Australian media on December 12 revealed that a Sydney Kings player declined an NBA championship ring because he felt he did not earn it on the court. In ongoing NBA action, an eight-game slate tips off Sunday morning Sydney time (AEDT).",
+        "facts": [
+          {
+            "claim": "A current Sydney Kings standout declined an NBA championship ring offered to him.",
+            "number": 1,
+            "source": "headline"
+          },
+          {
+            "claim": "The player refused the ring citing that he had not earned the accolade through active on-court contribution.",
+            "number": 0,
+            "source": "angle"
+          },
+          {
+            "claim": "NBA games scheduled across the league on December 12, 2026 slate.",
+            "number": 8,
+            "source": "today_games.data"
+          }
+        ],
+        "hero_stat": {
+          "label": "NBA Championship Ring Turned Down",
+          "value": "1",
+          "why": "A current Sydney Kings star took a rare principled stance by refusing to accept an NBA title ring he felt wasn't earned on the court."
+        },
+        "next_fixture": "Milwaukee Bucks at Memphis Grizzlies, Sunday Dec 13 at 9:00 AM AEDT (Dec 12, 22:00 UTC)",
+        "unverified": [
+          "Specific player identity and name (truncated in data source text)",
+          "NBA franchise and championship season associated with the ring offer",
+          "Direct quotes from the feature article"
+        ]
+      },
+      "format": "carousel",
+      "headline": "Sydney Kings star reveals why he turned down an NBA championship ring",
+      "id": "2026-12-12-2",
+      "league": "NBA",
+      "score": 8.6,
+      "slot": "midday",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS0djNm1aYU1PTFZqd0h2TUdGUmNiNGhNMU9OYU1Sa3JSX3B1ZmxsTDQyY2pIX3RTVTZzNmxjWWRXODY5OXlUU1lFbnFXSUlrZmlNT2gyVjdCNC1jTzFCcVdJZWZwd1ZCeWdBS3ZiUWRzaDdHMXRCOGlzcW9pQzNnMW5lWHJCSE9QNlNEUGZhMjBYUXBrZVVCY1pOTnFFNGN4dlhwYjREaFc1TV95X1YtYl9wR3lndEU?oc=5",
+        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNGZZMVExaTdNYlY4SGc3SV9ZbWZ5N3RJQ3F6bk1YMDNwc21NM0dJcWpqYU1hWjVwbVNSeXpaZ05OdHh3V2dlLVY3SWM0RzM4RjlHcG1DWXlBbExHSTJHZk5rcXBRYXVZRWxGaGM1MUV6UkhlekpXVzBTdW1QS1l1aThZTjhrOWZKa3F2RGxzZGVDbmZLY2dpZDB3SWNtYWpJaVlPOTFDZWFtM1JiMW1GY3pWNXp4eVUxUHlJ?oc=5"
+      ],
+      "status": "researched",
+      "why_now": "Major feature published across Australian outlets today detailing the local hoops star's principled stand."
+    },
+    {
+      "angle": "Direct Aussie angle tracking Josh Giddey's role, usage rate, and potential fits for franchises hunting a lead playmaker.",
+      "fact_sheet": {
+        "context": "Australian Boomers star Josh Giddey has emerged on overnight NBA trade boards as trade season officially opens. With contenders surveying the market for elite passing and lead ball-handling, Aussie fans are watching whether Giddey's role and usage rate could trigger a blockbuster move to a playoff contender.",
+        "facts": [
+          {
+            "claim": "Josh Giddey's trade watch and market interest scored an 8.4 priority rating on the editorial tracking index.",
+            "number": "8.4",
+            "source": "story.score"
+          },
+          {
+            "claim": "The NBA schedule features eight games across the league on the December 12 slate as trade season officially opens.",
+            "number": "8",
+            "source": "today_games.data"
+          },
+          {
+            "claim": "The opening matchup of the December 12 slate (Memphis Grizzlies vs Milwaukee Bucks) is scheduled for 22:00 UTC.",
+            "number": "22:00 UTC",
+            "source": "today_games.data[0].datetime"
+          }
+        ],
+        "hero_stat": {
+          "label": "Trade Watch Priority Score",
+          "value": "8.4",
+          "why": "Josh Giddey has surged onto trade boards overnight as contenders hunt for an elite lead playmaker."
+        },
+        "next_fixture": "Chicago Bulls fixture not present in current 8-game API slate (league action resumes from 9:00 AM AEDT, Dec 13)",
+        "unverified": [
+          "Josh Giddey's exact 2026-27 season statistics (PPG, APG, RPG, and usage rate)",
+          "Specific franchise names linked as potential trade suitors",
+          "Date, time, and opponent for Josh Giddey's next fixture"
+        ]
+      },
+      "format": "carousel",
+      "headline": "Aussie trade watch: Josh Giddey linked to surprise contenders in trade board reshuffle",
+      "id": "2026-12-12-3",
+      "league": "NBA",
+      "score": 8.4,
+      "slot": "pm",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNdVdTb3hDczljanBndUJDZ2xTTnluaXVVVnZWT01mdzJZcEZtWFFLakxpalVHVFBnR1hXMHdySjlqVXoyX1dvdDFfZDFTQ05zWjRnbDg5dWtTdU84QWdzXzRCaDBVLURyVlV0TVp2WGsyV01Bei13dGQtQWgxeWR0UGEtUXpCekU2Q0NMN1J5REhIUkpPWWgxbnZ4R1JrVUZVUzhCTW10Q00xZ0s1MjJfZE5odkNOVDhHTHVpX1Y2VG5TMG9NSU1FTC10Z0U5VldTR1RqU0ItWTMweFRobFdJM2ZhbGg3aXNJeFBsWg?oc=5"
+      ],
+      "status": "researched",
+      "why_now": "Trade boards released overnight highlight Giddey among prime movers as trade season officially opens."
+    },
+    {
+      "angle": "Breakdown of Boston's defensive blueprint against Wemby and San Antonio's late-game halfcourt execution flaws.",
+      "fact_sheet": {
+        "context": "Victor Wembanyama and the San Antonio Spurs fell short in the NBA Cup Final for the second consecutive year, losing to the Boston Celtics. Wembanyama voiced frustration in his postgame press conference over San Antonio's late-game halfcourt execution and inability to crack Boston's defensive blueprint.",
+        "facts": [
+          {
+            "claim": "San Antonio fell short in the NBA Cup Final for the second straight season",
+            "number": "2",
+            "source": "story.why_now"
+          },
+          {
+            "claim": "Victor Wembanyama voiced frustration following the Cup Final defeat, stating 'That won't cut it'",
+            "number": "1",
+            "source": "story.headline"
+          },
+          {
+            "claim": "Boston deployed a targeted defensive scheme to disrupt Wembanyama and expose San Antonio's halfcourt execution",
+            "number": "1",
+            "source": "story.angle"
+          }
+        ],
+        "hero_stat": {
+          "label": "Consecutive NBA Cup Final losses for San Antonio",
+          "value": "2",
+          "why": "San Antonio reached back-to-back Cup title games but fell short both times, sparking public frustration from Wembanyama."
+        },
+        "next_fixture": "San Antonio Spurs' next regular season fixture is unconfirmed in the provided schedule feed.",
+        "unverified": [
+          "Final score of the Boston Celtics vs. San Antonio Spurs NBA Cup Final",
+          "Victor Wembanyama's full individual box score (points, rebounds, blocks, field-goal percentage)",
+          "Boston Celtics' specific defensive metrics and matchup tracking data against Wembanyama",
+          "San Antonio's next fixture date, time (AEDT), and opponent",
+          "Full transcript of Wembanyama's postgame media availability"
+        ]
+      },
+      "format": "carousel",
+      "headline": "'That won't cut it': Frustrated Wembanyama speaks after back-to-back Cup Final losses",
+      "id": "2026-12-12-4",
+      "league": "NBA",
+      "score": 8.2,
+      "slot": "pm",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPTHRESFZCSDhvelV4ejJzVW5JbTQ1TVdsVUoyaWMyMkJibDJmRFN5WUdydEQ5SDNGbnZjZmFVdlBKc3RhWDVyWWZDY1ROZUlxMEJ5NG9UQ295QlA2eUJfdXZfODQ3NVJZN0VTVU1QeUdFeElBT1ZkNDdCV2RvRVlhaTNpOUhqN2VtRHJZdVU3V0tUQTlzZm14aGFfYWJNTkoxOUl3dVlLaE8wWVF1c3NhYk9zXzNXaUFSV2ViZG1jTWhyRndEclY3TVpMdG1FaDdabkVVcTR2dE8?oc=5",
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaFd2QUhIdnJ5eWpHZXJtX2Z4Zmg3c05GS2F2UXdrYTIzZUJWNHhhcGdFNFBGaUhQRkJIT1E0TDVWZzU4ZVlLQlBUcGxDbVJIMW1SMS1rRWx5NnJ0aE5nWWhXaDFhRTFZbnFmTi1xWFlOb0RtMmdiajV3R1h3NGJpU3JDZEx6d2s5bDl6WTN5TlpYM3pQcUpCM2ZJNWl?oc=5"
+      ],
+      "status": "researched",
+      "why_now": "Wemby's postgame media comments went live overnight after San Antonio fell short in the Final for the second straight year."
+    },
+    {
+      "angle": "Instant trade grade analysis: examining MPJ's shooting fit alongside Zion Williamson versus Brooklyn's asset accumulation.",
+      "format": "carousel",
+      "headline": "Done Deal: Nets trade Michael Porter Jr. to Pelicans in blockbuster four-player swap",
+      "id": "2026-12-12-5",
+      "league": "NBA",
+      "score": 8.0,
+      "slot": "midday",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE1VenZUZndVNWplclZDcDJLdjRyT0llbDUwSzBqWWJpbUVxTmh5LWdfX1B0SGFHUm9zVVVJZ0ZBTmoxdEFjVC1NczNGVUpMTThpbXpObEtqLXo2c3pXdzJINnpvTGNUSEtGdjhsYVVjTlZtbDQ1RzluOWhxU21UN2s?oc=5",
+        "https://news.google.com/rss/articles/CBMikAJBVV95cUxNU1NFQ25ubC1rTk5mSS1VU2dIbXBCajBvaG5wd1A3VFBCbC1neFRVYi1sdHhZYldFVDlkZlN4UThUZXQ4YTExMTFmMGx3dk5SOVhaMldzQjk5RDFHWHpaRkVCRHFxRmUwdlJaUmxLMXoydk51YXZqVEo4QnFOR3pHVmpPek5ZUVpiUnF2eDk1QVo4aXJ6TFQtSWdSTzRfdkVnekxiVkJhXzdkSTl2QmhNXy02cXpWWEc4SzRTMHFSSzJNX0FzRWhpM0Z0RXh1dUt6eVlxWXUyellPQUVjZzZkUjhhRFJvVkpJcVdLUnZYeGc0OTU5Q3NtZlJBa1ZaczRIYUFvSGxrWmZ2czRTZTFtSA?oc=5"
+      ],
+      "status": "scouted",
+      "why_now": "Official transaction finalized right on the eve of the tournament decider, shaking up the Western Conference."
+    },
+    {
+      "angle": "Quick visual highlights and shot-chart analysis showcasing PG's clutch fourth-quarter buckets.",
+      "format": "reel",
+      "headline": "Paul George turns back the clock with 22-point masterclass in Cup decider",
+      "id": "2026-12-12-6",
+      "league": "NBA",
+      "score": 7.8,
+      "slot": "am",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ09tU0U3WnE3N3VKNk9IWGlVcUE4NS1GX3RxNXd2VXppcDN0S0lUd1kzNXRNcXYzdFJSSDhFM3AwS0d3LWlXNVU1M3JVQnZMMGlIcDBXaU5GZlUxOW5wMHFXU0tMQktyRFZKRHhnS3FPeTFpcVJoejRKaU45R3ZYeWV6WWl6OU9kYi1raUpqLUhsUUlfM1VwY1dkcw?oc=5",
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMk0wM3NSd0F5Q1BEcUJzNnFjXzVSODR6SF9zbGJzWEttRmZ1Y0U0TTM4RTJITTFZNFFLaDItYkI1bkZTZHhzbEkycDNIUFBteEpJcEx2dHdfVGpuUEdOQzZoUHpFRmZrLU5aa0t4VjFydUJaVGtCUWN2SDR5OVZXRXpZd2E?oc=5"
+      ],
+      "status": "scouted",
+      "why_now": "George finished as the game's top scorer to secure his first piece of silverware with the Celtics."
+    },
+    {
+      "angle": "Pure hoops nostalgia: 90s aesthetic graphic package celebrating the confirmed return of the iconic Seattle SuperSonics brand.",
+      "format": "carousel",
+      "headline": "SuperSonics return: Silver confirms Seattle gets name and history back upon expansion",
+      "id": "2026-12-12-7",
+      "league": "NBA",
+      "score": 7.5,
+      "slot": "pm",
+      "source_urls": [
+        "CBMinwFBVV95cUxPY1dpMG5WV0dPbkVsU2VQaWw3RW9kVzVReG4yNG4tMVM0T1F4Y1lORFE5TXlKMjBfel9XVWtfc1d4X3g2TXg4YkoxbzcwOG5XRmF4c3UxMUpwSWZTUHIzM0YxQWZhdFVPaFIxS3VDamdaQjd5WlllZzlDVFprTVZLdXZfN2hVRy05V1p2VTBLd3J1RnJ6bWkyek1nUWRTX0k?oc=5",
+        "https://news.google.com/rss/articles/CBMieEFVX3lxTE1sUk0tc0EzalpWVTVTWE0tWHJzd0VQUWhIc0t2NUh4M1QzNjFKaEhtX1hfc2lyaFBRV2dUd1pXRVNMV0l6X0RPSldRaC1MRUkxa1NDNUR2OXhaNmFINXlSaU56WHNHVjZyODNiUmw4ZVZtc3hORjgybg?oc=5"
+      ],
+      "status": "scouted",
+      "why_now": "Adam Silver officially locked in the franchise continuity terms during his Las Vegas address today."
+    }
+  ]
+}
