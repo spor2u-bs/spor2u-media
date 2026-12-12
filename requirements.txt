@@ -1,0 +1,12 @@
+google-genai
+# Pinned: cryptography (a transitive dep via google-auth) dropped prebuilt
+# wheels for Intel macOS after 48.0.1, which forces a Rust/OpenSSL source
+# build that fails without extra dev tooling. 48.0.1 still ships a
+# universal2 wheel that covers both Intel and Apple Silicon Macs.
+cryptography<=48.0.1
+requests
+feedparser
+playwright
+jinja2
+python-dotenv
+tzdata
