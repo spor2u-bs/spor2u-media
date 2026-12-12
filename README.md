@@ -11,8 +11,17 @@ where they'll live once built, not what exists today.
 
 ## Local setup
 
+If this repo lives in an iCloud-synced folder (e.g. `~/Desktop`), create the
+venv **outside** that synced tree -- iCloud's "Optimize Mac Storage" can
+silently evict/corrupt a venv's compiled binary files (not your source code,
+just things like `pydantic_core`'s native extension), causing confusing
+import errors. A symlinked `.venv` keeps `source .venv/bin/activate` working
+as normal:
+
 ```bash
-python3 -m venv .venv
+mkdir -p ~/.venvs
+uv venv --python 3.12 ~/.venvs/spor2u-media   # or: python3 -m venv ~/.venvs/spor2u-media
+ln -s ~/.venvs/spor2u-media .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium

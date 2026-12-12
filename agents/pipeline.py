@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from agents import researcher, scout
+from agents import researcher, scout, writer
 from agents.common import DATA_DIR, get_logger, load_json, save_json, today_str
 
 log = get_logger("pipeline")
@@ -16,8 +16,8 @@ log = get_logger("pipeline")
 QUEUE_PATH = DATA_DIR / "queue.json"
 
 STAGES = ["scout", "research", "write", "design", "approve"]
-# Phase B (writer), C (designer) and D (approver) land in later checkpoints.
-NOT_YET_BUILT = {"write", "design", "approve"}
+# Phase C (designer) and D (approver) land in later checkpoints.
+NOT_YET_BUILT = {"design", "approve"}
 
 
 def run(until: str = "approve") -> None:
@@ -50,6 +50,15 @@ def run(until: str = "approve") -> None:
         print(json.dumps(r["fact_sheet"], indent=2))
 
     if until == "research":
+        return
+
+    drafts = writer.select_and_write(researched)
+    print(f"\n=== Writer: {len(drafts)}/3 slots filled ===")
+    for slot, post in drafts.items():
+        print(f"\n--- {slot}: [{post['league']}] {post['headline']} ({post['format']}) ---")
+        print(json.dumps(post, indent=2))
+
+    if until == "write":
         return
 
     raise NotImplementedError(
