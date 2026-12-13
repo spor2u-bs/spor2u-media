@@ -31,6 +31,27 @@
   .predict-cta-button { font-size: 30px; }
 
   .stat-tile-value-lg { font-size: 72px; }
+
+  .list-subtitle { font-size: 26px; color: var(--muted); margin: 0 0 20px 0; }
+  .list-rows { display: flex; flex-direction: column; gap: 10px; }
+  .list-row {
+    display: flex; align-items: center; gap: 16px;
+    background: #F7F9FF; border-radius: 12px; padding: 16px 20px;
+  }
+  .list-row-rank {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px;
+    color: var(--muted); width: 36px; text-align: center; flex-shrink: 0;
+  }
+  .list-row-label { flex: 1; font-size: 26px; font-weight: 600; color: var(--text); }
+  .list-row-value { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: var(--blue-dark); white-space: nowrap; }
+
+  .upset-badge {
+    display: inline-block; background: var(--danger-bg); color: var(--danger-fg);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px;
+    padding: 10px 24px; border-radius: 999px; margin-bottom: 28px; letter-spacing: 0.04em;
+  }
+  .upset-matchup { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; color: var(--text); line-height: 1.3; margin: 0 0 16px 0; }
+  .upset-detail { font-size: 28px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -67,13 +88,31 @@
     </div>
     <div class="body-area">
       <div class="card">
-        <h1 class="slide-title">{{ title }}</h1>
-        <p class="slide-body">{{ body }}</p>
-        {% if stat %}
-        <div class="stat-tile">
-          <span class="stat-tile-label">Key stat</span>
-          <span class="stat-tile-value stat-tile-value-lg">{{ stat }}</span>
-        </div>
+        {% if kind == "list" %}
+          <h1 class="slide-title">{{ title }}</h1>
+          {% if subtitle %}<p class="list-subtitle">{{ subtitle }}</p>{% endif %}
+          <div class="list-rows">
+            {% for row in rows %}
+            <div class="list-row">
+              {% if row.rank %}<span class="list-row-rank">{{ row.rank }}</span>{% endif %}
+              <span class="list-row-label">{{ row.label }}</span>
+              <span class="list-row-value">{{ row.value }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        {% elif kind == "upset" %}
+          <span class="upset-badge">UPSET</span>
+          <p class="upset-matchup">{{ winner }} shock {{ loser }}</p>
+          <p class="upset-detail">{{ score }} &middot; {{ winner }} came in ranked {{ winner_rank }}, {{ loser }} ranked {{ loser_rank }}</p>
+        {% else %}
+          <h1 class="slide-title">{{ title }}</h1>
+          <p class="slide-body">{{ body }}</p>
+          {% if stat %}
+          <div class="stat-tile">
+            <span class="stat-tile-label">Key stat</span>
+            <span class="stat-tile-value stat-tile-value-lg">{{ stat }}</span>
+          </div>
+          {% endif %}
         {% endif %}
       </div>
     </div>

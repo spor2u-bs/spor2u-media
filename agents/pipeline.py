@@ -1,6 +1,6 @@
-"""Morning run: scout -> researcher -> writer -> designer -> approver.
+"""Morning run: digest (data + writer) -> designer -> approver.
 
-Usage: python -m agents.pipeline [--until scout|research|write|design|approve]
+Usage: python -m agents.pipeline [--until write|design|approve]
 """
 
 from __future__ import annotations
@@ -8,55 +8,31 @@ from __future__ import annotations
 import argparse
 import json
 
-from agents import designer, researcher, scout, writer
+from agents import approver, designer, digest
 from agents.common import DATA_DIR, get_logger, load_json, save_json, today_str
 
 log = get_logger("pipeline")
 
 QUEUE_PATH = DATA_DIR / "queue.json"
 
-STAGES = ["scout", "research", "write", "design", "approve"]
-# Phase D (approver) lands in a later checkpoint.
-NOT_YET_BUILT = {"approve"}
+STAGES = ["write", "design", "approve"]
 
 
 def run(until: str = "approve") -> None:
     if until not in STAGES:
         raise ValueError(f"--until must be one of {STAGES}")
 
-    candidates = scout.run()
-    print(f"\n=== Scout: {len(candidates)} candidates ===")
-    for c in candidates:
-        print(f"[{c['league']}] score={c['score']} slot={c['slot']} {c['headline']}")
-
-    if until == "scout":
-        return
-
-    researched = researcher.research_top_candidates(candidates, top_n=5)
-    researched_by_id = {r["id"]: r for r in researched}
-    for c in candidates:
-        r = researched_by_id.get(c["id"])
-        if r:
-            c["fact_sheet"] = r["fact_sheet"]
-            c["status"] = "researched"
-
-    queue_data = load_json(QUEUE_PATH, {"date": today_str(), "items": candidates})
-    queue_data["items"] = candidates
-    save_json(QUEUE_PATH, queue_data)
-
-    print(f"\n=== Researcher: {len(researched)} fact sheets ===")
-    for r in researched:
-        print(f"\n[{r['league']}] {r['headline']}")
-        print(json.dumps(r["fact_sheet"], indent=2))
-
-    if until == "research":
-        return
-
-    drafts = writer.select_and_write(researched)
-    print(f"\n=== Writer: {len(drafts)}/3 slots filled ===")
+    date = today_str()
+    drafts = digest.assemble_today()
+    print(f"\n=== Digest: {len(drafts)}/3 slots filled ===")
     for slot, post in drafts.items():
         print(f"\n--- {slot}: [{post['league']}] {post['headline']} ({post['format']}) ---")
         print(json.dumps(post, indent=2))
+
+    queue_data = load_json(QUEUE_PATH, {"date": date})
+    queue_data["date"] = date
+    queue_data["posts"] = drafts
+    save_json(QUEUE_PATH, queue_data)
 
     if until == "write":
         return
@@ -64,23 +40,29 @@ def run(until: str = "approve") -> None:
     from playwright.sync_api import sync_playwright
 
     live_comps = designer.load_live_comps()
-    date = today_str()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
         print(f"\n=== Designer: rendering {len(drafts)} items ===")
         for slot, post in drafts.items():
-            media_urls = designer.render_item(post, date, page, live_comps)
+            media = designer.render_item(post, date, page, live_comps)
+            post["media"] = media
+            post["status"] = "designed"
             print(f"\n--- {slot}: [{post['league']}] {post['headline']} ---")
-            print(json.dumps(media_urls, indent=2))
+            print(json.dumps(media, indent=2))
         browser.close()
+
+    queue_data["posts"] = drafts
+    save_json(QUEUE_PATH, queue_data)
 
     if until == "design":
         return
 
-    raise NotImplementedError(
-        f"Phase for '--until {until}' isn't built yet (coming in a later checkpoint)."
-    )
+    print(f"\n=== Approver: sending {len(drafts)} items to Telegram ===")
+    approver.send_all_for_approval(drafts)
+    queue_data["posts"] = drafts
+    save_json(QUEUE_PATH, queue_data)
+    print("Sent. Run `python -m agents.approver --read` (or wait for tick.yml) to pick up button taps.")
 
 
 if __name__ == "__main__":

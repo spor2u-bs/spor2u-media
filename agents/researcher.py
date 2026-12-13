@@ -1,15 +1,26 @@
-"""Per-league stat fetchers and fact-sheet building.
+"""Per-league stat fetchers, plus scoreboard/leaders/ladder/upset extraction.
 
 One fetch function per league. Every raw response is cached to
-data/cache/YYYY-MM-DD/<key>.json so a day's pipeline run never
-hits the same endpoint twice.
+data/cache/YYYY-MM-DD/<key>.json so a day's pipeline run never hits the
+same endpoint twice.
+
+Data coverage is uneven across free tiers (confirmed 13 Dec 2026):
+  - NBA (balldontlie): scores only. /stats and /season_averages are both
+    401 on the free key -- no player stats, so no NBA stat leaders and no
+    NBA ladder (no free standings endpoint either).
+  - EPL (football-data.org): scores, stat leaders (/scorers), ladder
+    (/standings) -- full coverage.
+  - AFL (Squiggle): scores, ladder (/standings) -- /pav (player value)
+    returned empty for every param combination tried, including a
+    definitely-completed 2024 round, so treated as unusable for now.
+  - NRL: no free official API at all. Only Blake's manually-updated
+    data/nrl_ladder.csv, when present, so NRL can only ever contribute a
+    ladder -- never scores, leaders or upsets.
 """
 
 from __future__ import annotations
 
 import csv
-import json
-import re
 import time
 from datetime import timedelta
 
@@ -18,14 +29,12 @@ import requests
 from agents.common import (
     DATA_DIR,
     cache_dir_for_today,
-    call_gemini_json,
     get_logger,
     load_json,
     now_sydney,
-    render_prompt,
-    to_sydney_display,
     require_env,
     save_json,
+    to_sydney_display,
 )
 
 log = get_logger("researcher")
@@ -36,6 +45,11 @@ REQUEST_TIMEOUT = 15
 BALLDONTLIE_BASE = "https://api.balldontlie.io/v1"
 FOOTBALL_DATA_BASE = "https://api.football-data.org/v4"
 SQUIGGLE_BASE = "https://api.squiggle.com.au/"
+
+# An upset is a lower-ranked team beating a team at least this many ladder
+# places above it -- a position-based definition only, deliberately not
+# involving odds/probabilities, per the no-betting-language rule.
+UPSET_RANK_GAP = 6
 
 
 def _cache(key: str, data) -> None:
@@ -71,10 +85,10 @@ def _bdl_get(path: str, params: dict | None = None):
 
 
 def _slim_bdl_game(g: dict) -> dict:
-    """Keep only what a researcher/writer prompt should ever cite -- not
-    balldontlie's dozens of quarter-by-quarter/timeout fields -- and convert
-    the UTC datetime to Sydney time so it never leaks into copy unconverted
-    (this is exactly how a raw "20:00:00.000Z" ended up in a carousel slide)."""
+    """Keep only what a prompt should ever cite -- not balldontlie's dozens
+    of quarter-by-quarter/timeout fields -- and convert the UTC datetime to
+    Sydney time so it never leaks into copy unconverted (this is exactly how
+    a raw "20:00:00.000Z" ended up in a carousel slide once)."""
     return {
         "date_sydney": to_sydney_display(g.get("datetime") or ""),
         "home_team": (g.get("home_team") or {}).get("full_name"),
@@ -149,14 +163,45 @@ def _slim_fd_matches_response(resp: dict | None) -> dict:
     return {"matches": [_slim_fd_match(m) for m in (resp or {}).get("matches", [])]}
 
 
+def _slim_fd_standings(resp: dict | None) -> list[dict]:
+    if not resp or not resp.get("standings"):
+        return []
+    table = resp["standings"][0].get("table", [])
+    return [
+        {
+            "rank": row["position"],
+            "team": row["team"]["name"],
+            "played": row["playedGames"],
+            "won": row["won"],
+            "drawn": row["draw"],
+            "lost": row["lost"],
+            "points": row["points"],
+        }
+        for row in table
+    ]
+
+
+def _slim_fd_scorers(resp: dict | None) -> list[dict]:
+    return [
+        {
+            "player": s["player"]["name"],
+            "team": s["team"]["name"],
+            "goals": s.get("goals"),
+            "assists": s.get("assists"),
+            "played": s.get("playedMatches"),
+        }
+        for s in (resp or {}).get("scorers", [])
+    ]
+
+
 def fetch_epl() -> dict:
     today = now_sydney().date()
     in_7_days = today + timedelta(days=7)
 
     def fetch():
         return {
-            "standings": _fd_get("/competitions/PL/standings"),
-            "scorers": _fd_get("/competitions/PL/scorers"),
+            "standings": _slim_fd_standings(_fd_get("/competitions/PL/standings")),
+            "scorers": _slim_fd_scorers(_fd_get("/competitions/PL/scorers", {"limit": 10})),
             "recent_matches": _slim_fd_matches_response(
                 _fd_get(
                     "/competitions/PL/matches",
@@ -189,14 +234,30 @@ def _sq_get(params: dict):
     return resp.json()
 
 
+def _slim_sq_standings(resp: dict | None) -> list[dict]:
+    rows = (resp or {}).get("standings", [])
+    return [
+        {
+            "rank": row["rank"],
+            "team": row["name"],
+            "played": row["played"],
+            "won": row["wins"],
+            "lost": row["losses"],
+            "drawn": row["draws"],
+            "points": row["pts"],
+            "percentage": row["percentage"],
+        }
+        for row in rows
+    ]
+
+
 def fetch_afl() -> dict:
     year = now_sydney().year
 
     def fetch():
         return {
             "games": _sq_get({"q": "games", "year": str(year)}),
-            "standings": _sq_get({"q": "standings"}),
-            "tips": _sq_get({"q": "tips", "year": str(year)}),
+            "standings": _slim_sq_standings(_sq_get({"q": "standings"})),
         }
 
     return _cached_or("afl", fetch) or {}
@@ -224,29 +285,7 @@ def afl_in_season() -> bool:
 
 # --- NRL (no free official API) ------------------------------------------
 
-_TAG_RE = re.compile(r"<[^>]+>")
-
-
-def _extract_text(html: str) -> str:
-    text = _TAG_RE.sub(" ", html)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def _fetch_article_text(url: str) -> str:
-    try:
-        resp = requests.get(
-            url,
-            headers={"User-Agent": f"spor2u-media (contact: {CONTACT_EMAIL})"},
-            timeout=REQUEST_TIMEOUT,
-        )
-        resp.raise_for_status()
-        return _extract_text(resp.text)[:4000]
-    except requests.RequestException as e:
-        log.warning("Could not fetch NRL source %s: %s", url, e)
-        return ""
-
-
-def _read_nrl_ladder() -> list[dict]:
+def read_nrl_ladder() -> list[dict]:
     path = DATA_DIR / "nrl_ladder.csv"
     if not path.exists():
         return []
@@ -254,27 +293,17 @@ def _read_nrl_ladder() -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def fetch_nrl(candidate: dict) -> dict:
-    """NRL has no free official API: lean on the candidate's own source
-    articles plus an optional, manually-updated ladder CSV. Do not scrape
-    NRL.com heavily -- only the handful of URLs the Scout already found."""
-    urls = (candidate.get("source_urls") or [])[:2]
-    articles = [{"url": u, "text": _fetch_article_text(u)} for u in urls]
-    return {"articles": articles, "ladder": _read_nrl_ladder()}
-
-
-def nrl_in_season() -> bool:
-    # No fixtures API to check against. Off-season NRL simply produces very
-    # little news/Reddit heat, so the Scout naturally deprioritises it instead
-    # of us hard-coding season dates here.
-    return True
+def nrl_has_data() -> bool:
+    """NRL has no API at all -- the only thing it can ever contribute is
+    Blake's manually-updated ladder CSV, when he's kept it current."""
+    return len(read_nrl_ladder()) > 0
 
 
 IN_SEASON_CHECKS = {
     "NBA": nba_in_season,
     "EPL": epl_in_season,
     "AFL": afl_in_season,
-    "NRL": nrl_in_season,
+    "NRL": nrl_has_data,
 }
 
 
@@ -290,43 +319,75 @@ def in_season_leagues() -> list[str]:
     return leagues
 
 
-LEAGUE_DATA_FETCHERS = {
-    "NBA": lambda candidate: fetch_nba(),
-    "EPL": lambda candidate: fetch_epl(),
-    "AFL": lambda candidate: fetch_afl(),
-    "NRL": fetch_nrl,
-}
+# --- Scoreboard / stat leaders / ladder / upsets --------------------------
+
+def get_scoreboard(league: str) -> list[dict]:
+    """Yesterday's completed games for this league, as clean rows."""
+    if league == "NBA":
+        games = fetch_nba().get("yesterday_games", {}).get("data", [])
+        return [g for g in games if g.get("status") == "final"]
+    if league == "EPL":
+        matches = fetch_epl().get("recent_matches", {}).get("matches", [])
+        return [m for m in matches if m.get("status") == "FINISHED"]
+    if league == "AFL":
+        games = fetch_afl().get("games", {}).get("games", [])
+        yesterday = (now_sydney().date() - timedelta(days=1)).isoformat()
+        return [g for g in games if str(g.get("date", "")).startswith(yesterday) and g.get("complete") == 100]
+    return []  # NRL: no free API
 
 
-#  Only the fields that describe *what the story is* -- never internal
-# pipeline bookkeeping (score, slot, status, id), which has shown up in
-# fact sheets cited as if it were a real-world stat (e.g. "8.4" as a
-# "Trade Watch Priority Score").
-_STORY_CONTEXT_FIELDS = ("league", "headline", "why_now", "angle", "source_urls")
+def get_stat_leaders(league: str) -> list[dict]:
+    """Only EPL has a free stat-leaders source (top scorers)."""
+    if league == "EPL":
+        return fetch_epl().get("scorers", [])
+    return []
 
 
-def build_fact_sheet(candidate: dict) -> dict:
-    fetch_fn = LEAGUE_DATA_FETCHERS.get(candidate["league"])
-    data = fetch_fn(candidate) if fetch_fn else {}
-    story_context = {k: candidate[k] for k in _STORY_CONTEXT_FIELDS if k in candidate}
-    prompt = render_prompt(
-        "researcher",
-        candidate_json=json.dumps(story_context),
-        data=json.dumps(data)[:12000],
-    )
-    return call_gemini_json(prompt)
+def get_ladder(league: str) -> list[dict]:
+    if league == "EPL":
+        return fetch_epl().get("standings", [])
+    if league == "AFL":
+        return fetch_afl().get("standings", [])
+    if league == "NRL":
+        return read_nrl_ladder()
+    return []  # NBA: no free standings endpoint
 
 
-def research_top_candidates(candidates: list[dict], top_n: int = 5) -> list[dict]:
-    ranked = sorted(candidates, key=lambda c: c.get("score", 0), reverse=True)[:top_n]
-    results = []
-    for candidate in ranked:
-        try:
-            fact_sheet = build_fact_sheet(candidate)
-        except Exception as e:
-            log.error("Failed to research candidate %s: %s", candidate.get("id"), e)
+def detect_upset(league: str) -> dict | None:
+    """The day's biggest upset, if any: the winner was ranked at least
+    UPSET_RANK_GAP places below the loser. Position-based only -- no odds
+    or betting-style probability involved."""
+    ladder = get_ladder(league)
+    if not ladder:
+        return None
+    rank_by_team = {row["team"]: row["rank"] for row in ladder}
+
+    games = get_scoreboard(league)
+    best = None
+    for g in games:
+        if league == "EPL":
+            home, away = g["home_team"], g["away_team"]
+            home_score, away_score = g["home_score"], g["away_score"]
+        elif league == "AFL":
+            home, away = g.get("hteam"), g.get("ateam")
+            home_score, away_score = g.get("hscore"), g.get("ascore")
+        else:
             continue
-        item = dict(candidate)
-        item["fact_sheet"] = fact_sheet
-        results.append(item)
-    return results
+        if home_score is None or away_score is None or home_score == away_score:
+            continue
+        winner, loser = (home, away) if home_score > away_score else (away, home)
+        winner_rank, loser_rank = rank_by_team.get(winner), rank_by_team.get(loser)
+        if winner_rank is None or loser_rank is None:
+            continue
+        gap = winner_rank - loser_rank
+        if gap >= UPSET_RANK_GAP and (best is None or gap > best["rank_gap"]):
+            best = {
+                "league": league,
+                "winner": winner,
+                "winner_rank": winner_rank,
+                "loser": loser,
+                "loser_rank": loser_rank,
+                "rank_gap": gap,
+                "score": f"{home_score}-{away_score}",
+            }
+    return best

@@ -43,14 +43,15 @@ def build_utm_link(item_id: str, medium: str = "bio") -> str:
     return f"https://spor2u.app/?utm_source=instagram&utm_medium={medium}&utm_campaign={item_id}"
 
 
-def _cta_button_text(league: str, live_comps: dict, has_real_pick: bool) -> str:
-    if not live_comps.get(league, False):
+def _cta_button_text(leagues, live_comps: dict, has_real_pick: bool) -> str:
+    leagues = [leagues] if isinstance(leagues, str) else leagues
+    any_live = any(live_comps.get(lg, False) for lg in leagues)
+    if not any_live:
         return "Coming soon to Spor2u"
     if has_real_pick:
         return "Make your pick → link in bio"
-    # Live league, but this story has no real fixture to predict -- don't
-    # claim "Make your pick" for something Spor2u doesn't actually let fans
-    # predict (e.g. a personal-opinion hot take with no matching feature).
+    # Live league, but nothing here is a real predictable outcome -- don't
+    # claim "Make your pick" for something Spor2u doesn't actually support.
     return "Follow along on Spor2u"
 
 
@@ -71,7 +72,7 @@ def _render_html_to_image(template_name: str, context: dict, out_path: Path, siz
 
 def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[Path]:
     slides = post["slides"]
-    league = post["league"]
+    featured_leagues = post.get("featured_leagues") or [post.get("league")]
     paths = []
     for i, slide in enumerate(slides):
         is_last = i == len(slides) - 1
@@ -82,20 +83,42 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
                 "bg_variant": "on-lavender",
                 "cta_headline": slide.get("title", ""),
                 "cta_subtext": slide.get("body", ""),
-                "cta_button_text": _cta_button_text(league, live_comps, post.get("has_real_pick", False)),
+                "cta_button_text": _cta_button_text(
+                    featured_leagues, live_comps, post.get("has_real_pick", False)
+                ),
             }
         else:
+            league = slide.get("league", post.get("league"))
+            kind = slide.get("kind", "stat")
             context = {
                 "is_cta": False,
                 "bg_variant": "on-lavender",
+                "kind": kind,
                 "league": league,
                 "league_class": LEAGUE_CLASS.get(league, ""),
-                "title": slide.get("title", ""),
-                "body": slide.get("body", ""),
-                "stat": slide.get("stat", ""),
                 "slide_num": i + 1,
                 "slide_total": len(slides),
             }
+            if kind == "list":
+                context.update(
+                    title=slide.get("title", ""),
+                    subtitle=slide.get("subtitle", ""),
+                    rows=slide.get("rows", []),
+                )
+            elif kind == "upset":
+                context.update(
+                    winner=slide.get("winner", ""),
+                    winner_rank=slide.get("winner_rank", ""),
+                    loser=slide.get("loser", ""),
+                    loser_rank=slide.get("loser_rank", ""),
+                    score=slide.get("score", ""),
+                )
+            else:
+                context.update(
+                    title=slide.get("title", ""),
+                    body=slide.get("body", ""),
+                    stat=slide.get("stat", ""),
+                )
         _render_html_to_image("carousel.html", context, out_path, CAROUSEL_SIZE, page)
         paths.append(out_path)
     return paths
@@ -103,7 +126,7 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
 
 def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tuple[list[Path], Path]:
     beats = post["beats"]
-    league = post["league"]
+    featured_leagues = post.get("featured_leagues") or [post.get("league")]
     frame_paths = []
     for i, beat_text in enumerate(beats):
         is_last = i == len(beats) - 1
@@ -114,7 +137,9 @@ def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tup
                 "bg_variant": "on-gradient",
                 "cta_headline": beat_text,
                 "cta_subtext": post.get("story_poll", {}).get("question", ""),
-                "cta_button_text": _cta_button_text(league, live_comps, post.get("has_real_pick", False)),
+                "cta_button_text": _cta_button_text(
+                    featured_leagues, live_comps, post.get("has_real_pick", False)
+                ),
             }
         else:
             context = {"is_cta": False, "bg_variant": "on-gradient", "beat_text": beat_text}
@@ -183,9 +208,14 @@ def render_item(post: dict, date: str, page, live_comps: dict) -> dict:
     out_dir = DOCS_MEDIA_DIR / date / item_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # Local paths let the Approver upload straight to Telegram without
+    # depending on GitHub Pages' CDN having propagated yet (it's lagged by
+    # several minutes before); public URLs are still what Instagram itself
+    # will fetch from at publish time.
     media_urls = {}
     if post["format"] == "carousel":
         slide_paths = render_carousel(post, out_dir, page, live_comps)
+        media_urls["slide_paths"] = [str(p) for p in slide_paths]
         media_urls["slides"] = [
             f"{MEDIA_BASE_URL}/{date}/{item_id}/{p.name}" for p in slide_paths
         ]
@@ -193,6 +223,8 @@ def render_item(post: dict, date: str, page, live_comps: dict) -> dict:
         frame_paths, cover_path = render_reel_frames(post, out_dir, page, live_comps)
         mp4_path = out_dir / "reel.mp4"
         stitch_reel(frame_paths, mp4_path)
+        media_urls["video_path"] = str(mp4_path)
+        media_urls["cover_path"] = str(cover_path)
         media_urls["video"] = f"{MEDIA_BASE_URL}/{date}/{item_id}/reel.mp4"
         media_urls["cover"] = f"{MEDIA_BASE_URL}/{date}/{item_id}/{cover_path.name}"
 

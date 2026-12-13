@@ -1,0 +1,262 @@
+"""Sends previews to Telegram, reads button taps, updates queue.json.
+
+Usage:
+  python -m agents.approver --read   # process callback taps + redo notes
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+import requests
+
+from agents import designer, writer
+from agents.common import (
+    DATA_DIR,
+    get_logger,
+    load_json,
+    require_env,
+    save_json,
+)
+
+log = get_logger("approver")
+
+QUEUE_PATH = DATA_DIR / "queue.json"
+OFFSET_PATH = DATA_DIR / "tg_offset.json"
+
+ACTION_TO_STATUS = {"approve": "approved", "redo": "redo_requested", "drop": "dropped"}
+
+
+def _token() -> str:
+    return require_env("TELEGRAM_BOT_TOKEN")
+
+
+def _chat_id() -> str:
+    return require_env("TELEGRAM_CHAT_ID")
+
+
+def _call(method: str, files=None, **params):
+    url = f"https://api.telegram.org/bot{_token()}/{method}"
+    resp = requests.post(url, data=params, files=files, timeout=30)
+    # requests.raise_for_status()'s HTTPError includes the full request URL,
+    # which would leak the bot token into logs -- read the JSON body (which
+    # Telegram returns even on 4xx, with a human-readable "description")
+    # instead of letting that exception surface.
+    try:
+        data = resp.json()
+    except ValueError:
+        resp.raise_for_status()
+        raise
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram API error on {method} ({resp.status_code}): {data.get('description')}")
+    return data["result"]
+
+
+def _approval_keyboard(item_id: str) -> str:
+    return json.dumps(
+        {
+            "inline_keyboard": [
+                [
+                    {"text": "✅ Approve", "callback_data": f"approve:{item_id}"},
+                    {"text": "🔁 Redo", "callback_data": f"redo:{item_id}"},
+                    {"text": "❌ Drop", "callback_data": f"drop:{item_id}"},
+                ]
+            ]
+        }
+    )
+
+
+def send_for_approval(slot: str, post: dict) -> None:
+    item_id = post["item_id"]
+    media = post["media"]
+    message_ids = []
+
+    if post["format"] == "carousel":
+        attach_names = [f"slide{i}" for i in range(len(media["slide_paths"]))]
+        files = {name: open(path, "rb") for name, path in zip(attach_names, media["slide_paths"])}
+        media_group = [{"type": "photo", "media": f"attach://{name}"} for name in attach_names]
+        try:
+            result = _call(
+                "sendMediaGroup", chat_id=_chat_id(), media=json.dumps(media_group), files=files
+            )
+        finally:
+            for f in files.values():
+                f.close()
+        message_ids.extend(m["message_id"] for m in result)
+    else:
+        with open(media["video_path"], "rb") as f:
+            result = _call("sendVideo", chat_id=_chat_id(), files={"video": f})
+        message_ids.append(result["message_id"])
+
+    caption_text = f"[{slot.upper()}] {post['headline']}\n\n{post['caption']}"
+    control_msg = _call(
+        "sendMessage",
+        chat_id=_chat_id(),
+        text=caption_text,
+        reply_markup=_approval_keyboard(item_id),
+    )
+    message_ids.append(control_msg["message_id"])
+
+    post["media"]["message_ids"] = message_ids
+    post["media"]["control_message_id"] = control_msg["message_id"]
+    post["status"] = "sent_for_approval"
+
+
+def send_all_for_approval(posts: dict) -> None:
+    for slot, post in posts.items():
+        try:
+            send_for_approval(slot, post)
+            log.info("Sent %s (%s) for approval", post["item_id"], slot)
+        except Exception as e:
+            log.error("Failed to send %s for approval: %s", post.get("item_id"), e)
+
+
+def _find_post_by_item_id(posts: dict, item_id: str):
+    for slot, post in posts.items():
+        if post.get("item_id") == item_id:
+            return slot, post
+    return None, None
+
+
+def _find_post_by_message_id(posts: dict, message_id: int):
+    for slot, post in posts.items():
+        mids = post.get("media", {}).get("message_ids", [])
+        if message_id in mids:
+            return slot, post
+    return None, None
+
+
+_REDO_DISPATCH = {
+    "scoreboard_reel": lambda source, item_id, pick, note: writer.write_scoreboard_reel(
+        source["scoreboard"], item_id, pick, redo_note=note
+    ),
+    "scoreboard_carousel": lambda source, item_id, pick, note: writer.write_scoreboard_carousel(
+        source["scoreboard"], source["leaders"], item_id, pick, redo_note=note
+    ),
+    "ladder_carousel": lambda source, item_id, pick, note: writer.write_ladder_carousel(
+        source["league"], source["ladder"], item_id, pick, redo_note=note
+    ),
+    "upset_carousel": lambda source, item_id, pick, note: writer.write_upset_carousel(
+        source["upset"], item_id, pick, redo_note=note
+    ),
+}
+
+
+def _rebuild_and_resend(slot: str, post: dict, live_comps: dict, page):
+    """Redo: re-run writer -> editor -> designer for this item with Blake's
+    note (re-using the same data snapshot, not a fresh fetch), then resend."""
+    content_type = post.get("content_type")
+    build_fn = _REDO_DISPATCH.get(content_type)
+    if not build_fn:
+        log.error("Unknown content_type %r for redo of %s", content_type, post["item_id"])
+        return None
+
+    redo_note = post.get("redo_note", "")
+    new_post = build_fn(post["source"], post["item_id"], post.get("has_real_pick", False), redo_note)
+    if not new_post:
+        log.error("Redo produced no post for %s; leaving as-is", post["item_id"])
+        return None
+
+    new_post["slot"] = slot
+    if "headline" not in new_post or not new_post["headline"]:
+        new_post["headline"] = post["headline"]
+
+    from agents.common import today_str
+
+    media = designer.render_item(new_post, today_str(), page, live_comps)
+    new_post["media"] = media
+    send_for_approval(slot, new_post)
+    return new_post
+
+
+def process_redos() -> None:
+    queue_data = load_json(QUEUE_PATH, None)
+    if not queue_data:
+        return
+    posts = queue_data.get("posts", {})
+
+    pending = [(slot, post) for slot, post in posts.items() if post.get("status") == "redo_requested"]
+    if not pending:
+        return
+
+    from playwright.sync_api import sync_playwright
+
+    live_comps = designer.load_live_comps()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        for slot, post in pending:
+            new_post = _rebuild_and_resend(slot, post, live_comps, page)
+            if new_post:
+                posts[slot] = new_post
+        browser.close()
+
+    queue_data["posts"] = posts
+    save_json(QUEUE_PATH, queue_data)
+
+
+def read_updates() -> None:
+    chat_id = str(_chat_id())
+    offset_data = load_json(OFFSET_PATH, {"offset": 0})
+    offset = offset_data.get("offset", 0)
+
+    updates = _call("getUpdates", offset=offset, timeout=0)
+
+    queue_data = load_json(QUEUE_PATH, None)
+    posts = queue_data.get("posts", {}) if queue_data else {}
+    changed = False
+
+    for update in updates:
+        offset = max(offset, update["update_id"] + 1)
+
+        if "callback_query" in update:
+            cq = update["callback_query"]
+            if str(cq["message"]["chat"]["id"]) != chat_id:
+                log.warning("Ignoring callback from untrusted chat %s", cq["message"]["chat"]["id"])
+                continue
+            action, item_id = cq["data"].split(":", 1)
+            slot, post = _find_post_by_item_id(posts, item_id)
+            if post and action in ACTION_TO_STATUS:
+                post["status"] = ACTION_TO_STATUS[action]
+                changed = True
+            try:
+                _call("answerCallbackQuery", callback_query_id=cq["id"], text=f"Marked {action}")
+            except RuntimeError as e:
+                # Telegram callback_query ids expire; the status update above
+                # already landed regardless, so don't let this abort
+                # processing of the remaining updates.
+                log.warning("Could not answer callback %s: %s", cq["id"], e)
+
+        elif "message" in update:
+            msg = update["message"]
+            if str(msg["chat"]["id"]) != chat_id:
+                log.warning("Ignoring message from untrusted chat %s", msg["chat"]["id"])
+                continue
+            reply_to = msg.get("reply_to_message", {}).get("message_id")
+            text = msg.get("text")
+            if reply_to and text:
+                slot, post = _find_post_by_message_id(posts, reply_to)
+                if post:
+                    post["redo_note"] = text
+                    changed = True
+
+    save_json(OFFSET_PATH, {"offset": offset})
+    if changed and queue_data:
+        queue_data["posts"] = posts
+        save_json(QUEUE_PATH, queue_data)
+
+
+def run_read() -> None:
+    read_updates()
+    process_redos()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--read", action="store_true")
+    args = parser.parse_args()
+    if args.read:
+        run_read()
+    else:
+        parser.print_help()
