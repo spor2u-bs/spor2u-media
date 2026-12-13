@@ -11,18 +11,18 @@
     display: flex; flex-direction: column;
   }
   .top-bar { padding: 56px 56px 0 56px; display: flex; justify-content: space-between; align-items: center; }
-  .wordmark { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 36px; color: #fff; }
+  .wordmark-text { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; color: #fff; }
   .beat-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px; }
   .beat-text {
-    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 86px; line-height: 1.2;
-    color: #fff; text-align: center; text-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 78px; line-height: 1.2;
+    color: #fff; text-align: center;
   }
   .bottom-bar { padding: 0 56px 64px 56px; text-align: center; }
   .bottom-text { color: rgba(255,255,255,0.85); font-weight: 600; font-size: 24px; }
 
   .predict-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 56px; }
   .predict-card-outer { width: 920px; }
-  .predict-cta-headline { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 46px; margin: 0 0 18px 0; color: var(--text); }
+  .predict-cta-headline { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 46px; margin: 0 0 18px 0; color: var(--text); }
   .predict-cta-subtext { font-size: 30px; color: var(--muted); margin: 0 0 28px 0; }
   .predict-cta-button { font-size: 34px; }
 </style>
@@ -30,11 +30,13 @@
 <body>
 {% if is_cta %}
   <div class="frame">
-    <div class="top-bar"><div class="wordmark">&#127942; Spor2u</div></div>
-    <div class="predict-wrap">
+    <div class="predict-wrap" style="flex: 1;">
       <div class="predict-card-outer picks-card">
         <div class="picks-card-header">
-          <span class="picks-card-logo">&#127942; Spor2u</span>
+          <span class="picks-card-logo">
+            <svg class="wordmark-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+            Spor2u
+          </span>
           <span class="picks-card-tagline">&middot; Predict. Compete. Win.</span>
         </div>
         <div class="picks-card-body">
@@ -49,10 +51,15 @@
 {% else %}
   <div class="frame">
     <div class="top-bar">
-      <div class="wordmark">&#127942; Spor2u</div>
+      <div class="wordmark">
+        <svg class="wordmark-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        <span class="wordmark-text">Spor2u</span>
+      </div>
     </div>
     <div class="beat-wrap">
-      <div class="beat-text">{{ beat_text }}</div>
+      <div class="beat-card">
+        <div class="beat-text">{{ beat_text }}</div>
+      </div>
     </div>
     <div class="bottom-bar"><span class="bottom-text">spor2u.app</span></div>
   </div>

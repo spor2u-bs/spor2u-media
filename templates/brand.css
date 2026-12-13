@@ -1,7 +1,9 @@
 /*
- * Design tokens copied directly from the Spor2u app's own source
- * (css/styles.css, read 13 Dec 2026) -- not guessed from screenshots.
- * If the app's palette/fonts change, re-sync this file from there.
+ * Design tokens from the Spor2u app's APPROVED REDESIGN mockups
+ * (design/mockups/*.dc.html in the app repo, read 13 Dec 2026) -- the
+ * forward direction Blake has signed off on, not yet live. Colours/fonts
+ * are close to but not identical to the current production css/styles.css;
+ * if the app ships this redesign, these tokens should already match.
  */
 
 @font-face {
@@ -11,24 +13,28 @@
   src: url('fonts/Inter-Variable.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Sora';
+  font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 600 800;
-  src: url('fonts/Sora-Variable.woff2') format('woff2');
+  src: url('fonts/PlusJakartaSans-Variable.woff2') format('woff2');
 }
 
 :root {
-  /* -- app tokens (css/styles.css) -- */
-  --blue: #0B5FFF;
-  --blue-dark: #063FC0;
-  --bg: #F3F6FF;
+  --blue: #1D5BF4;
+  --blue-dark: #0A3BCF;
+  --bg: #F2F4FF;
   --card: #FFFFFF;
-  --text: #151726;
-  --muted: #6B7280;
-  --border: #E3E8F5;
-  --radius: 18px;
-  --shadow: 0 10px 30px rgba(11, 95, 255, 0.08);
+  --text: #11162A;
+  --muted: #4B5268;
+  --border: #E4E8FB;
+  --radius: 20px;
+  --shadow: 0 6px 20px rgba(17, 22, 42, 0.06);
   --header-gradient: linear-gradient(135deg, var(--blue), var(--blue-dark));
+
+  --success-bg: #DCFCE7; --success-fg: #166534;
+  --danger-bg: #FEE2E2; --danger-fg: #991B1B;
+  --warn-bg: #FEF3C7; --warn-fg: #92400E;
+  --live-red: #DC2626; --live-fg: #B91C1C;
 
   /* -- league tag-chip accents (ours, not the app's -- see handover doc,
      Blake can change these) -- */
@@ -47,51 +53,89 @@ body {
   color: var(--text);
 }
 
-h1, h2, h3, .brand { font-family: 'Sora', sans-serif; }
+h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+.wordmark { display: flex; align-items: center; gap: 8px; }
+.wordmark-icon { flex-shrink: 0; }
 
 .league-chip {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
   font-size: 0.8rem;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
   color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 .league-chip.nba { background: var(--league-nba); }
 .league-chip.nrl { background: var(--league-nrl); }
 .league-chip.afl { background: var(--league-afl); }
 .league-chip.epl { background: var(--league-epl); }
 
-/* The "mini Predict screen" callout -- lifted from the app's own
-   .picks-card component (index.html / css/styles.css) so the final
-   slide/frame looks like a real screenshot of the app, not an approximation. */
+/* A "live scoreboard" stat tile -- same pattern as the mockups' Season
+   score / Rank tiles: small muted label, then a big bold number. */
+.stat-tile {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+.stat-tile-label {
+  font-size: 0.85rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.stat-tile-value {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 2.6rem; line-height: 1; color: var(--blue-dark);
+}
+
+/* A frosted "scoreboard" card for reel beat text sitting on the gradient --
+   the same translucent-white-over-gradient treatment the mockups use for
+   their tab switcher and rank badges, rather than bare floating text. */
+.beat-card {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 28px;
+  padding: 56px 48px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* The "mini Predict screen" callout -- styled after the app's own
+   .picks-card component so the final slide/frame reads as a real screenshot
+   of the app, not an approximation. */
 .picks-card {
   background: #fff;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
+  box-shadow: 0 20px 48px rgba(10, 20, 60, 0.18);
 }
+.picks-card.on-lavender { border: 1px solid var(--border); box-shadow: var(--shadow); }
 .picks-card-header {
   background: var(--header-gradient);
   color: #fff;
-  padding: 16px 18px;
+  padding: 18px 20px;
   display: flex;
   align-items: baseline;
   gap: 6px;
   flex-wrap: wrap;
 }
-.picks-card-logo { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.05rem; }
+.picks-card-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
 .picks-card-tagline { font-size: 0.72rem; opacity: 0.9; }
-.picks-card-body { padding: 18px; }
+.picks-card-body { padding: 20px; }
 .picks-card-cta {
   background: var(--blue);
   color: #fff;
   border-radius: 14px;
   font-weight: 700;
   text-align: center;
-  padding: 14px 20px;
-  margin-top: 18px;
+  padding: 16px 20px;
+  margin-top: 20px;
 }
 .picks-card-footer {
   background: #F7F9FF;

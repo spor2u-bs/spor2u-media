@@ -30,6 +30,7 @@ def _write_content(fact_sheet: dict, format_: str, redo_note: str = "") -> dict:
     caption_prompt = render_prompt(
         "caption",
         slides_or_beats=json.dumps(slides_or_beats),
+        fact_sheet=json.dumps(fact_sheet),
         next_fixture=fact_sheet.get("next_fixture", ""),
     )
     caption_result = call_gemini_json(caption_prompt)
