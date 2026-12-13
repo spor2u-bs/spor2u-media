@@ -106,6 +106,27 @@ h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
   -webkit-backdrop-filter: blur(6px);
 }
 
+/* Decorative background texture: soft glow blobs + a large, very faint
+   trophy watermark, so a flat gradient/lavender background has some depth
+   instead of being empty space. Abstract and our own icon only -- no league
+   logos, photos or broadcast imagery, per the hard rule. Needs the parent
+   (.slide / .frame) to be position:relative, and every actual content
+   child to sit above it -- handled by the ".slide > *, .frame > *" rule
+   below rather than per-element z-index. */
+.bg-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.slide > *:not(.bg-decor), .frame > *:not(.bg-decor) { position: relative; z-index: 1; }
+
+.bg-glow { position: absolute; border-radius: 50%; filter: blur(70px); }
+.bg-watermark { position: absolute; }
+
+.bg-decor.on-gradient .bg-glow-a { width: 520px; height: 520px; top: -160px; right: -140px; background: rgba(255,255,255,0.14); }
+.bg-decor.on-gradient .bg-glow-b { width: 420px; height: 420px; bottom: 120px; left: -160px; background: rgba(10,20,80,0.18); }
+.bg-decor.on-gradient .bg-watermark { opacity: 0.07; color: #fff; }
+
+.bg-decor.on-lavender .bg-glow-a { width: 480px; height: 480px; top: -140px; right: -120px; background: rgba(29,91,244,0.08); }
+.bg-decor.on-lavender .bg-glow-b { width: 380px; height: 380px; bottom: -100px; left: -120px; background: rgba(29,91,244,0.06); }
+.bg-decor.on-lavender .bg-watermark { opacity: 0.05; color: var(--blue); }
+
 /* The "mini Predict screen" callout -- styled after the app's own
    .picks-card component so the final slide/frame reads as a real screenshot
    of the app, not an approximation. */

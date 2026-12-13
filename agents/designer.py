@@ -43,10 +43,15 @@ def build_utm_link(item_id: str, medium: str = "bio") -> str:
     return f"https://spor2u.app/?utm_source=instagram&utm_medium={medium}&utm_campaign={item_id}"
 
 
-def _cta_button_text(league: str, live_comps: dict) -> str:
-    if live_comps.get(league, False):
+def _cta_button_text(league: str, live_comps: dict, has_real_pick: bool) -> str:
+    if not live_comps.get(league, False):
+        return "Coming soon to Spor2u"
+    if has_real_pick:
         return "Make your pick → link in bio"
-    return "Coming soon to Spor2u"
+    # Live league, but this story has no real fixture to predict -- don't
+    # claim "Make your pick" for something Spor2u doesn't actually let fans
+    # predict (e.g. a personal-opinion hot take with no matching feature).
+    return "Follow along on Spor2u"
 
 
 def _render_html_to_image(template_name: str, context: dict, out_path: Path, size: tuple, page, image_type: str = "png") -> None:
@@ -74,13 +79,15 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
         if is_last:
             context = {
                 "is_cta": True,
+                "bg_variant": "on-lavender",
                 "cta_headline": slide.get("title", ""),
                 "cta_subtext": slide.get("body", ""),
-                "cta_button_text": _cta_button_text(league, live_comps),
+                "cta_button_text": _cta_button_text(league, live_comps, post.get("has_real_pick", False)),
             }
         else:
             context = {
                 "is_cta": False,
+                "bg_variant": "on-lavender",
                 "league": league,
                 "league_class": LEAGUE_CLASS.get(league, ""),
                 "title": slide.get("title", ""),
@@ -104,19 +111,20 @@ def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tup
         if is_last:
             context = {
                 "is_cta": True,
+                "bg_variant": "on-gradient",
                 "cta_headline": beat_text,
                 "cta_subtext": post.get("story_poll", {}).get("question", ""),
-                "cta_button_text": _cta_button_text(league, live_comps),
+                "cta_button_text": _cta_button_text(league, live_comps, post.get("has_real_pick", False)),
             }
         else:
-            context = {"is_cta": False, "beat_text": beat_text}
+            context = {"is_cta": False, "bg_variant": "on-gradient", "beat_text": beat_text}
         _render_html_to_image("reel_frame.html", context, out_path, REEL_SIZE, page)
         frame_paths.append(out_path)
 
     cover_path = out_dir / "cover.jpg"
     _render_html_to_image(
         "reel_frame.html",
-        {"is_cta": False, "beat_text": post.get("cover_text", beats[0])},
+        {"is_cta": False, "bg_variant": "on-gradient", "beat_text": post.get("cover_text", beats[0])},
         cover_path,
         REEL_SIZE,
         page,

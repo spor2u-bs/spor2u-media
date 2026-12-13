@@ -11,8 +11,15 @@ just a teaser for the slides.
   context (who, what, the numbers, why it matters) -- genuinely informative,
   not a rephrased tease of the hook. Someone who reads only the caption
   should come away knowing the real story.
-- One comment prompt (a question with a clear either/or).
-- If there is an upcoming fixture, end with "Make your pick → link in bio".
+- One comment prompt. Make it a two-option either/or ONLY if it's asking who
+  wins the next_fixture (that's the one thing Spor2u actually lets fans
+  predict) -- otherwise keep it open discussion (e.g. "thoughts?" or a
+  how/why question), never a two-option framing of a personal/hypothetical
+  opinion, since that implies a predictable feature that doesn't exist.
+- End with "Make your pick → link in bio" only if the comment prompt above
+  is genuinely about the next_fixture's outcome. Otherwise, if there's still
+  an upcoming fixture worth mentioning, close with something honest like
+  "Follow along on Spor2u" instead.
 - 3-5 hashtags: league, the teams involved, #spor2u.
 Use only facts/numbers from the fact sheet. At most two emojis. Australian
 spelling. No betting language.

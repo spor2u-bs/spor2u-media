@@ -9,7 +9,9 @@
     width: 1080px; height: 1920px;
     background: var(--header-gradient);
     display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
   }
+  .bg-watermark-trophy { bottom: -40px; right: -60px; transform: rotate(-12deg); }
   .top-bar { padding: 56px 56px 0 56px; display: flex; justify-content: space-between; align-items: center; }
   .wordmark-text { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; color: #fff; }
   .beat-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px; }
@@ -30,6 +32,7 @@
 <body>
 {% if is_cta %}
   <div class="frame">
+    {% include "_bg_decor.html" with context %}
     <div class="predict-wrap" style="flex: 1;">
       <div class="predict-card-outer picks-card">
         <div class="picks-card-header">
@@ -50,6 +53,7 @@
   </div>
 {% else %}
   <div class="frame">
+    {% include "_bg_decor.html" with context %}
     <div class="top-bar">
       <div class="wordmark">
         <svg class="wordmark-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>

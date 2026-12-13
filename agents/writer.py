@@ -88,6 +88,12 @@ def select_and_write(researched: list[dict]) -> dict:
                 post["league"] = candidate["league"]
                 post["headline"] = candidate["headline"]
                 post["slot"] = slot
+                # The final beat/slide is only allowed to pose a two-option
+                # "pick" when next_fixture is real (reel.md/carousel.md are
+                # instructed accordingly) -- so this is a reliable signal for
+                # whether the CTA button can honestly say "Make your pick"
+                # without implying a prediction feature that doesn't exist.
+                post["has_real_pick"] = bool(candidate["fact_sheet"].get("next_fixture"))
                 chosen[slot] = post
                 used_ids.add(candidate["id"])
                 break
