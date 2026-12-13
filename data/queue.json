@@ -1,281 +1,5 @@
 {
   "date": "2026-12-13",
-  "items": [
-    {
-      "angle": "Overnight in 60 recap: Boston's defensive masterclass suffocated Victor Wembanyama to claim the mid-season silverware, setting the benchmark for the championship race.",
-      "fact_sheet": {
-        "context": "The Boston Celtics secured mid-season silverware in Las Vegas by stifling Victor Wembanyama and the San Antonio Spurs 94-84 in the 2026 Emirates NBA Cup final, delivering an early statement in the championship race for Australian viewers waking up to the result.",
-        "facts": [
-          {
-            "claim": "The Boston Celtics defeated the San Antonio Spurs to clinch the 2026 Emirates NBA Cup championship",
-            "number": "94-84",
-            "source": "Story headline"
-          },
-          {
-            "claim": "Boston's defense restricted San Antonio to a tournament-low championship score",
-            "number": "84",
-            "source": "Story headline"
-          },
-          {
-            "claim": "Boston returns to regular season action on the road against the Brooklyn Nets",
-            "number": "2026-12-13T20:00:00.000Z",
-            "source": "upcoming_games.data[0]"
-          }
-        ],
-        "hero_stat": {
-          "label": "Emirates NBA Cup Final Score",
-          "value": "94-84",
-          "why": "Boston held San Antonio to just 84 points to claim the mid-season silverware in Las Vegas."
-        },
-        "next_fixture": "Boston Celtics vs Brooklyn Nets on Monday, 14 December at 7:00 AM AEDT",
-        "unverified": [
-          "Individual player box scores and shooting stats for Victor Wembanyama and Celtics scorers",
-          "Official attendance and tournament MVP recipient"
-        ]
-      },
-      "format": "reel",
-      "headline": "Celtics Lock Down Spurs 94-84 to Clinch 2026 Emirates NBA Cup",
-      "id": "2026-12-13-0",
-      "league": "NBA",
-      "score": 8.5,
-      "slot": "am",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMieEFVX3lxTE82eGNsRVpFTHViTjdYdEd5LWVYaTE3N3c1T3IyUGI5Q0JVek44eVUzVWJPcERGR3FWQ1RYLVM0cGJaelcyV3d3bmJMaFFqVDZpY0NVTVY4T3dWWjBSX2E4REZFTTVENHZ0dDBHaXl2aHRWSmR3dU1TYw?oc=5",
-        "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaUtLbmJxUWJDMEdidXN6ME55NDBBM0dvUGw0dW4ybFJHalJPek9wZ2N0S3hfS1NrNEthcFQ0a1h4NVBxRHMtR19LOUV0RVkyYWk1WU42SG1HRXVtSGtJeWJJcm9JU3JZTFMyTnpxYllLcWxOdWxsYUVsVW5UaFJLOXF5bmZoMXZ4ZlY0dlJ4LVUzUUF4WjZ4b1JCamRDaUl3ZlRmRGhacw?oc=5"
-      ],
-      "status": "researched",
-      "why_now": "The NBA Cup Championship concluded in Las Vegas with Boston lifting the trophy, making it the premier overnight result for Australian morning viewers."
-    },
-    {
-      "angle": "Fan debate breakdown: Paul George spearheaded the Celtics throughout the tournament, yet voters handed Tatum the trophy. Spor2u fan debate on whether individual game struggles should outweigh tournament averages.",
-      "fact_sheet": {
-        "context": "Fan debate erupted across social media following the NBA Cup decider, with supporters questioning whether Jayson Tatum deserved Cup MVP honours over Paul George after shooting 5-of-21 from the floor. For Australian fans, the Celtics are back in action against the Brooklyn Nets at 7:00 AM AEDT on Monday, 14 December 2026.",
-        "facts": [
-          {
-            "claim": "Jayson Tatum claimed tournament MVP honours despite converting only five field goals in the decider",
-            "number": "5-of-21",
-            "source": "Story headline"
-          },
-          {
-            "claim": "The Boston Celtics are scheduled to play their next fixture against the Brooklyn Nets",
-            "number": "2026-12-13T20:00:00.000Z",
-            "source": "upcoming_games.data[0].datetime"
-          },
-          {
-            "claim": "The upcoming game day slate features six scheduled NBA contests",
-            "number": "6",
-            "source": "today_games.data"
-          }
-        ],
-        "hero_stat": {
-          "label": "Tatum's shooting in the final",
-          "value": "5-of-21",
-          "why": "Jayson Tatum was awarded NBA Cup MVP honours despite a miserable 5-of-21 shooting performance in the championship game, sparking intense debate."
-        },
-        "next_fixture": "Boston Celtics at Brooklyn Nets – Monday, 14 December 2026 at 7:00 AM AEDT (Sunday 13 December, 8:00 PM UTC)",
-        "unverified": [
-          "Paul George's full tournament statistics, scoring averages, and shooting splits.",
-          "Official final score and opponent in the NBA Cup championship match.",
-          "Exact media voting tally and breakdown for the Cup MVP award.",
-          "Confirmation of Paul George's roster status with the Celtics (unsupported by data payload)."
-        ]
-      },
-      "format": "carousel",
-      "headline": "'Paul George Got Robbed': Fans Explode Over Jayson Tatum Winning Cup MVP on 5-of-21 Shooting",
-      "id": "2026-12-13-1",
-      "league": "NBA",
-      "score": 8.3,
-      "slot": "am",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMihgFBVV95cUxQb3BRcmN1ZGZDZkN3U3VidFlVbkNjdnY1YkR2YjdDdW1YQThlZkhXdzZpcXFycjhlOENjcEhoLVNUSkI3WjlqVHNiMXR3eFRkeXNaeHlHYkc1ZXNkSGx1VmtnXzBTWWYxSkdqMm9lRjF0akVVa1FHSzlZQXZlRWNTd2JhalZrZw?oc=5",
-        "https://news.google.com/rss/articles/CBMicEFVX3lxTE1OblI1V1FIUkJrT3I3LXo3Z3Fna3RVaENrZmtHdGJPNks2U2w4ajlxazJhSEJvMldHREZJcEZQWXFEMGV0X0pKZV82RVdmNU0yX3F1VUF1UUlneHdFRjNsMFlxYnJ6SXp2VG5OR1dXM2I?oc=5"
-      ],
-      "status": "researched",
-      "why_now": "Massive fan backlash erupted across social media following Tatum's MVP announcement despite a horror shooting performance in the final."
-    },
-    {
-      "angle": "Aussie pride deep-dive: Highlighting the resilience of Australian talent abroad and the elite support system fostering their resurgence in the world's toughest league.",
-      "fact_sheet": {
-        "context": "Australian mainstream media highlighted the behind-the-scenes mentorship between a $377M NBA superstar and an Australian basketball star working through a grueling injury comeback, showcasing the resilience of Aussie talent and the elite support systems surrounding them in the NBA.",
-        "facts": [
-          {
-            "claim": "Contract value cited for the NBA megastar mentoring the Australian star",
-            "number": "$377M",
-            "source": "headline"
-          },
-          {
-            "claim": "Total NBA games scheduled on the date referenced in the league feed",
-            "number": "6",
-            "source": "today_games.data"
-          },
-          {
-            "claim": "Opening tip-off time in UTC for Boston Celtics at Brooklyn Nets",
-            "number": "20:00:00.000Z",
-            "source": "today_games.data[0].datetime"
-          }
-        ],
-        "hero_stat": {
-          "label": "Reported contract value of the NBA megastar mentor",
-          "value": "$377M",
-          "why": "Highlights the top-tier caliber of superstar guidance supporting an Australian star through injury rehabilitation."
-        },
-        "next_fixture": "Boston Celtics vs. Brooklyn Nets on Monday, 14 December 2026 at 7:00 AM AEDT (20:00 UTC, 13 December 2026).",
-        "unverified": [
-          "Specific player identities of the $377M superstar mentor and the Aussie star (not explicitly named in the raw data text)",
-          "Specific medical details, diagnosis, and rehabilitation duration of the Aussie player's injury",
-          "Direct quotes or logs from the behind-the-scenes mentorship sessions"
-        ]
-      },
-      "format": "carousel",
-      "headline": "How a $377M NBA Megastar Guided Aussie Star Through Grueling Injury Comeback",
-      "id": "2026-12-13-2",
-      "league": "NBA",
-      "score": 8.3,
-      "slot": "midday",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd2s2RmxjZ20zd0I1ai1iWXMyaHR3TjVQV3NzUHRHVmdvWm5obXk0ZVVYT1F1T3BhMW5pT2oxV0gwRUVsa1hneV9HaWlIQTB1SUpVZG85SXIwLTNid3VnVkx0d2NyT21rMmlqQlYzVjR3NDZELVVuT2FDRHBlSjlzN3RWa1BLc05Tb1Vpd2tNVHBMWHMwMjRFNk5mZ2xnMVV6X2xuYVJtdUk0TFZlMDFEM0V6dTdCSmRWTEVJQ1BZbHAyUlQxX0wtWWFlbUpZVThvQml6dzhxejZXenpxNmtNQ0hoYnExSlA3OXpFU3ZacDM0cHN4dDk1OFlGOEF5TnM4Ml83Y09JUXg?oc=5"
-      ],
-      "status": "researched",
-      "why_now": "Australian mainstream media revealed the untold behind-the-scenes mentorship between an elite NBA superstar and an Australian basketball star."
-    },
-    {
-      "angle": "Trade analysis: Visual breakdown of the trade assets, tactical fit next to Zion Williamson, and whether the Pelicans instantly jump into championship contention.",
-      "fact_sheet": {
-        "context": "The Brooklyn Nets have dealt forward Michael Porter Jr. to the New Orleans Pelicans in a significant four-player deal designed to upgrade New Orleans' wing scoring alongside franchise centerpiece Zion Williamson. Australian fans tracking MPJ's arrival can watch the Pelicans next in action against Sacramento on Monday afternoon (AEDT).",
-        "facts": [
-          {
-            "claim": "The confirmed trade between the Brooklyn Nets and New Orleans Pelicans involves a four-player package.",
-            "number": 4,
-            "source": "Story metadata (why_now)"
-          },
-          {
-            "claim": "New Orleans is scheduled to face the Sacramento Kings at Golden 1 Center at 02:00 UTC on 14 December 2026.",
-            "number": "02:00",
-            "source": "today_games.data[5].datetime"
-          },
-          {
-            "claim": "The Brooklyn Nets are scheduled to host the Boston Celtics at Barclays Center at 20:00 UTC on 13 December 2026.",
-            "number": "20:00",
-            "source": "today_games.data[0].datetime"
-          }
-        ],
-        "hero_stat": {
-          "label": "Players involved in blockbuster deal",
-          "value": "4",
-          "why": "A multi-player swap relocates Michael Porter Jr. to New Orleans to pair perimeter firepower with Zion Williamson."
-        },
-        "next_fixture": "New Orleans Pelicans at Sacramento Kings – Monday, 14 December 2026, 1:00 PM AEDT (Sunday, 13 December, 6:00 PM PT)",
-        "unverified": [
-          "Names and contract details of the other three players included in the swap",
-          "Draft picks, pick protections, or cash considerations included in the trade",
-          "Michael Porter Jr.'s current season scoring, rebounding, and 3-point shooting averages",
-          "Zion Williamson on/off court statistics alongside stretch-four forwards",
-          "Updated NBA Finals or Western Conference betting odds for the Pelicans"
-        ]
-      },
-      "format": "carousel",
-      "headline": "Blockbuster Deal: Brooklyn Nets Trade Michael Porter Jr. to New Orleans Pelicans",
-      "id": "2026-12-13-3",
-      "league": "NBA",
-      "score": 8.3,
-      "slot": "midday",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMif0FVX3lxTE1VenZUZndVNWplclZDcDJLdjRyT0llbDUwSzBqWWJpbUVxTmh5LWdfX1B0SGFHUm9zVVVJZ0ZBTmoxdEFjVC1NczNGVUpMTThpbXpObEtqLXo2c3pXdzJINnpvTGNUSEtGdjhsYVVjTlZtbDQ1RzluOWhxU21UN2s?oc=5",
-        "https://news.google.com/rss/articles/CBMikAJBVV95cUxNU1NFQ25ubC1rTk5mSS1VU2dIbXBCajBvaG5wd1A3VFBCbC1neFRVYi1sdHhZYldFVDlkZlN4UThUZXQ4YTExMTFmMGx3dk5SOVhaMldzQjk5RDFHWHpaRkVCRHFxRmUwdlJaUmxLMXoydk51YXZqVEo4QnFOR3pHVmpPek5ZUVpiUnF2eDk1QVo4aXJ6TFQtSWdSTzRfdkVnekxiVkJhXzdkSTl2QmhNXy02cXpWWEc4SzRTMHFSSzJNX0FzRWhpM0Z0RXh1dUt6eVlxWXUyellPQUVjZzZkUjhhRFJvVkpJcVdLUnZYeGc0OTU5Q3NtZlJBa1ZaczRIYUFvSGxrWmZ2czRTZTFtSA?oc=5"
-      ],
-      "status": "researched",
-      "why_now": "A confirmed four-player swap sent shockwaves through the league as MPJ heads to New Orleans to reshape the Western Conference landscape."
-    },
-    {
-      "angle": "Officiating controversy: Breakdown of the decisive blown whistle, Redick's fierce accountability stand, and how late-game calls are impacting Western playoff positioning.",
-      "format": "reel",
-      "headline": "NBA Admits Crucial Missed Call Against Lakers Following JJ Redick Outburst",
-      "id": "2026-12-13-4",
-      "league": "NBA",
-      "score": 7.8,
-      "slot": "midday",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa1FkRmx5RU9hWE80OFFqbExLcUVfUkh1VEx6QjJCVldIdDZhV3pxdXhwVkJncmd5YlU2X2ZzQi0ycnZEcHhJbDVqdzJfcXNmMlliSXdHcjZMSUlFYWlIZTFIZngwaGg4Z1?oc=5"
-      ],
-      "status": "scouted",
-      "why_now": "The NBA officially conceded a decisive officiating error in the final two minutes after Lakers head coach JJ Redick slammed the refereeing in his post-game press conference."
-    },
-    {
-      "angle": "Nostalgia and future outlook: What this historic separation of Seattle and Oklahoma City records means for iconic NBA heritage and the timing of the league's upcoming expansion teams.",
-      "format": "carousel",
-      "headline": "SuperSonics History Returning Home: Adam Silver Confirms Seattle Will Reclaim Legacy in Expansion",
-      "id": "2026-12-13-5",
-      "league": "NBA",
-      "score": 8.0,
-      "slot": "pm",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMinwFBVV95cUxPY1dpMG5WV0dPbkVsU2VQaWw3RW9kVzVReG4yNG4tMVM0T1F4Y1lORFE5TXlKMjBfel9XVWtfc1d4X3g2TXg4YkoxbzcwOG5XRmF4c3UxMUpwSWZTUHIzM0YxQWZhdFVPaFIxS3VDamdaQjd5WlllZzlDVFprTVZLdXZfN2hVRy05V1p2VTBLd3J1RnJ6bWkyek1nUWRTX0k?oc=5",
-        "https://news.google.com/rss/articles/CBMieEFVX3lxTE1sUk0tc0EzalpWVTVTWE0tWHJzd0VQUWhIc0t2NUh4M1QzNjFKaEhtX1hfc2lyaFBRV2dUd1pXRVNMV0l6X0RPSldRaC1MRUkxa1NDNUR2OXhaNmFINXlSaU56WHNHVjZyODNiUmw4ZVZtc3hORjgybg?oc=5"
-      ],
-      "status": "scouted",
-      "why_now": "NBA Commissioner Adam Silver confirmed Seattle will reclaim its name, records, and championship banner when league expansion proceeds."
-    },
-    {
-      "angle": "Domestic hoops culture: Sydney Kings standout prioritising genuine playing impact over passive ring chasing, resonating strongly with NBL and Australian basketball fans.",
-      "fact_sheet": {
-        "context": "The Sydney Morning Herald featured a Sydney Kings standout who rejected an NBA championship ring, rejecting modern 'ring culture' in favour of playing real minutes and making a genuine impact in Australian basketball. For Australian hoops fans, it reinforces the growing prestige and competitive pride within the NBL.",
-        "facts": [
-          {
-            "claim": "A Sydney Kings player chose to turn down an NBA championship ring to prioritise genuine on-court impact",
-            "number": "1",
-            "source": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS0djNm1aYU1PTFZqd0h2TUdGUmNiNGhNMU9OYU1Sa3JSX3B1ZmxsTDQyY2pIX3RTVTZzNmxjWWRXODY5OXlUU1lFbnFXSUlrZmlNT2gyVjdCNC1jTzFCcVdJZWZwd1ZCeWdBS3ZiUWRzaDdHMXRCOGlzcW9pQzNnMW5lWHJCSE9QNlNEUGZhMjBYUXBrZVVCY1pOTnFFNGN4dlhwYjREaFc1TV95X1YtYl9wR3lndEU?oc=5"
-          },
-          {
-            "claim": "Total NBA games scheduled on the upcoming slate across the league",
-            "number": "6",
-            "source": "today_games.data"
-          },
-          {
-            "claim": "Scheduled tip-off time in UTC for Brooklyn Nets vs Boston Celtics on the slate",
-            "number": "20:00",
-            "source": "today_games.data[0].datetime"
-          }
-        ],
-        "hero_stat": {
-          "label": "NBA Championship Ring Turned Down",
-          "value": "1",
-          "why": "Highlights an athlete choosing meaningful playing impact and domestic hoops culture over bench-sitting ring-chasing."
-        },
-        "next_fixture": "Boston Celtics vs Brooklyn Nets, scheduled for Monday, 14 December 2026 at 7:00 AM AEDT (Sydney Time) / 2026-12-13T20:00:00.000Z UTC.",
-        "unverified": [
-          "Specific identity/name of the Sydney Kings player referenced in the article headline",
-          "Name of the NBA franchise that offered the championship ring",
-          "Year and circumstances under which the championship ring was offered and declined",
-          "Player quotes, contract values, and personal career statistics from the Sydney Morning Herald article text"
-        ]
-      },
-      "format": "reel",
-      "headline": "Why Sydney Kings Star Turned Down an NBA Championship Ring",
-      "id": "2026-12-13-6",
-      "league": "NBA",
-      "score": 8.3,
-      "slot": "pm",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS0djNm1aYU1PTFZqd0h2TUdGUmNiNGhNMU9OYU1Sa3JSX3B1ZmxsTDQyY2pIX3RTVTZzNmxjWWRXODY5OXlUU1lFbnFXSUlrZmlNT2gyVjdCNC1jTzFCcVdJZWZwd1ZCeWdBS3ZiUWRzaDdHMXRCOGlzcW9pQzNnMW5lWHJCSE9QNlNEUGZhMjBYUXBrZVVCY1pOTnFFNGN4dlhwYjREaFc1TV95X1YtYl9wR3lndEU?oc=5"
-      ],
-      "status": "researched",
-      "why_now": "A feature by the Sydney Morning Herald revealed the untold principle and mindset behind an Australian basketball star turning his back on NBA ring culture."
-    },
-    {
-      "angle": "NBL-to-NBA pipeline: Spotlighting the rapid rise of local young talent, tracking whether he will follow in the footsteps of Josh Giddey and Dyson Daniels into the association.",
-      "format": "carousel",
-      "headline": "Brisbane Bullets Guard Turning NBA Heads as League Scouts Circle Australia",
-      "id": "2026-12-13-7",
-      "league": "NBA",
-      "score": 8.3,
-      "slot": "pm",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMihgFBVV95cUxPYURxd3E4YTVTNFRabnVNb1lIQUo5Zm00aXhULWFpN0pYMnFRWHk2UHktOFBheWR1OC1HWWhuV1RtZlJxZzk4c0FMNTJIUWJjV3ppbUdob01JNkgtU2x0cVU1VjFMSmJaSmhWeDhQRm03VkUtVXRpQmYtLVdtemtmY3RBamRtQQ?oc=5"
-      ],
-      "status": "scouted",
-      "why_now": "US veterans and NBA scouts have officially put an emerging NBL guard on notice following electric domestic displays."
-    }
-  ],
   "posts": {
     "am": {
       "beats": [
@@ -298,8 +22,13 @@
       "league": "NBA",
       "media": {
         "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-13-am",
+        "control_message_id": 18,
         "cover": "https://spor2u-bs.github.io/spor2u-media/2026-12-13/2026-12-13-am/cover.jpg",
         "cover_path": "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-13/2026-12-13-am/cover.jpg",
+        "message_ids": [
+          17,
+          18
+        ],
         "video": "https://spor2u-bs.github.io/spor2u-media/2026-12-13/2026-12-13-am/reel.mp4",
         "video_path": "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-13/2026-12-13-am/reel.mp4"
       },
@@ -420,7 +149,7 @@
           ]
         }
       },
-      "status": "designed",
+      "status": "sent_for_approval",
       "story_poll": {}
     },
     "midday": {
@@ -438,6 +167,15 @@
       "league": "NBA",
       "media": {
         "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-13-midday",
+        "control_message_id": 24,
+        "message_ids": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
         "slide_paths": [
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-13/2026-12-13-midday/slide_1.png",
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-13/2026-12-13-midday/slide_2.png",
@@ -750,7 +488,7 @@
           ]
         }
       },
-      "status": "designed"
+      "status": "sent_for_approval"
     },
     "pm": {
       "alt_text": "Last night's scores and stat leaders.",
@@ -767,6 +505,15 @@
       "league": "NBA",
       "media": {
         "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-13-pm",
+        "control_message_id": 30,
+        "message_ids": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
         "slide_paths": [
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-13/2026-12-13-pm/slide_1.png",
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-13/2026-12-13-pm/slide_2.png",
@@ -1079,7 +826,7 @@
           ]
         }
       },
-      "status": "designed"
+      "status": "sent_for_approval"
     }
   }
 }
