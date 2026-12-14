@@ -63,6 +63,24 @@ def to_sydney_display(iso_utc_str: str) -> str:
     return sydney_dt.strftime("%-I:%M %p %Z, %a %d %b")
 
 
+def to_sydney_date(iso_utc_str: str):
+    """Like to_sydney_display, but returns the plain Sydney-local date --
+    for bucketing games/matches by Sydney day. Needed because a provider's
+    own date-filter params (e.g. balldontlie's dates[]) are anchored to
+    that sport's home country's date, not Sydney's: a US night game can
+    fall on a different Sydney calendar date than the US date you queried,
+    so query a wide window and bucket by this instead of trusting the
+    provider's own per-day filtering to line up with Sydney."""
+    if not iso_utc_str:
+        return None
+    cleaned = iso_utc_str.replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(cleaned)
+    except ValueError:
+        return None
+    return dt.astimezone(SYDNEY_TZ).date()
+
+
 def today_str() -> str:
     return now_sydney().strftime("%Y-%m-%d")
 

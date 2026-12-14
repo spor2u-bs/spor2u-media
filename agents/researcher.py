@@ -21,9 +21,12 @@ Data coverage is uneven across free tiers (confirmed 13 Dec 2026):
 from __future__ import annotations
 
 import csv
+import re
 import time
 from datetime import timedelta
+from urllib.parse import quote, urlparse
 
+import feedparser
 import requests
 
 from agents.common import (
@@ -34,6 +37,7 @@ from agents.common import (
     now_sydney,
     require_env,
     save_json,
+    to_sydney_date,
     to_sydney_display,
 )
 
@@ -105,22 +109,39 @@ def _slim_bdl_games_response(resp: dict | None) -> dict:
 
 
 def fetch_nba() -> dict:
-    """Today's and yesterday's games, plus upcoming games in the next 7 days."""
+    """Today's and yesterday's games, plus upcoming games in the next 7 days.
+
+    balldontlie's dates[]/start_date/end_date params are anchored to the US
+    game date, not Sydney's -- an evening US game can land on the *next*
+    Sydney calendar day. Querying Sydney dates directly against those params
+    silently returned the wrong, still-"scheduled" games (confirmed 14 Dec
+    2026). Fixed by fetching a window wide enough to cover the offset either
+    way, then bucketing every game by its own actual Sydney date instead of
+    trusting the provider's per-day filtering to agree with Sydney's."""
     today = now_sydney().date()
-    yesterday = today - timedelta(days=1)
-    in_7_days = today + timedelta(days=7)
+    window_start = today - timedelta(days=3)
+    window_end = today + timedelta(days=7)
 
     def fetch():
+        raw = _bdl_get("/games", {"start_date": str(window_start), "end_date": str(window_end)}) or {}
+        games = raw.get("data", [])
+
+        yesterday_games, today_games, upcoming_games = [], [], []
+        for g in games:
+            game_date = to_sydney_date(g.get("datetime") or "")
+            if game_date is None:
+                continue
+            if game_date == today - timedelta(days=1):
+                yesterday_games.append(g)
+            elif game_date == today:
+                today_games.append(g)
+            elif today < game_date <= today + timedelta(days=7):
+                upcoming_games.append(g)
+
         return {
-            "yesterday_games": _slim_bdl_games_response(
-                _bdl_get("/games", {"dates[]": str(yesterday)})
-            ),
-            "today_games": _slim_bdl_games_response(
-                _bdl_get("/games", {"dates[]": str(today)})
-            ),
-            "upcoming_games": _slim_bdl_games_response(
-                _bdl_get("/games", {"start_date": str(today), "end_date": str(in_7_days)})
-            ),
+            "yesterday_games": {"data": [_slim_bdl_game(g) for g in yesterday_games]},
+            "today_games": {"data": [_slim_bdl_game(g) for g in today_games]},
+            "upcoming_games": {"data": [_slim_bdl_game(g) for g in upcoming_games]},
         }
 
     return _cached_or("nba", fetch) or {}
@@ -195,25 +216,37 @@ def _slim_fd_scorers(resp: dict | None) -> list[dict]:
 
 
 def fetch_epl() -> dict:
+    """football-data's dateFrom/dateTo filter on UTC date, not Sydney's --
+    a Saturday UK-evening kickoff is already Sunday morning AEDT, so (per
+    the same class of bug found in fetch_nba) query a window wide enough to
+    cover the offset either way and bucket each match by its own actual
+    Sydney date, rather than trusting the provider's date filter to agree
+    with Sydney's calendar."""
     today = now_sydney().date()
-    in_7_days = today + timedelta(days=7)
+    window_start = today - timedelta(days=3)
+    window_end = today + timedelta(days=7)
 
     def fetch():
+        raw = _fd_get(
+            "/competitions/PL/matches", {"dateFrom": str(window_start), "dateTo": str(window_end)}
+        ) or {}
+        matches = raw.get("matches", [])
+
+        recent_matches, upcoming_matches = [], []
+        for m in matches:
+            match_date = to_sydney_date(m.get("utcDate", ""))
+            if match_date is None:
+                continue
+            if today - timedelta(days=1) <= match_date <= today:
+                recent_matches.append(m)
+            elif today < match_date <= today + timedelta(days=7):
+                upcoming_matches.append(m)
+
         return {
             "standings": _slim_fd_standings(_fd_get("/competitions/PL/standings")),
             "scorers": _slim_fd_scorers(_fd_get("/competitions/PL/scorers", {"limit": 10})),
-            "recent_matches": _slim_fd_matches_response(
-                _fd_get(
-                    "/competitions/PL/matches",
-                    {"dateFrom": str(today - timedelta(days=1)), "dateTo": str(today)},
-                )
-            ),
-            "upcoming_matches": _slim_fd_matches_response(
-                _fd_get(
-                    "/competitions/PL/matches",
-                    {"dateFrom": str(today), "dateTo": str(in_7_days)},
-                )
-            ),
+            "recent_matches": {"matches": [_slim_fd_match(m) for m in recent_matches]},
+            "upcoming_matches": {"matches": [_slim_fd_match(m) for m in upcoming_matches]},
         }
 
     return _cached_or("epl", fetch) or {}
@@ -391,3 +424,88 @@ def detect_upset(league: str) -> dict | None:
                 "score": f"{home_score}-{away_score}",
             }
     return best
+
+
+# --- News (reputable sources only, not clickbait aggregators) ------------
+
+NEWS_USER_AGENT = f"spor2u-media/1.0 (contact: {CONTACT_EMAIL})"
+
+# Direct RSS feeds from established sports journalism -- real summaries,
+# reliable direct article links. Preferred over Google News, whose RSS
+# links are obfuscated redirects that need JS to resolve and are frequently
+# blocked by the target site's own bot protection (confirmed 14 Dec 2026).
+REPUTABLE_FEEDS = {
+    "NBA": ["https://www.espn.com/espn/rss/nba/news"],
+    "EPL": [
+        "http://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://www.espn.com/espn/rss/soccer/news",
+    ],
+}
+
+# Fallback for leagues without a reliable direct feed (AFL, NRL): Google
+# News RSS, filtered to only these reputable domains, headline + source
+# only (no fabricated body text) since the article link itself can't be
+# reliably resolved.
+REPUTABLE_DOMAINS = {
+    "afl.com.au", "nrl.com", "foxsports.com.au", "news.com.au", "smh.com.au",
+    "theage.com.au", "heraldsun.com.au", "abc.net.au", "theguardian.com",
+    "espn.com", "bbc.co.uk", "bbc.com", "skysports.com", "theathletic.com",
+}
+
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _strip_html(text: str) -> str:
+    return re.sub(r"\s+", " ", _HTML_TAG_RE.sub(" ", text)).strip()
+
+
+def _fetch_feed_items(url: str) -> list[dict]:
+    try:
+        feed = feedparser.parse(url, request_headers={"User-Agent": NEWS_USER_AGENT})
+    except Exception as e:
+        log.warning("News feed failed for %s: %s", url, e)
+        return []
+    return [
+        {
+            "title": e.get("title", ""),
+            "summary": _strip_html(e.get("summary", "")),
+            "link": e.get("link", ""),
+        }
+        for e in feed.entries
+    ]
+
+
+def _fallback_google_news(league: str, max_items: int) -> list[dict]:
+    url = f"https://news.google.com/rss/search?q={quote(league)}&hl=en-AU&gl=AU&ceid=AU:en"
+    try:
+        feed = feedparser.parse(url, request_headers={"User-Agent": NEWS_USER_AGENT})
+    except Exception as e:
+        log.warning("Google News fallback failed for %s: %s", league, e)
+        return []
+    items = []
+    for e in feed.entries:
+        source_href = (e.get("source") or {}).get("href", "")
+        domain = urlparse(source_href).netloc.replace("www.", "")
+        if not any(domain == d or domain.endswith("." + d) for d in REPUTABLE_DOMAINS):
+            continue
+        items.append({
+            "title": e.get("title", ""),
+            "summary": "",  # Google News RSS has no real body, just the headline repeated
+            "source": (e.get("source") or {}).get("title", domain),
+        })
+        if len(items) >= max_items:
+            break
+    return items
+
+
+def get_news(league: str, max_items: int = 3) -> list[dict]:
+    """Recent news for this league from reputable sources only. NBA/EPL use
+    direct feeds with real summaries; AFL/NRL fall back to source-filtered
+    Google News headlines (no body text available for those)."""
+    feeds = REPUTABLE_FEEDS.get(league)
+    if not feeds:
+        return _fallback_google_news(league, max_items)
+    items = []
+    for url in feeds:
+        items.extend(_fetch_feed_items(url))
+    return items[:max_items]
