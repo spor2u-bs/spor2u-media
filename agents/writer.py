@@ -52,6 +52,26 @@ def _leaders_rows(leaders: list[dict]) -> list[dict]:
     return rows
 
 
+# A 14-row results list visibly overflowed the rendered card (confirmed
+# 14 Dec 2026); 8 is the largest that reliably fits in one slide.
+MAX_ROWS_PER_SLIDE = 8
+
+
+def _list_slides(league: str, title: str, rows: list[dict]) -> list[dict]:
+    """Chunk rows across multiple slides rather than truncate or overflow --
+    "informative about live results" means showing all of them, even on a
+    day with an unusually full slate."""
+    if not rows:
+        return []
+    chunks = [rows[i:i + MAX_ROWS_PER_SLIDE] for i in range(0, len(rows), MAX_ROWS_PER_SLIDE)]
+    if len(chunks) == 1:
+        return [{"kind": "list", "league": league, "title": title, "rows": chunks[0]}]
+    return [
+        {"kind": "list", "league": league, "title": f"{title} ({i + 1}/{len(chunks)})", "rows": chunk}
+        for i, chunk in enumerate(chunks)
+    ]
+
+
 def _ladder_rows(ladder: list[dict], top_n: int = 8) -> list[dict]:
     rows = []
     for row in ladder[:top_n]:
@@ -141,20 +161,16 @@ def write_league_digest(
 
     slides = [{"kind": "stat", "title": checked["hook_title"], "body": checked["hook_subtitle"]}]
 
-    score_rows = _scoreboard_rows(league, scoreboard)
-    if score_rows:
-        slides.append({"kind": "list", "league": league, "title": f"{league} Results", "rows": score_rows})
+    slides.extend(_list_slides(league, f"{league} Results", _scoreboard_rows(league, scoreboard)))
 
     if checked.get("news_summary"):
         slides.append({"kind": "stat", "title": "In the news", "body": checked["news_summary"]})
 
-    leader_rows = _leaders_rows(leaders)
-    if leader_rows:
-        slides.append({"kind": "list", "league": league, "title": f"{league} Top Scorers", "rows": leader_rows})
+    slides.extend(_list_slides(league, f"{league} Top Scorers", _leaders_rows(leaders)))
 
     if extra:
         if extra.get("type") == "ladder":
-            slides.append({"kind": "list", "league": league, "title": f"{league} Ladder", "rows": _ladder_rows(extra["ladder"])})
+            slides.extend(_list_slides(league, f"{league} Ladder", _ladder_rows(extra["ladder"])))
         elif extra.get("type") == "upset":
             slides.append({
                 "kind": "upset", "league": league,

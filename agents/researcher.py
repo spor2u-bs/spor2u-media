@@ -355,17 +355,31 @@ def in_season_leagues() -> list[str]:
 # --- Scoreboard / stat leaders / ladder / upsets --------------------------
 
 def get_scoreboard(league: str) -> list[dict]:
-    """Yesterday's completed games for this league, as clean rows."""
+    """The most recently completed slate of games for this league. Not
+    rigidly "yesterday" -- if the pipeline runs later in the day and
+    today's Sydney-dated games have *also* finished by then (NBA's Sydney-
+    morning tip-offs are often done well before a non-morning run), those
+    are more recent and belong in the post too, so both buckets are
+    combined and filtered to completed games only."""
     if league == "NBA":
-        games = fetch_nba().get("yesterday_games", {}).get("data", [])
+        data = fetch_nba()
+        games = data.get("yesterday_games", {}).get("data", []) + data.get("today_games", {}).get("data", [])
         return [g for g in games if g.get("status") == "final"]
     if league == "EPL":
+        # recent_matches already spans yesterday+today Sydney dates (see
+        # fetch_epl's bucketing window).
         matches = fetch_epl().get("recent_matches", {}).get("matches", [])
         return [m for m in matches if m.get("status") == "FINISHED"]
     if league == "AFL":
         games = fetch_afl().get("games", {}).get("games", [])
-        yesterday = (now_sydney().date() - timedelta(days=1)).isoformat()
-        return [g for g in games if str(g.get("date", "")).startswith(yesterday) and g.get("complete") == 100]
+        today = now_sydney().date()
+        yesterday_str = (today - timedelta(days=1)).isoformat()
+        today_str_ = today.isoformat()
+        return [
+            g for g in games
+            if (str(g.get("date", "")).startswith(yesterday_str) or str(g.get("date", "")).startswith(today_str_))
+            and g.get("complete") == 100
+        ]
     return []  # NRL: no free API
 
 

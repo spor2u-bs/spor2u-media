@@ -12,6 +12,16 @@
       "league": "EPL",
       "media": {
         "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-14-epl",
+        "control_message_id": 37,
+        "message_ids": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
         "slide_paths": [
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_1.png",
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_2.png",
@@ -529,11 +539,11 @@
           }
         ]
       },
-      "status": "designed"
+      "status": "sent_for_approval"
     },
     "NBA": {
       "alt_text": "NBA daily update: results, news and stats.",
-      "caption": "Memphis dominated Milwaukee in a high-scoring 136-103 Sunday victory. 🏀\n\nSunday's eight-game slate was headlined by big offensive performances, with Memphis putting up 136 points against the Bucks and Denver scoring 137 in their win over Utah. Elsewhere, Michael Porter Jr. dropped 28 points in his Pelicans debut to help New Orleans end a three-game losing streak with a 122-110 win over the Kings. Meanwhile, major injury news emerged as Spurs guard De'Aaron Fox is set to miss several weeks with a right hamstring strain, while Luka Doncic remains sidelined for the Lakers due to a calf contusion. 🔥\n\nWhich performance stood out to you the most on Sunday? Share your thoughts below.\n\nFollow along on Spor2u.\n\n#NBA #Grizzlies #Bucks #Pelicans #spor2u",
+      "caption": "Michael Porter Jr. sparks New Orleans in an impressive 28-point debut. 🏀\n\nPorter's 28-point display propelled the Pelicans to a 122-110 victory over the Sacramento Kings, halting a three-game losing run. Meanwhile, injury concerns mounted elsewhere in the West, with Spurs guard De'Aaron Fox sidelined for several weeks due to a right hamstring strain. In Los Angeles, Luka Doncic will sit out a second straight match with a right calf contusion when the Lakers host New Orleans.\n\nHow do you see these key absences impacting the Western Conference standings?\n\nFollow along on Spor2u.\n\n#NBA #Pelicans #Kings #Spurs #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
@@ -546,21 +556,22 @@
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_1.png",
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_2.png",
           "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_3.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_4.png"
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_4.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_5.png"
         ],
         "slides": [
           "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_1.png",
           "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_2.png",
           "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_4.png"
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_4.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_5.png"
         ]
       },
-      "post_time": "07:30",
       "slides": [
         {
-          "body": "Sunday's eight-game slate featured high-scoring wins for Memphis and Denver alongside significant league injury updates.",
+          "body": "New Orleans snapped a three-game skid with a 122-110 victory against Sacramento.",
           "kind": "stat",
-          "title": "Grizzlies dominant in 136-103 victory over Milwaukee Bucks"
+          "title": "Porter Scores 28 in Winning Debut for Pelicans"
         },
         {
           "kind": "list",
@@ -599,19 +610,49 @@
               "value": "121-114"
             }
           ],
-          "title": "NBA Results"
+          "title": "NBA Results (1/2)"
         },
         {
-          "body": "Michael Porter Jr. recorded 28 points in his Pelicans debut to help New Orleans end a three-game skid with a 122-110 win over the Kings. Elsewhere, Spurs guard De'Aaron Fox is expected to miss several weeks with a right hamstring strain. Meanwhile, Luka Doncic will miss a second straight game for the Lakers due to a right calf contusion.",
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics @ Brooklyn Nets",
+              "value": "115-105"
+            },
+            {
+              "label": "Toronto Raptors @ Oklahoma City Thunder",
+              "value": "110-116"
+            },
+            {
+              "label": "Detroit Pistons @ Indiana Pacers",
+              "value": "108-122"
+            },
+            {
+              "label": "Houston Rockets @ Chicago Bulls",
+              "value": "107-115"
+            },
+            {
+              "label": "LA Clippers @ San Antonio Spurs",
+              "value": "106-111"
+            },
+            {
+              "label": "New Orleans Pelicans @ Sacramento Kings",
+              "value": "122-110"
+            }
+          ],
+          "title": "NBA Results (2/2)"
+        },
+        {
+          "body": "Michael Porter Jr. recorded 28 points in his debut for New Orleans, steering the Pelicans to a 122-110 win over the Sacramento Kings to end a three-game slide. Meanwhile, San Antonio Spurs guard De'Aaron Fox is expected to miss several weeks after sustaining a right hamstring strain. In Los Angeles, Luka Doncic will miss a second straight match with a right calf contusion when the Lakers host the Pelicans on Monday night.",
           "kind": "stat",
           "title": "In the news"
         },
         {
-          "body": "Head to the comments to share your thoughts on the latest scores and team news.",
-          "title": "Which performance was most impressive on Sunday?"
+          "body": "Share your thoughts on how teams adapt their rotations over the coming fixtures.",
+          "title": "How will key injuries reshape conference standings?"
         }
       ],
-      "slot": "NBA",
       "source": {
         "extra": null,
         "leaders": [],
@@ -705,6 +746,60 @@
             "status": "final",
             "visitor_team": "Atlanta Hawks",
             "visitor_team_score": 121
+          },
+          {
+            "date_sydney": "7:00 AM AEDT, Mon 14 Dec",
+            "home_team": "Brooklyn Nets",
+            "home_team_score": 105,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Boston Celtics",
+            "visitor_team_score": 115
+          },
+          {
+            "date_sydney": "7:30 AM AEDT, Mon 14 Dec",
+            "home_team": "Oklahoma City Thunder",
+            "home_team_score": 116,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Toronto Raptors",
+            "visitor_team_score": 110
+          },
+          {
+            "date_sydney": "9:00 AM AEDT, Mon 14 Dec",
+            "home_team": "Indiana Pacers",
+            "home_team_score": 122,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Detroit Pistons",
+            "visitor_team_score": 108
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 14 Dec",
+            "home_team": "Chicago Bulls",
+            "home_team_score": 115,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Houston Rockets",
+            "visitor_team_score": 107
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Mon 14 Dec",
+            "home_team": "San Antonio Spurs",
+            "home_team_score": 111,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "LA Clippers",
+            "visitor_team_score": 106
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Mon 14 Dec",
+            "home_team": "Sacramento Kings",
+            "home_team_score": 110,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "New Orleans Pelicans",
+            "visitor_team_score": 122
           }
         ]
       },
