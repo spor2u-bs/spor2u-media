@@ -128,17 +128,9 @@ def _find_post_by_message_id(posts: dict, message_id: int):
 
 
 _REDO_DISPATCH = {
-    "scoreboard_reel": lambda source, item_id, pick, note: writer.write_scoreboard_reel(
-        source["scoreboard"], item_id, pick, redo_note=note
-    ),
-    "scoreboard_carousel": lambda source, item_id, pick, note: writer.write_scoreboard_carousel(
-        source["scoreboard"], source["leaders"], item_id, pick, redo_note=note
-    ),
-    "ladder_carousel": lambda source, item_id, pick, note: writer.write_ladder_carousel(
-        source["league"], source["ladder"], item_id, pick, redo_note=note
-    ),
-    "upset_carousel": lambda source, item_id, pick, note: writer.write_upset_carousel(
-        source["upset"], item_id, pick, redo_note=note
+    "league_digest": lambda source, item_id, pick, note: writer.write_league_digest(
+        source["league"], source["scoreboard"], source["leaders"], source["news"], source["extra"],
+        item_id, pick, redo_note=note,
     ),
 }
 

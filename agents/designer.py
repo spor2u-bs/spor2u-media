@@ -43,16 +43,16 @@ def build_utm_link(item_id: str, medium: str = "bio") -> str:
     return f"https://spor2u.app/?utm_source=instagram&utm_medium={medium}&utm_campaign={item_id}"
 
 
-def _cta_button_text(leagues, live_comps: dict, has_real_pick: bool) -> str:
-    leagues = [leagues] if isinstance(leagues, str) else leagues
-    any_live = any(live_comps.get(lg, False) for lg in leagues)
-    if not any_live:
-        return "Coming soon to Spor2u"
+def _cta_button_text(league: str, live_comps: dict, has_real_pick: bool) -> str:
+    """Sport-specific, per Blake's request -- the CTA always names the
+    league the post is actually about, not a generic "Spor2u" plug."""
+    if not live_comps.get(league, False):
+        return f"{league} coming soon to Spor2u"
     if has_real_pick:
-        return "Make your pick → link in bio"
+        return f"Predict {league} → link in bio"
     # Live league, but nothing here is a real predictable outcome -- don't
     # claim "Make your pick" for something Spor2u doesn't actually support.
-    return "Follow along on Spor2u"
+    return f"Follow {league} on Spor2u"
 
 
 def _render_html_to_image(template_name: str, context: dict, out_path: Path, size: tuple, page, image_type: str = "png") -> None:
@@ -72,7 +72,7 @@ def _render_html_to_image(template_name: str, context: dict, out_path: Path, siz
 
 def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[Path]:
     slides = post["slides"]
-    featured_leagues = post.get("featured_leagues") or [post.get("league")]
+    league = post.get("league")
     paths = []
     for i, slide in enumerate(slides):
         is_last = i == len(slides) - 1
@@ -84,7 +84,7 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
                 "cta_headline": slide.get("title", ""),
                 "cta_subtext": slide.get("body", ""),
                 "cta_button_text": _cta_button_text(
-                    featured_leagues, live_comps, post.get("has_real_pick", False)
+                    league, live_comps, post.get("has_real_pick", False)
                 ),
             }
         else:
@@ -126,7 +126,7 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
 
 def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tuple[list[Path], Path]:
     beats = post["beats"]
-    featured_leagues = post.get("featured_leagues") or [post.get("league")]
+    league = post.get("league")
     frame_paths = []
     for i, beat_text in enumerate(beats):
         is_last = i == len(beats) - 1
@@ -138,7 +138,7 @@ def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tup
                 "cta_headline": beat_text,
                 "cta_subtext": post.get("story_poll", {}).get("question", ""),
                 "cta_button_text": _cta_button_text(
-                    featured_leagues, live_comps, post.get("has_real_pick", False)
+                    league, live_comps, post.get("has_real_pick", False)
                 ),
             }
         else:

@@ -1,8 +1,12 @@
-"""Assembles the day's 3 posts directly from structured stats data.
+"""Assembles one post per in-season league, each combining results, stat
+leaders, real news from reputable sources, and (when relevant) a weekly
+ladder or today's upset -- all from structured data, no LLM judgment about
+"what's an interesting story" needed.
 
-No LLM judgment about "what's an interesting story" happens here -- every
-post type is fixed: scores (am), scores + stat leaders (midday), and a
-weekly ladder or an upset alert (pm, whichever applies that day).
+Each league posts at a fixed time of day (spread across the day so the
+audience gets a predictable schedule per sport) -- a day with fewer
+in-season leagues simply has fewer posts, rather than forcing unrelated
+leagues together into shared slots.
 """
 
 from __future__ import annotations
@@ -12,33 +16,30 @@ from agents.common import get_logger, now_sydney, today_str
 
 log = get_logger("digest")
 
-FIXTURE_LEAGUES = ("NBA", "EPL", "AFL")  # leagues whose in-season check means "has upcoming fixtures"
-
-
-def _has_upcoming_fixture(leagues: list[str]) -> bool:
-    return any(league in FIXTURE_LEAGUES for league in leagues)
-
-
-def _pick_ladder_league(leagues: list[str]) -> tuple[str, list[dict]] | None:
-    for league in leagues:
-        ladder = researcher.get_ladder(league)
-        if ladder:
-            return league, ladder
-    return None
-
-
-def _pick_upset(leagues: list[str]) -> dict | None:
-    best = None
-    for league in leagues:
-        upset = researcher.detect_upset(league)
-        if upset and (best is None or upset["rank_gap"] > best["rank_gap"]):
-            best = upset
-    return best
+# Spread across the day; a league only posts if it's actually in season.
+# Change here to retime any league -- see README.
+LEAGUE_POST_TIME = {
+    "NBA": (7, 30),
+    "NRL": (12, 0),
+    "AFL": (16, 0),
+    "EPL": (19, 30),
+}
 
 
 def is_ladder_day() -> bool:
-    """Weekly cadence for the ladder/award-favourites post."""
+    """Weekly cadence for the ladder/award-favourites addition."""
     return now_sydney().weekday() == 0  # Monday
+
+
+def _build_extra(league: str) -> dict | None:
+    if is_ladder_day():
+        ladder = researcher.get_ladder(league)
+        if ladder:
+            return {"type": "ladder", "ladder": ladder}
+    upset = researcher.detect_upset(league)
+    if upset:
+        return {"type": "upset", **upset}
+    return None
 
 
 def assemble_today() -> dict:
@@ -46,38 +47,21 @@ def assemble_today() -> dict:
     leagues = researcher.in_season_leagues()
     log.info("In-season leagues: %s", leagues)
 
-    scoreboard = {league: researcher.get_scoreboard(league) for league in leagues}
-    leaders = {league: researcher.get_stat_leaders(league) for league in leagues}
-    has_real_pick = _has_upcoming_fixture(leagues)
-
     posts = {}
+    for league in leagues:
+        scoreboard = researcher.get_scoreboard(league)
+        leaders = researcher.get_stat_leaders(league)
+        news = researcher.get_news(league)
+        extra = _build_extra(league)
+        has_real_pick = True  # the app always supports predicting this league while it's in season
 
-    am_post = writer.write_scoreboard_reel(scoreboard, f"{date}-am", has_real_pick)
-    if am_post:
-        am_post["slot"] = "am"
-        posts["am"] = am_post
-
-    midday_post = writer.write_scoreboard_carousel(scoreboard, leaders, f"{date}-midday", has_real_pick)
-    if midday_post:
-        midday_post["slot"] = "midday"
-        posts["midday"] = midday_post
-
-    pm_post = None
-    if is_ladder_day():
-        picked = _pick_ladder_league(leagues)
-        if picked:
-            league, ladder = picked
-            pm_post = writer.write_ladder_carousel(league, ladder, f"{date}-pm", has_real_pick)
-    if pm_post is None:
-        upset = _pick_upset(leagues)
-        if upset:
-            pm_post = writer.write_upset_carousel(upset, f"{date}-pm", has_real_pick)
-    if pm_post is None:
-        # Fallback: no ladder day and no upset today -- reuse the scoreboard
-        # carousel content rather than leave the slot empty.
-        pm_post = writer.write_scoreboard_carousel(scoreboard, leaders, f"{date}-pm", has_real_pick)
-    if pm_post:
-        pm_post["slot"] = "pm"
-        posts["pm"] = pm_post
+        post = writer.write_league_digest(
+            league, scoreboard, leaders, news, extra, f"{date}-{league.lower()}", has_real_pick
+        )
+        if post:
+            hour, minute = LEAGUE_POST_TIME.get(league, (12, 0))
+            post["slot"] = league
+            post["post_time"] = f"{hour:02d}:{minute:02d}"
+            posts[league] = post
 
     return posts

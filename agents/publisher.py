@@ -42,8 +42,6 @@ GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 # this if that ever changes.
 IS_AI_GENERATED = False
 
-SLOT_TIMES = {"am": (7, 30), "midday": (12, 30), "pm": (19, 30)}
-
 MAX_RETRIES = 2
 VIDEO_POLL_SECONDS = 10
 VIDEO_POLL_TIMEOUT_SECONDS = 5 * 60
@@ -84,11 +82,12 @@ def _notify(text: str) -> None:
         log.error("Could not send Telegram notification: %s", e)
 
 
-def _slot_has_passed(slot: str) -> bool:
-    hour, minute = SLOT_TIMES[slot]
+def _post_time_has_passed(post_time: str) -> bool:
+    """post_time is "HH:MM" Sydney time, set by agents/digest.py per league."""
+    hour, minute = (int(p) for p in post_time.split(":"))
     now = now_sydney()
-    slot_time = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    return now >= slot_time
+    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return now >= target
 
 
 def _check_publishing_limit() -> bool:
@@ -215,7 +214,7 @@ def run() -> None:
         (slot, post) for slot, post in posts.items()
         if post.get("status") == "approved"
         and post["item_id"] not in posted_ids
-        and _slot_has_passed(slot)
+        and _post_time_has_passed(post.get("post_time", "00:00"))
     ]
     if not due:
         log.info("Nothing due for publishing right now")
