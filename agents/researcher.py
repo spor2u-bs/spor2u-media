@@ -232,20 +232,23 @@ def fetch_epl() -> dict:
         ) or {}
         matches = raw.get("matches", [])
 
-        recent_matches, upcoming_matches = [], []
+        yesterday_matches, today_matches, upcoming_matches = [], [], []
         for m in matches:
             match_date = to_sydney_date(m.get("utcDate", ""))
             if match_date is None:
                 continue
-            if today - timedelta(days=1) <= match_date <= today:
-                recent_matches.append(m)
+            if match_date == today - timedelta(days=1):
+                yesterday_matches.append(m)
+            elif match_date == today:
+                today_matches.append(m)
             elif today < match_date <= today + timedelta(days=7):
                 upcoming_matches.append(m)
 
         return {
             "standings": _slim_fd_standings(_fd_get("/competitions/PL/standings")),
             "scorers": _slim_fd_scorers(_fd_get("/competitions/PL/scorers", {"limit": 10})),
-            "recent_matches": {"matches": [_slim_fd_match(m) for m in recent_matches]},
+            "yesterday_matches": {"matches": [_slim_fd_match(m) for m in yesterday_matches]},
+            "today_matches": {"matches": [_slim_fd_match(m) for m in today_matches]},
             "upcoming_matches": {"matches": [_slim_fd_match(m) for m in upcoming_matches]},
         }
 
@@ -355,30 +358,23 @@ def in_season_leagues() -> list[str]:
 # --- Scoreboard / stat leaders / ladder / upsets --------------------------
 
 def get_scoreboard(league: str) -> list[dict]:
-    """The most recently completed slate of games for this league. Not
-    rigidly "yesterday" -- if the pipeline runs later in the day and
-    today's Sydney-dated games have *also* finished by then (NBA's Sydney-
-    morning tip-offs are often done well before a non-morning run), those
-    are more recent and belong in the post too, so both buckets are
-    combined and filtered to completed games only."""
+    """Today's (Sydney calendar date) completed games for this league --
+    deliberately not yesterday's, per Blake's call; each league's
+    LEAGUE_POST_TIME in agents/digest.py is set for when that day's own
+    slate has actually finished, so "today" is always a real, complete
+    picture by the time this is read, not an empty/partial one."""
     if league == "NBA":
-        data = fetch_nba()
-        games = data.get("yesterday_games", {}).get("data", []) + data.get("today_games", {}).get("data", [])
+        games = fetch_nba().get("today_games", {}).get("data", [])
         return [g for g in games if g.get("status") == "final"]
     if league == "EPL":
-        # recent_matches already spans yesterday+today Sydney dates (see
-        # fetch_epl's bucketing window).
-        matches = fetch_epl().get("recent_matches", {}).get("matches", [])
+        matches = fetch_epl().get("today_matches", {}).get("matches", [])
         return [m for m in matches if m.get("status") == "FINISHED"]
     if league == "AFL":
         games = fetch_afl().get("games", {}).get("games", [])
-        today = now_sydney().date()
-        yesterday_str = (today - timedelta(days=1)).isoformat()
-        today_str_ = today.isoformat()
+        today_str_ = now_sydney().date().isoformat()
         return [
             g for g in games
-            if (str(g.get("date", "")).startswith(yesterday_str) or str(g.get("date", "")).startswith(today_str_))
-            and g.get("complete") == 100
+            if str(g.get("date", "")).startswith(today_str_) and g.get("complete") == 100
         ]
     return []  # NRL: no free API
 

@@ -16,13 +16,24 @@ from agents.common import get_logger, now_sydney, today_str
 
 log = get_logger("digest")
 
-# Spread across the day; a league only posts if it's actually in season.
+# Each time is set for when that day's Sydney-dated slate has actually
+# finished -- get_scoreboard only shows *today's* completed games (not
+# yesterday's), so posting before the slate wraps up would mean an empty
+# or incomplete post. A league only posts if it's actually in season.
 # Change here to retime any league -- see README.
 LEAGUE_POST_TIME = {
-    "NBA": (7, 30),
-    "NRL": (12, 0),
-    "AFL": (16, 0),
-    "EPL": (19, 30),
+    # NBA tips off US-evening, landing Sydney-morning through ~2pm AEDT;
+    # games run ~2.5h, so the full day's slate isn't done until ~4:30pm.
+    "NBA": (18, 0),
+    # EPL kicks off UK-afternoon/evening, landing Sydney ~2-5am AEDT and
+    # wrapping by ~7am -- an early slot already captures the full slate.
+    "EPL": (7, 30),
+    # AFL/NRL are Australian-local competitions that often play night
+    # fixtures -- no real season data to validate against yet (both
+    # off-season as of Dec 2026), so these are a reasonable placeholder;
+    # revisit once each season actually starts.
+    "AFL": (21, 0),
+    "NRL": (21, 30),
 }
 
 
