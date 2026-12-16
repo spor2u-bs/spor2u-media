@@ -1,96 +1,50 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-17",
+  "generated": [
+    "EPL"
+  ],
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "Arsenal stretch their Premier League lead as Manchester United remain in 19th.\n\nMartin Odegaard scored twice as Arsenal thrashed Bournemouth 4-1 at Emirates Stadium, moving six points clear at the top of the ladder with 34 points. At the other end, Jean-Philippe Mateta bagged a double to guide Crystal Palace to a 2-1 victory over Manchester United, keeping United stuck in 19th place with just 11 points from 15 matches. Elsewhere, Nicolas Jackson netted a hat-trick in Aston Villa's 6-0 rout of Coventry City, while Manchester City and Chelsea played out a 3-3 draw.\n\nCan Manchester United turn their season around and escape the relegation zone?\n\nFollow along on Spor2u.\n\n#EPL #Arsenal #ManUtd #spor2u",
+      "caption": "Arsenal pull away at the summit as Manchester United’s nightmare continues. ⚽\n\nMartin Odegaard scored twice at Emirates Stadium to guide Arsenal past Bournemouth and bolster their Premier League title defence. In contrast, Manchester United remain stranded in the relegation zone after bottom-placed Crystal Palace secured a vital win courtesy of a Jean-Philippe Mateta brace. Elsewhere, Hull City climbed to sixth by extending their unbeaten streak to five matches, punishing Tottenham 2-0 via an Antonin Kinsky own goal and an Oli McBurnie penalty.\n\nWhere do you see Manchester United finishing this season?\n\nFollow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
       "headline": "EPL daily digest",
-      "item_id": "2026-12-14-epl",
+      "item_id": "2026-12-17-epl",
       "league": "EPL",
       "media": {
-        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-14-epl",
-        "control_message_id": 37,
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-17-epl",
+        "control_message_id": 53,
         "message_ids": [
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37
+          49,
+          50,
+          51,
+          52,
+          53
         ],
         "slide_paths": [
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_1.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_2.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_3.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_4.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_5.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-epl/slide_6.png"
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-17/2026-12-17-epl/slide_1.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-17/2026-12-17-epl/slide_2.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-17/2026-12-17-epl/slide_3.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-17/2026-12-17-epl/slide_4.png"
         ],
         "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-epl/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-epl/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-epl/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-epl/slide_4.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-epl/slide_5.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-epl/slide_6.png"
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-17/2026-12-17-epl/slide_1.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-17/2026-12-17-epl/slide_2.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-17/2026-12-17-epl/slide_3.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-17/2026-12-17-epl/slide_4.png"
         ]
       },
-      "post_time": "19:30",
+      "post_time": "07:30",
       "slides": [
         {
-          "body": "Martin Odegaard scored twice in Arsenal's 4-1 win, while Jean-Philippe Mateta secured victory for Crystal Palace.",
+          "body": "Martin Odegaard struck twice for the leaders, while Jean-Philippe Mateta's double kept United in the relegation zone.",
           "kind": "stat",
-          "title": "Arsenal extend lead while Manchester United stay in relegation zone"
+          "title": "Arsenal Extend Lead as Manchester United Suffer Palace Defeat"
         },
         {
-          "kind": "list",
-          "league": "EPL",
-          "rows": [
-            {
-              "label": "Ipswich Town FC v Newcastle United FC",
-              "value": "0-3"
-            },
-            {
-              "label": "Liverpool FC v Leeds United FC",
-              "value": "0-0"
-            },
-            {
-              "label": "Fulham FC v Brentford FC",
-              "value": "0-2"
-            },
-            {
-              "label": "Manchester City FC v Chelsea FC",
-              "value": "3-3"
-            },
-            {
-              "label": "Sunderland AFC v Nottingham Forest FC",
-              "value": "2-2"
-            },
-            {
-              "label": "Brighton & Hove Albion FC v Everton FC",
-              "value": "2-1"
-            },
-            {
-              "label": "Arsenal FC v AFC Bournemouth",
-              "value": "4-1"
-            },
-            {
-              "label": "Coventry City FC v Aston Villa FC",
-              "value": "0-6"
-            },
-            {
-              "label": "Crystal Palace FC v Manchester United FC",
-              "value": "2-1"
-            }
-          ],
-          "title": "EPL Results"
-        },
-        {
-          "body": "Martin Odegaard scored twice as Arsenal beat Bournemouth 4-1 at Emirates Stadium to get their Premier League title defence back on track. Jean-Philippe Mateta scored a double as Crystal Palace defeated Manchester United 2-1, leaving United in nineteenth position. Additionally, Nicolas Jackson scored a hat-trick in Aston Villa's 6-0 victory over Coventry City.",
+          "body": "Arsenal extended their Premier League lead with an emphatic win over Bournemouth at Emirates Stadium, powered by two goals from Martin Odegaard. Bottom club Crystal Palace kept Manchester United in the relegation zone following a victory secured by a Jean-Philippe Mateta double. Meanwhile, Hull climbed to sixth and extended their unbeaten run to five matches by defeating Tottenham 2-0 through an Antonin Kinsky own goal and an Oli McBurnie penalty.",
           "kind": "stat",
           "title": "In the news"
         },
@@ -127,244 +81,13 @@
           "title": "EPL Top Scorers"
         },
         {
-          "kind": "list",
-          "league": "EPL",
-          "rows": [
-            {
-              "label": "Arsenal FC",
-              "rank": 1,
-              "value": "34 pts (10-4-1)"
-            },
-            {
-              "label": "Manchester City FC",
-              "rank": 2,
-              "value": "28 pts (8-4-3)"
-            },
-            {
-              "label": "Brighton & Hove Albion FC",
-              "rank": 3,
-              "value": "27 pts (8-3-4)"
-            },
-            {
-              "label": "Liverpool FC",
-              "rank": 4,
-              "value": "26 pts (7-5-3)"
-            },
-            {
-              "label": "Brentford FC",
-              "rank": 5,
-              "value": "25 pts (6-7-2)"
-            },
-            {
-              "label": "Leeds United FC",
-              "rank": 6,
-              "value": "24 pts (6-6-3)"
-            },
-            {
-              "label": "Chelsea FC",
-              "rank": 7,
-              "value": "23 pts (7-2-6)"
-            },
-            {
-              "label": "Aston Villa FC",
-              "rank": 8,
-              "value": "22 pts (5-7-3)"
-            }
-          ],
-          "title": "EPL Ladder"
-        },
-        {
-          "body": "Have your say on the Matchday 15 ladder standings and latest results.",
-          "title": "Can Manchester United escape the relegation zone?"
+          "body": "Share your updated table predictions following the latest round of Premier League fixtures.",
+          "title": "Where will Manchester United finish this season?"
         }
       ],
       "slot": "EPL",
       "source": {
-        "extra": {
-          "ladder": [
-            {
-              "drawn": 4,
-              "lost": 1,
-              "played": 15,
-              "points": 34,
-              "rank": 1,
-              "team": "Arsenal FC",
-              "won": 10
-            },
-            {
-              "drawn": 4,
-              "lost": 3,
-              "played": 15,
-              "points": 28,
-              "rank": 2,
-              "team": "Manchester City FC",
-              "won": 8
-            },
-            {
-              "drawn": 3,
-              "lost": 4,
-              "played": 15,
-              "points": 27,
-              "rank": 3,
-              "team": "Brighton & Hove Albion FC",
-              "won": 8
-            },
-            {
-              "drawn": 5,
-              "lost": 3,
-              "played": 15,
-              "points": 26,
-              "rank": 4,
-              "team": "Liverpool FC",
-              "won": 7
-            },
-            {
-              "drawn": 7,
-              "lost": 2,
-              "played": 15,
-              "points": 25,
-              "rank": 5,
-              "team": "Brentford FC",
-              "won": 6
-            },
-            {
-              "drawn": 6,
-              "lost": 3,
-              "played": 15,
-              "points": 24,
-              "rank": 6,
-              "team": "Leeds United FC",
-              "won": 6
-            },
-            {
-              "drawn": 2,
-              "lost": 6,
-              "played": 15,
-              "points": 23,
-              "rank": 7,
-              "team": "Chelsea FC",
-              "won": 7
-            },
-            {
-              "drawn": 7,
-              "lost": 3,
-              "played": 15,
-              "points": 22,
-              "rank": 8,
-              "team": "Aston Villa FC",
-              "won": 5
-            },
-            {
-              "drawn": 4,
-              "lost": 5,
-              "played": 15,
-              "points": 22,
-              "rank": 9,
-              "team": "Newcastle United FC",
-              "won": 6
-            },
-            {
-              "drawn": 4,
-              "lost": 5,
-              "played": 15,
-              "points": 22,
-              "rank": 10,
-              "team": "AFC Bournemouth",
-              "won": 6
-            },
-            {
-              "drawn": 6,
-              "lost": 3,
-              "played": 14,
-              "points": 21,
-              "rank": 11,
-              "team": "Hull City AFC",
-              "won": 5
-            },
-            {
-              "drawn": 5,
-              "lost": 4,
-              "played": 14,
-              "points": 20,
-              "rank": 12,
-              "team": "Tottenham Hotspur FC",
-              "won": 5
-            },
-            {
-              "drawn": 6,
-              "lost": 5,
-              "played": 15,
-              "points": 18,
-              "rank": 13,
-              "team": "Everton FC",
-              "won": 4
-            },
-            {
-              "drawn": 6,
-              "lost": 6,
-              "played": 15,
-              "points": 15,
-              "rank": 14,
-              "team": "Nottingham Forest FC",
-              "won": 3
-            },
-            {
-              "drawn": 0,
-              "lost": 10,
-              "played": 15,
-              "points": 15,
-              "rank": 15,
-              "team": "Coventry City FC",
-              "won": 5
-            },
-            {
-              "drawn": 7,
-              "lost": 6,
-              "played": 15,
-              "points": 13,
-              "rank": 16,
-              "team": "Fulham FC",
-              "won": 2
-            },
-            {
-              "drawn": 4,
-              "lost": 8,
-              "played": 15,
-              "points": 13,
-              "rank": 17,
-              "team": "Sunderland AFC",
-              "won": 3
-            },
-            {
-              "drawn": 3,
-              "lost": 9,
-              "played": 15,
-              "points": 12,
-              "rank": 18,
-              "team": "Ipswich Town FC",
-              "won": 3
-            },
-            {
-              "drawn": 5,
-              "lost": 8,
-              "played": 15,
-              "points": 11,
-              "rank": 19,
-              "team": "Manchester United FC",
-              "won": 2
-            },
-            {
-              "drawn": 2,
-              "lost": 10,
-              "played": 15,
-              "points": 11,
-              "rank": 20,
-              "team": "Crystal Palace FC",
-              "won": 3
-            }
-          ],
-          "type": "ladder"
-        },
+        "extra": null,
         "leaders": [
           {
             "assists": null,
@@ -402,6 +125,13 @@
             "team": "Leeds United FC"
           },
           {
+            "assists": 3,
+            "goals": 7,
+            "played": 14,
+            "player": "Oliver McBurnie",
+            "team": "Hull City AFC"
+          },
+          {
             "assists": 1,
             "goals": 6,
             "played": 15,
@@ -428,17 +158,15 @@
             "played": 14,
             "player": "Alysson",
             "team": "Aston Villa FC"
-          },
-          {
-            "assists": 5,
-            "goals": 6,
-            "played": 15,
-            "player": "Evanilson",
-            "team": "AFC Bournemouth"
           }
         ],
         "league": "EPL",
         "news": [
+          {
+            "link": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo?at_medium=RSS&at_campaign=rss",
+            "summary": "Hull climb to sixth in the Premier League after capitalising on two first-half errors to beat Tottenham 2-0, extending their unbeaten run to five matches. Goalkeeper Antonin Kinsky's 10th-minute own goal was followed by an Oli McBurnie penalty after a Mohammed Kudus handball.",
+            "title": "Hull punish Spurs' early errors to extend unbeaten run"
+          },
           {
             "link": "https://www.bbc.co.uk/sport/football/videos/cr5y199ld370o?at_medium=RSS&at_campaign=rss",
             "summary": "Manchester United remain in the Premier League relegation zone after Jean-Philippe Mateta's double secures a priceless victory for bottom club Crystal Palace.",
@@ -448,362 +176,11 @@
             "link": "https://www.bbc.co.uk/sport/football/videos/c8e39dd2w1x4o?at_medium=RSS&at_campaign=rss",
             "summary": "Martin Odegaard scores twice as Arsenal get their Premier League title defence back on track with an emphatic win against Bournemouth at Emirates Stadium.",
             "title": "Arsenal thrash Bournemouth to extend lead at top of table"
-          },
-          {
-            "link": "https://www.bbc.co.uk/sport/football/videos/cq808mmg0k5no?at_medium=RSS&at_campaign=rss",
-            "summary": "Nicolas Jackson scores a hat-trick as Aston Villa thrash Coventry City in the first Premier League game between the clubs for 25 years.",
-            "title": "Jackson hits hat-trick as Aston Villa demolish Coventry"
           }
         ],
-        "scoreboard": [
-          {
-            "away_score": 3,
-            "away_team": "Newcastle United FC",
-            "date_sydney": "2:00 AM AEDT, Sun 13 Dec",
-            "home_score": 0,
-            "home_team": "Ipswich Town FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 0,
-            "away_team": "Leeds United FC",
-            "date_sydney": "2:00 AM AEDT, Sun 13 Dec",
-            "home_score": 0,
-            "home_team": "Liverpool FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 2,
-            "away_team": "Brentford FC",
-            "date_sydney": "2:00 AM AEDT, Sun 13 Dec",
-            "home_score": 0,
-            "home_team": "Fulham FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 3,
-            "away_team": "Chelsea FC",
-            "date_sydney": "4:30 AM AEDT, Sun 13 Dec",
-            "home_score": 3,
-            "home_team": "Manchester City FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 2,
-            "away_team": "Nottingham Forest FC",
-            "date_sydney": "1:00 AM AEDT, Mon 14 Dec",
-            "home_score": 2,
-            "home_team": "Sunderland AFC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 1,
-            "away_team": "Everton FC",
-            "date_sydney": "1:00 AM AEDT, Mon 14 Dec",
-            "home_score": 2,
-            "home_team": "Brighton & Hove Albion FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 1,
-            "away_team": "AFC Bournemouth",
-            "date_sydney": "1:00 AM AEDT, Mon 14 Dec",
-            "home_score": 4,
-            "home_team": "Arsenal FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 6,
-            "away_team": "Aston Villa FC",
-            "date_sydney": "3:30 AM AEDT, Mon 14 Dec",
-            "home_score": 0,
-            "home_team": "Coventry City FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 1,
-            "away_team": "Manchester United FC",
-            "date_sydney": "6:00 AM AEDT, Mon 14 Dec",
-            "home_score": 2,
-            "home_team": "Crystal Palace FC",
-            "matchday": 15,
-            "status": "FINISHED"
-          }
-        ]
+        "scoreboard": []
       },
       "status": "sent_for_approval"
-    },
-    "NBA": {
-      "alt_text": "NBA daily update: results, news and stats.",
-      "caption": "Michael Porter Jr. sparks New Orleans in an impressive 28-point debut. 🏀\n\nPorter's 28-point display propelled the Pelicans to a 122-110 victory over the Sacramento Kings, halting a three-game losing run. Meanwhile, injury concerns mounted elsewhere in the West, with Spurs guard De'Aaron Fox sidelined for several weeks due to a right hamstring strain. In Los Angeles, Luka Doncic will sit out a second straight match with a right calf contusion when the Lakers host New Orleans.\n\nHow do you see these key absences impacting the Western Conference standings?\n\nFollow along on Spor2u.\n\n#NBA #Pelicans #Kings #Spurs #spor2u",
-      "content_type": "league_digest",
-      "format": "carousel",
-      "has_real_pick": true,
-      "headline": "NBA daily digest",
-      "item_id": "2026-12-14-nba",
-      "league": "NBA",
-      "media": {
-        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-14-nba",
-        "slide_paths": [
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_1.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_2.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_3.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_4.png",
-          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-14/2026-12-14-nba/slide_5.png"
-        ],
-        "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_4.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-14/2026-12-14-nba/slide_5.png"
-        ]
-      },
-      "slides": [
-        {
-          "body": "New Orleans snapped a three-game skid with a 122-110 victory against Sacramento.",
-          "kind": "stat",
-          "title": "Porter Scores 28 in Winning Debut for Pelicans"
-        },
-        {
-          "kind": "list",
-          "league": "NBA",
-          "rows": [
-            {
-              "label": "Milwaukee Bucks @ Memphis Grizzlies",
-              "value": "103-136"
-            },
-            {
-              "label": "Charlotte Hornets @ Washington Wizards",
-              "value": "96-90"
-            },
-            {
-              "label": "Orlando Magic @ Philadelphia 76ers",
-              "value": "118-100"
-            },
-            {
-              "label": "Golden State Warriors @ Cleveland Cavaliers",
-              "value": "116-106"
-            },
-            {
-              "label": "New York Knicks @ Miami Heat",
-              "value": "98-104"
-            },
-            {
-              "label": "Minnesota Timberwolves @ Phoenix Suns",
-              "value": "131-119"
-            },
-            {
-              "label": "Denver Nuggets @ Utah Jazz",
-              "value": "137-123"
-            },
-            {
-              "label": "Atlanta Hawks @ Portland Trail Blazers",
-              "value": "121-114"
-            }
-          ],
-          "title": "NBA Results (1/2)"
-        },
-        {
-          "kind": "list",
-          "league": "NBA",
-          "rows": [
-            {
-              "label": "Boston Celtics @ Brooklyn Nets",
-              "value": "115-105"
-            },
-            {
-              "label": "Toronto Raptors @ Oklahoma City Thunder",
-              "value": "110-116"
-            },
-            {
-              "label": "Detroit Pistons @ Indiana Pacers",
-              "value": "108-122"
-            },
-            {
-              "label": "Houston Rockets @ Chicago Bulls",
-              "value": "107-115"
-            },
-            {
-              "label": "LA Clippers @ San Antonio Spurs",
-              "value": "106-111"
-            },
-            {
-              "label": "New Orleans Pelicans @ Sacramento Kings",
-              "value": "122-110"
-            }
-          ],
-          "title": "NBA Results (2/2)"
-        },
-        {
-          "body": "Michael Porter Jr. recorded 28 points in his debut for New Orleans, steering the Pelicans to a 122-110 win over the Sacramento Kings to end a three-game slide. Meanwhile, San Antonio Spurs guard De'Aaron Fox is expected to miss several weeks after sustaining a right hamstring strain. In Los Angeles, Luka Doncic will miss a second straight match with a right calf contusion when the Lakers host the Pelicans on Monday night.",
-          "kind": "stat",
-          "title": "In the news"
-        },
-        {
-          "body": "Share your thoughts on how teams adapt their rotations over the coming fixtures.",
-          "title": "How will key injuries reshape conference standings?"
-        }
-      ],
-      "source": {
-        "extra": null,
-        "leaders": [],
-        "league": "NBA",
-        "news": [
-          {
-            "link": "https://www.espn.com/nba/story/_/id/50777507/porter-jr-leads-pelicans-28-points-winning-debut",
-            "summary": "Michael Porter Jr. had 28 points in his Pelicans debut to help New Orleans snap a three-game skid with a 122-110 win over the Kings.",
-            "title": "Porter leads Pelicans with 28 points in winning debut"
-          },
-          {
-            "link": "https://www.espn.com/nba/story/_/id/50773886/sourcesspurs-fox-hamstring-strain-miss-several-weeks",
-            "summary": "Spurs guard De'Aaron Fox joined San Antonio's lengthy injury list and is expected to miss several weeks due to a right hamstring strain.",
-            "title": "Sources: Spurs' Fox to miss several weeks with hamstring strain"
-          },
-          {
-            "link": "https://www.espn.com/nba/story/_/id/50776271/lakers-star-luka-doncic-calf-miss-game-vs-pelicans",
-            "summary": "Luka Doncic will miss a second straight game because of a right calf contusion when the Lakers host the Pelicans on Monday night.",
-            "title": "Lakers star Doncic (calf) to miss game vs. Pelicans"
-          }
-        ],
-        "scoreboard": [
-          {
-            "date_sydney": "9:00 AM AEDT, Sun 13 Dec",
-            "home_team": "Memphis Grizzlies",
-            "home_team_score": 136,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Milwaukee Bucks",
-            "visitor_team_score": 103
-          },
-          {
-            "date_sydney": "11:00 AM AEDT, Sun 13 Dec",
-            "home_team": "Washington Wizards",
-            "home_team_score": 90,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Charlotte Hornets",
-            "visitor_team_score": 96
-          },
-          {
-            "date_sydney": "11:30 AM AEDT, Sun 13 Dec",
-            "home_team": "Philadelphia 76ers",
-            "home_team_score": 100,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Orlando Magic",
-            "visitor_team_score": 118
-          },
-          {
-            "date_sydney": "12:00 PM AEDT, Sun 13 Dec",
-            "home_team": "Cleveland Cavaliers",
-            "home_team_score": 106,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Golden State Warriors",
-            "visitor_team_score": 116
-          },
-          {
-            "date_sydney": "12:30 PM AEDT, Sun 13 Dec",
-            "home_team": "Miami Heat",
-            "home_team_score": 104,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "New York Knicks",
-            "visitor_team_score": 98
-          },
-          {
-            "date_sydney": "1:00 PM AEDT, Sun 13 Dec",
-            "home_team": "Phoenix Suns",
-            "home_team_score": 119,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Minnesota Timberwolves",
-            "visitor_team_score": 131
-          },
-          {
-            "date_sydney": "1:30 PM AEDT, Sun 13 Dec",
-            "home_team": "Utah Jazz",
-            "home_team_score": 123,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Denver Nuggets",
-            "visitor_team_score": 137
-          },
-          {
-            "date_sydney": "2:00 PM AEDT, Sun 13 Dec",
-            "home_team": "Portland Trail Blazers",
-            "home_team_score": 114,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Atlanta Hawks",
-            "visitor_team_score": 121
-          },
-          {
-            "date_sydney": "7:00 AM AEDT, Mon 14 Dec",
-            "home_team": "Brooklyn Nets",
-            "home_team_score": 105,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Boston Celtics",
-            "visitor_team_score": 115
-          },
-          {
-            "date_sydney": "7:30 AM AEDT, Mon 14 Dec",
-            "home_team": "Oklahoma City Thunder",
-            "home_team_score": 116,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Toronto Raptors",
-            "visitor_team_score": 110
-          },
-          {
-            "date_sydney": "9:00 AM AEDT, Mon 14 Dec",
-            "home_team": "Indiana Pacers",
-            "home_team_score": 122,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Detroit Pistons",
-            "visitor_team_score": 108
-          },
-          {
-            "date_sydney": "10:00 AM AEDT, Mon 14 Dec",
-            "home_team": "Chicago Bulls",
-            "home_team_score": 115,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Houston Rockets",
-            "visitor_team_score": 107
-          },
-          {
-            "date_sydney": "11:00 AM AEDT, Mon 14 Dec",
-            "home_team": "San Antonio Spurs",
-            "home_team_score": 111,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "LA Clippers",
-            "visitor_team_score": 106
-          },
-          {
-            "date_sydney": "1:00 PM AEDT, Mon 14 Dec",
-            "home_team": "Sacramento Kings",
-            "home_team_score": 110,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "New Orleans Pelicans",
-            "visitor_team_score": 122
-          }
-        ]
-      },
-      "status": "designed"
     }
   }
 }

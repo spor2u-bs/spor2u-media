@@ -53,11 +53,27 @@ def _build_extra(league: str) -> dict | None:
     return None
 
 
-def assemble_today() -> dict:
-    date = today_str()
-    leagues = researcher.in_season_leagues()
-    log.info("In-season leagues: %s", leagues)
+def post_time_has_passed(league: str) -> bool:
+    hour, minute = LEAGUE_POST_TIME.get(league, (12, 0))
+    now = now_sydney()
+    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return now >= target
 
+
+def due_leagues_to_generate(already_generated: set) -> list[str]:
+    """In-season leagues whose post_time has arrived and that haven't had
+    their content generated yet today. Different leagues finish their day's
+    slate at very different times (NBA ~4:30pm, EPL ~7am), so this has to be
+    checked repeatedly through the day (see agents.pipeline.run_tick),
+    not just once in a single morning window."""
+    return [
+        league for league in researcher.in_season_leagues()
+        if league not in already_generated and post_time_has_passed(league)
+    ]
+
+
+def assemble_for_leagues(leagues: list[str]) -> dict:
+    date = today_str()
     posts = {}
     for league in leagues:
         scoreboard = researcher.get_scoreboard(league)
@@ -76,3 +92,14 @@ def assemble_today() -> dict:
             posts[league] = post
 
     return posts
+
+
+def assemble_today() -> dict:
+    """Assembles every in-season league's post regardless of post_time --
+    for manual runs/testing (`python -m agents.pipeline --until write`).
+    Production generation uses due_leagues_to_generate + assemble_for_leagues
+    instead, via agents.pipeline.run_tick, since leagues finish their day's
+    slate at different times."""
+    leagues = researcher.in_season_leagues()
+    log.info("In-season leagues: %s", leagues)
+    return assemble_for_leagues(leagues)

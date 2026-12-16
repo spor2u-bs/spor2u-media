@@ -4,39 +4,63 @@ Automated, faceless Instagram media page for @spor2u (NBA, NRL, AFL, EPL),
 driving traffic to the [Spor2u app](https://spor2u.app).
 
 See [SPOR2U_MEDIA_HANDOVER.md](./SPOR2U_MEDIA_HANDOVER.md) for the original
-plan; the content model described there (news-driven story picks) was
-replaced on 13 Dec 2026 with a structured stats digest -- see below.
+plan. The content model has changed twice since: 13 Dec 2026 replaced the
+original news-driven story picks with a structured stats digest, and
+17 Dec 2026 moved from 3 shared daily slots to one post per sporting code.
+Both described below, not in the handover doc.
 
-**Status:** Digest (data + writer), Designer and Approver are built and
-tested against live data/Telegram. Publisher (Phase E) is not yet built --
-posting stays `DRY_RUN=true` until it exists and Blake has watched a manual
-publish succeed.
+**Status:** Digest (data + writer), Designer, Approver and Publisher are all
+built and tested against live data/Telegram. Posting stays `DRY_RUN=true`
+until Meta business verification finishes (blocks `IG_ACCESS_TOKEN`/
+`IG_USER_ID`) and Blake has watched a manual publish succeed.
 
 ## What gets posted
 
-Three posts a day, each pulling real numbers from free-tier APIs -- no
-"which story is interesting" editorial judgment, so no risk of hallucinated
-facts or a misleading "pick" for something the app doesn't support:
+One carousel per in-season league per day, each at a fixed time set for
+when that day's Sydney-dated slate has actually finished (so "today's
+results" is always a real, complete picture, not an empty or half-played
+one) -- a day with fewer leagues in season simply has fewer posts, rather
+than forcing unrelated leagues into shared slots:
 
-- **07:30 reel** -- yesterday's scores across every in-season league,
-  highlight-style (a 4-beat reel can't list everything, so this picks the
-  most notable few).
-- **12:30 carousel** -- the full scoreboard (one slide per league) plus
-  stat leaders where available.
-- **19:30 carousel** -- rotates weekly: ladder/standings on Mondays,
-  otherwise the day's biggest upset (a lower-ranked team beating a team
-  ranked `UPSET_RANK_GAP`+ places above it -- position-based, never odds),
-  falling back to the scoreboard+leaders carousel if neither applies.
+| League | Post time (Sydney) | Why that time |
+|---|---|---|
+| EPL | 07:30 | Kicks off UK-afternoon/evening, landing Sydney ~2-5am AEDT; wraps by ~7am |
+| NBA | 18:00 | Tips off US-evening, landing Sydney-morning through ~2pm AEDT; games run ~2.5h, so the full slate isn't done until ~4:30pm |
+| AFL | 21:00 | Placeholder -- off-season as of Dec 2026, no real fixture times to validate against yet |
+| NRL | 21:30 | Placeholder, same reason |
+
+Each post combines, from real data only (no LLM-invented numbers, no
+editorial "is this interesting" judgment):
+- **Today's results** -- deliberately *today's* Sydney-dated completed
+  games only, not yesterday's (results/leaders/ladder lists split across
+  multiple slides if there are too many rows for one -- confirmed 14 games
+  overflows a single slide).
+- **Real news**, when available, from reputable sources -- never a
+  clickbait tease.
+- **Stat leaders**, where the league has a free data source for them.
+- **A weekly ladder** (Mondays) or **today's biggest upset** (a lower-
+  ranked team beating one ranked `UPSET_RANK_GAP`+ places above it --
+  position-based, never odds), whichever applies.
+- A closing CTA that names the specific sport ("Predict NBA → link in
+  bio"), not a generic Spor2u plug.
 
 Data coverage is uneven across leagues (confirmed 13 Dec 2026, re-check if
 providers change their free tiers):
 
-| League | Scores | Stat leaders | Ladder |
-|---|---|---|---|
-| EPL | yes | yes (`/scorers`) | yes |
-| NBA | yes | no (balldontlie's `/stats` and `/season_averages` are paid-tier only) | no (no free standings endpoint) |
-| AFL | yes | no (Squiggle's `pav` endpoint returned empty in every test) | yes |
-| NRL | no (no free API at all) | no | only via `data/nrl_ladder.csv`, if Blake keeps it updated |
+| League | Scores | Stat leaders | Ladder | News |
+|---|---|---|---|---|
+| EPL | yes | yes (`/scorers`) | yes | yes, real summaries (BBC Sport + ESPN Soccer RSS) |
+| NBA | yes | no (balldontlie's `/stats` and `/season_averages` are paid-tier only) | no (no free standings endpoint) | yes, real summaries (ESPN NBA RSS) |
+| AFL | yes | no (Squiggle's `pav` endpoint returned empty in every test) | yes | headline + source only (no outlet has a good direct AFL feed; falls back to reputable-domain-filtered Google News) |
+| NRL | no (no free API at all) | no | only via `data/nrl_ladder.csv`, if Blake keeps it updated | headline + source only, same fallback as AFL |
+
+**Not yet sourced:** a weekly NBA awards-race post (MVP/DPOY/ROY/MIP
+favourites) using betting-odds data as a backend signal only -- never
+referencing odds/bookmakers in the actual post copy. [The Odds API](https://the-odds-api.com/)
+has a free tier (500 requests/month, no card) that covers these as
+"outrights" markets; needs `ODDS_API_KEY` (same `gh secret set` flow as the
+other keys) and the exact market-key names confirmed live once that
+secret exists.
 
 ## Local setup
 
@@ -64,23 +88,27 @@ same keys you set with `gh secret set` -- never commit it (already in
 ## Running
 
 ```bash
-python -m agents.pipeline --until write    # just the 3 posts' copy, no images
-python -m agents.pipeline --until design   # + renders PNGs/MP4s into docs/media
+python -m agents.pipeline --until write    # just the day's posts' copy, no images
+python -m agents.pipeline --until design   # + renders PNGs into docs/media
 python -m agents.pipeline                  # + sends to Telegram for approval
 python -m agents.approver --read           # process button taps + redo notes
+python -m agents.publisher                 # publish anything approved and due
 ```
 
-`DRY_RUN=true` (the default) will make the eventual Publisher log instead of
-posting to Instagram.
+`DRY_RUN=true` (the default) makes the Publisher log instead of posting to
+Instagram.
 
 ## Changing things
 
 - **League tag colours:** `templates/brand.css` (`--league-nba`, `--league-nrl`, etc.)
-- **Posting slot times:** `agents/common.py` and the cron schedules in
-  `.github/workflows/daily.yml` (not yet built)
-- **Which content type runs in the 19:30 slot:** `agents/digest.py`
+- **Posting times per league:** `LEAGUE_POST_TIME` in `agents/digest.py`
+  (also update `.github/workflows/daily.yml`'s cron window if you move a
+  league outside the current 05:00-06:59 Sydney gate in `agents/run_daily.py`)
+- **Which addition (ladder/upset) a post gets:** `agents/digest.py`
   (`is_ladder_day()` sets the weekly cadence; `UPSET_RANK_GAP` in
   `agents/researcher.py` sets how big a ladder gap counts as an upset)
+- **Reputable news sources:** `REPUTABLE_FEEDS` (direct RSS, preferred) and
+  `REPUTABLE_DOMAINS` (Google News fallback filter) in `agents/researcher.py`
 - **Prompts:** edit the relevant file in `prompts/` directly -- no code changes needed
 - **NRL ladder:** `data/nrl_ladder.csv` (optional; update weekly by hand, columns
   are whatever `agents/researcher.py`'s `read_nrl_ladder()` expects)
