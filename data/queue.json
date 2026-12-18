@@ -1,50 +1,50 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "generated": [
     "EPL"
   ],
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "Arsenal surge ahead as Manchester United languish in the drop zone.\n\nMartin Odegaard struck twice at Emirates Stadium to inspire Arsenal's emphatic victory over Bournemouth, extending their lead at the top of the Premier League. At the other end of the table, Jean-Philippe Mateta scored a brace to earn bottom club Crystal Palace a vital win, leaving Manchester United stranded in the relegation zone. Hull City also capitalised on Tottenham's early errors to secure a 2-0 win through an Antonin Kinsky own goal and an Oli McBurnie penalty, stretching their unbeaten streak to five matches to climb into sixth.\n\nWhere do you think Manchester United will finish this season?\n\nFollow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #Spor2u",
+      "caption": "Arsenal extend their Premier League lead as Manchester United's troubles deepen.\n\nMartin Odegaard scored twice at Emirates Stadium to power Arsenal past Bournemouth and strengthen their title defence. At the other end of the table, Manchester United remain stuck in the relegation zone after Jean-Philippe Mateta's double sealed a crucial win for bottom club Crystal Palace. Meanwhile, Hull climbed to sixth and stretched their unbeaten run to five matches with a 2-0 victory over Tottenham, capitalising on Antonin Kinsky's early own goal and an Oli McBurnie penalty.\n\nHow do you see the relegation battle unfolding from here?\n\nFollow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #HullCity #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
       "headline": "EPL daily digest",
-      "item_id": "2026-12-18-epl",
+      "item_id": "2026-12-19-epl",
       "league": "EPL",
       "media": {
-        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-18-epl",
-        "control_message_id": 58,
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-19-epl",
+        "control_message_id": 63,
         "message_ids": [
-          54,
-          55,
-          56,
-          57,
-          58
+          59,
+          60,
+          61,
+          62,
+          63
         ],
         "slide_paths": [
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-18/2026-12-18-epl/slide_1.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-18/2026-12-18-epl/slide_2.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-18/2026-12-18-epl/slide_3.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-18/2026-12-18-epl/slide_4.png"
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_4.png"
         ],
         "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-18/2026-12-18-epl/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-18/2026-12-18-epl/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-18/2026-12-18-epl/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-18/2026-12-18-epl/slide_4.png"
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_1.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_2.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_3.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_4.png"
         ]
       },
       "post_time": "07:30",
       "slides": [
         {
-          "body": "Martin Odegaard scored twice at Emirates Stadium, while bottom club Crystal Palace defeated Manchester United.",
+          "body": "Martin Odegaard struck twice at Emirates Stadium, whilst Manchester United fell to bottom-placed Crystal Palace.",
           "kind": "stat",
-          "title": "Arsenal extend lead as Manchester United remain in relegation zone"
+          "title": "Arsenal thrash Bournemouth to extend Premier League lead"
         },
         {
-          "body": "Arsenal extended their lead at the top of the table with an emphatic win against Bournemouth, powered by two Martin Odegaard goals. Manchester United remain in the relegation zone after Jean-Philippe Mateta's double earned bottom club Crystal Palace a vital victory. Meanwhile, Hull climbed to sixth by beating Tottenham 2-0 through an Antonin Kinsky own goal and an Oli McBurnie penalty.",
+          "body": "Martin Odegaard scored twice as Arsenal thrashed Bournemouth at Emirates Stadium to extend their lead at the top of the Premier League. Meanwhile, bottom club Crystal Palace defeated Manchester United courtesy of a Jean-Philippe Mateta double, keeping United in the relegation zone. Elsewhere, Hull climbed to sixth after capitalising on two first-half errors to beat Tottenham 2-0 and stretch their unbeaten run to five matches.",
           "kind": "stat",
           "title": "In the news"
         },
@@ -81,8 +81,8 @@
           "title": "EPL Top Scorers"
         },
         {
-          "body": "Share your ladder predictions following the latest Premier League results in the comments.",
-          "title": "Where will Manchester United finish this season?"
+          "body": "Share your ladder predictions following the latest round of Premier League fixtures below.",
+          "title": "How will the relegation battle unfold from here?"
         }
       ],
       "slot": "EPL",
