@@ -44,9 +44,16 @@ def is_ladder_day() -> bool:
 
 def _build_extra(league: str) -> dict | None:
     if is_ladder_day():
-        ladder = researcher.get_ladder(league)
-        if ladder:
-            return {"type": "ladder", "ladder": ladder}
+        # NBA has no free ladder/standings source at all (see researcher.py),
+        # so its weekly addition is an awards-race media roundup instead.
+        if league == "NBA":
+            tracker = researcher.get_award_tracker(league)
+            if tracker:
+                return {"type": "awards", "items": tracker}
+        else:
+            ladder = researcher.get_ladder(league)
+            if ladder:
+                return {"type": "ladder", "ladder": ladder}
     upset = researcher.detect_upset(league)
     if upset:
         return {"type": "upset", **upset}

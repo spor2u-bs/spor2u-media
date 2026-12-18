@@ -147,7 +147,7 @@ def write_league_digest(
         )
     )
     checked = _run_editor(
-        {k: content[k] for k in ("hook_title", "hook_subtitle", "news_summary", "payoff_title", "payoff_subtitle")},
+        {k: content[k] for k in ("hook_title", "hook_subtitle", "news_summary", "awards_summary", "payoff_title", "payoff_subtitle")},
         source_data,
     )
     if not checked:
@@ -155,6 +155,7 @@ def write_league_digest(
             "hook_title": f"{league}: yesterday's action",
             "hook_subtitle": "Here's what happened across the league.",
             "news_summary": "",
+            "awards_summary": "",
             "payoff_title": "What stood out to you?",
             "payoff_subtitle": "Tell us in the comments.",
         }
@@ -177,6 +178,8 @@ def write_league_digest(
                 "winner": extra["winner"], "winner_rank": extra["winner_rank"],
                 "loser": extra["loser"], "loser_rank": extra["loser_rank"], "score": extra["score"],
             })
+        elif extra.get("type") == "awards" and checked.get("awards_summary"):
+            slides.append({"kind": "stat", "title": "Awards Watch", "body": checked["awards_summary"]})
 
     slides.append({"title": checked["payoff_title"], "body": checked["payoff_subtitle"]})  # CTA slide
 

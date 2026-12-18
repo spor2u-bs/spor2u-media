@@ -40,7 +40,9 @@ editorial "is this interesting" judgment):
 - **Stat leaders**, where the league has a free data source for them.
 - **A weekly ladder** (Mondays) or **today's biggest upset** (a lower-
   ranked team beating one ranked `UPSET_RANK_GAP`+ places above it --
-  position-based, never odds), whichever applies.
+  position-based, never odds), whichever applies. NBA has no free ladder
+  source, so its Monday slot is a **weekly awards-race media roundup**
+  instead (MVP/DPOY/ROY/MIP) -- see below.
 - A closing CTA that names the specific sport ("Predict NBA → link in
   bio"), not a generic Spor2u plug.
 
@@ -54,13 +56,19 @@ providers change their free tiers):
 | AFL | yes | no (Squiggle's `pav` endpoint returned empty in every test) | yes | headline + source only (no outlet has a good direct AFL feed; falls back to reputable-domain-filtered Google News) |
 | NRL | no (no free API at all) | no | only via `data/nrl_ladder.csv`, if Blake keeps it updated | headline + source only, same fallback as AFL |
 
-**Not yet sourced:** a weekly NBA awards-race post (MVP/DPOY/ROY/MIP
-favourites) using betting-odds data as a backend signal only -- never
-referencing odds/bookmakers in the actual post copy. [The Odds API](https://the-odds-api.com/)
-has a free tier (500 requests/month, no card) that covers these as
-"outrights" markets; needs `ODDS_API_KEY` (same `gh secret set` flow as the
-other keys) and the exact market-key names confirmed live once that
-secret exists.
+**NBA weekly awards-race roundup** (`agents/researcher.get_award_tracker`,
+runs each Monday via `agents/digest._build_extra`): originally planned to
+use betting-odds "outrights" data from [The Odds API](https://the-odds-api.com/)
+as a backend signal. Directly querying every one of its 188 live markets
+confirmed it only carries team championship outrights, not individual
+player awards, so that approach was dropped -- `ODDS_API_KEY` is unused.
+Instead, this pulls one reputable-source headline per award (MVP, DPOY,
+ROY, MIP) via the same Google News reputable-domain fallback used for
+AFL/NRL news. Because it's headline-only (no article bodies), the written
+summary is deliberately general ("ESPN's latest MVP watch covers...")
+rather than naming a specific frontrunner -- the prompt (`prompts/league_digest.md`)
+explicitly forbids naming a "leading" player unless the headline itself
+says so.
 
 ## Local setup
 
