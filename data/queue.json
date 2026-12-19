@@ -1,50 +1,76 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "generated": [
     "EPL"
   ],
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "Arsenal extend their Premier League lead as Manchester United's troubles deepen.\n\nMartin Odegaard scored twice at Emirates Stadium to power Arsenal past Bournemouth and strengthen their title defence. At the other end of the table, Manchester United remain stuck in the relegation zone after Jean-Philippe Mateta's double sealed a crucial win for bottom club Crystal Palace. Meanwhile, Hull climbed to sixth and stretched their unbeaten run to five matches with a 2-0 victory over Tottenham, capitalising on Antonin Kinsky's early own goal and an Oli McBurnie penalty.\n\nHow do you see the relegation battle unfolding from here?\n\nFollow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #HullCity #spor2u",
+      "caption": "An Erling Haaland brace cuts Arsenal’s Premier League lead to three points. ⚽\n\nHaaland struck either side of half-time to secure a 2-1 victory over Hull City at the Etihad, taking his season tally to 15 goals and delivering City just their second league win in two months. Cody Gakpo also bagged a double to guide Liverpool past Tottenham 2-1, lifting the Reds into third on the table. Meanwhile, Harvey Barnes scored twice as Newcastle United fought back to defeat 10-man Brentford 4-1.\n\nWhere do you see Manchester City finishing this season?\n\nFollow along on Spor2u.\n\n#PremierLeague #ManCity #LiverpoolFC #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
       "headline": "EPL daily digest",
-      "item_id": "2026-12-19-epl",
+      "item_id": "2026-12-20-epl",
       "league": "EPL",
       "media": {
-        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-19-epl",
-        "control_message_id": 63,
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-20-epl",
+        "control_message_id": 69,
         "message_ids": [
-          59,
-          60,
-          61,
-          62,
-          63
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
         ],
         "slide_paths": [
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_1.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_2.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_3.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-19/2026-12-19-epl/slide_4.png"
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_5.png"
         ],
         "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-19/2026-12-19-epl/slide_4.png"
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_1.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_2.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_3.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_4.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_5.png"
         ]
       },
       "post_time": "07:30",
       "slides": [
         {
-          "body": "Martin Odegaard struck twice at Emirates Stadium, whilst Manchester United fell to bottom-placed Crystal Palace.",
+          "body": "City claimed their second league win in two months, while Liverpool also secured a 2-1 victory over Tottenham.",
           "kind": "stat",
-          "title": "Arsenal thrash Bournemouth to extend Premier League lead"
+          "title": "Haaland brace moves Manchester City within three points of Arsenal"
         },
         {
-          "body": "Martin Odegaard scored twice as Arsenal thrashed Bournemouth at Emirates Stadium to extend their lead at the top of the Premier League. Meanwhile, bottom club Crystal Palace defeated Manchester United courtesy of a Jean-Philippe Mateta double, keeping United in the relegation zone. Elsewhere, Hull climbed to sixth after capitalising on two first-half errors to beat Tottenham 2-0 and stretch their unbeaten run to five matches.",
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Leeds United FC v Fulham FC",
+              "value": "3-0"
+            },
+            {
+              "label": "Manchester City FC v Hull City AFC",
+              "value": "2-1"
+            },
+            {
+              "label": "AFC Bournemouth v Coventry City FC",
+              "value": "1-1"
+            },
+            {
+              "label": "Liverpool FC v Tottenham Hotspur FC",
+              "value": "2-1"
+            }
+          ],
+          "title": "EPL Results"
+        },
+        {
+          "body": "Erling Haaland scored either side of half-time to guide Manchester City to a 2-1 win over Hull City, closing the gap to Arsenal to three points. Cody Gakpo netted a double to lift Liverpool into third spot with a 2-1 triumph over Tottenham Hotspur. Meanwhile, Harvey Barnes scored twice as Newcastle United fought back to defeat 10-man Brentford 4-1.",
           "kind": "stat",
           "title": "In the news"
         },
@@ -55,25 +81,25 @@
             {
               "label": "Erling Haaland (Manchester City FC)",
               "rank": 1,
-              "value": "13 goals"
-            },
-            {
-              "label": "Nicolas Jackson (Aston Villa FC)",
-              "rank": 2,
-              "value": "9 goals, 1 ast"
-            },
-            {
-              "label": "Thierno Barry (Everton FC)",
-              "rank": 3,
-              "value": "7 goals, 2 ast"
-            },
-            {
-              "label": "Alexander Isak (Liverpool FC)",
-              "rank": 4,
-              "value": "7 goals"
+              "value": "15 goals"
             },
             {
               "label": "Dominic Calvert-Lewin (Leeds United FC)",
+              "rank": 2,
+              "value": "9 goals, 2 ast"
+            },
+            {
+              "label": "Nicolas Jackson (Aston Villa FC)",
+              "rank": 3,
+              "value": "9 goals, 1 ast"
+            },
+            {
+              "label": "Harvey Barnes (Newcastle United FC)",
+              "rank": 4,
+              "value": "8 goals, 3 ast"
+            },
+            {
+              "label": "Thierno Barry (Everton FC)",
               "rank": 5,
               "value": "7 goals, 2 ast"
             }
@@ -81,8 +107,8 @@
           "title": "EPL Top Scorers"
         },
         {
-          "body": "Share your ladder predictions following the latest round of Premier League fixtures below.",
-          "title": "How will the relegation battle unfold from here?"
+          "body": "Share your ladder predictions following the latest round of Premier League fixtures.",
+          "title": "Where will Manchester City finish this season?"
         }
       ],
       "slot": "EPL",
@@ -91,10 +117,17 @@
         "leaders": [
           {
             "assists": null,
-            "goals": 13,
-            "played": 15,
+            "goals": 15,
+            "played": 16,
             "player": "Erling Haaland",
             "team": "Manchester City FC"
+          },
+          {
+            "assists": 2,
+            "goals": 9,
+            "played": 16,
+            "player": "Dominic Calvert-Lewin",
+            "team": "Leeds United FC"
           },
           {
             "assists": 1,
@@ -102,6 +135,13 @@
             "played": 14,
             "player": "Nicolas Jackson",
             "team": "Aston Villa FC"
+          },
+          {
+            "assists": 3,
+            "goals": 8,
+            "played": 16,
+            "player": "Harvey Barnes",
+            "team": "Newcastle United FC"
           },
           {
             "assists": 2,
@@ -113,16 +153,9 @@
           {
             "assists": null,
             "goals": 7,
-            "played": 14,
+            "played": 15,
             "player": "Alexander Isak",
             "team": "Liverpool FC"
-          },
-          {
-            "assists": 2,
-            "goals": 7,
-            "played": 15,
-            "player": "Dominic Calvert-Lewin",
-            "team": "Leeds United FC"
           },
           {
             "assists": 3,
@@ -134,7 +167,7 @@
           {
             "assists": 1,
             "goals": 6,
-            "played": 15,
+            "played": 16,
             "player": "Marcus Tavernier",
             "team": "AFC Bournemouth"
           },
@@ -144,13 +177,6 @@
             "played": 15,
             "player": "Morgan Rogers",
             "team": "Chelsea FC"
-          },
-          {
-            "assists": 2,
-            "goals": 6,
-            "played": 15,
-            "player": "Harvey Barnes",
-            "team": "Newcastle United FC"
           },
           {
             "assists": null,
@@ -163,22 +189,59 @@
         "league": "EPL",
         "news": [
           {
-            "link": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo?at_medium=RSS&at_campaign=rss",
-            "summary": "Hull climb to sixth in the Premier League after capitalising on two first-half errors to beat Tottenham 2-0, extending their unbeaten run to five matches. Goalkeeper Antonin Kinsky's 10th-minute own goal was followed by an Oli McBurnie penalty after a Mohammed Kudus handball.",
-            "title": "Hull punish Spurs' early errors to extend unbeaten run"
+            "link": "https://www.bbc.co.uk/sport/football/videos/cx8dvllr906vo?at_medium=RSS&at_campaign=rss",
+            "summary": "Cody Gakpo's double gives Liverpool a 2-1 win over Tottenham in a tightly contested fixture, to move third in the Premier League.",
+            "title": "Gakpo nets twice as Liverpool beat Spurs to keep pressure on top two"
           },
           {
-            "link": "https://www.bbc.co.uk/sport/football/videos/cr5y199ld370o?at_medium=RSS&at_campaign=rss",
-            "summary": "Manchester United remain in the Premier League relegation zone after Jean-Philippe Mateta's double secures a priceless victory for bottom club Crystal Palace.",
-            "title": "Man Utd stay in relegation zone after defeat by bottom side Palace"
+            "link": "https://www.bbc.co.uk/sport/football/videos/ck868ee7wx5no?at_medium=RSS&at_campaign=rss",
+            "summary": "Erling Haaland scores either side of half-time to give Manchester City just their second win in the Premier League in two months, with a 2-1 victory over Hull City at the Etihad to move to within three points of champions Arsenal at the top of the table.",
+            "title": "Haaland scores twice as Man City beat Hull to keep pressure on Arsenal"
           },
           {
-            "link": "https://www.bbc.co.uk/sport/football/videos/c8e39dd2w1x4o?at_medium=RSS&at_campaign=rss",
-            "summary": "Martin Odegaard scores twice as Arsenal get their Premier League title defence back on track with an emphatic win against Bournemouth at Emirates Stadium.",
-            "title": "Arsenal thrash Bournemouth to extend lead at top of table"
+            "link": "https://www.bbc.co.uk/sport/football/videos/cw7v2vjddpv5o?at_medium=RSS&at_campaign=rss",
+            "summary": "Harvey Barnes scores twice as Newcastle United come from behind to beat 10-man Brentford 4-1 at the Gtech Community Stadium in the Premier League.",
+            "title": "Barnes scores twice as Newcastle come back to thrash Brentford"
           }
         ],
-        "scoreboard": []
+        "scoreboard": [
+          {
+            "away_score": 0,
+            "away_team": "Fulham FC",
+            "date_sydney": "2:00 AM AEDT, Sun 20 Dec",
+            "home_score": 3,
+            "home_team": "Leeds United FC",
+            "matchday": 16,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 1,
+            "away_team": "Hull City AFC",
+            "date_sydney": "2:00 AM AEDT, Sun 20 Dec",
+            "home_score": 2,
+            "home_team": "Manchester City FC",
+            "matchday": 16,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 1,
+            "away_team": "Coventry City FC",
+            "date_sydney": "2:00 AM AEDT, Sun 20 Dec",
+            "home_score": 1,
+            "home_team": "AFC Bournemouth",
+            "matchday": 16,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 1,
+            "away_team": "Tottenham Hotspur FC",
+            "date_sydney": "4:30 AM AEDT, Sun 20 Dec",
+            "home_score": 2,
+            "home_team": "Liverpool FC",
+            "matchday": 16,
+            "status": "FINISHED"
+          }
+        ]
       },
       "status": "sent_for_approval"
     }
