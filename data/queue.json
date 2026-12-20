@@ -1,77 +1,79 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "generated": [
-    "EPL",
-    "NBA"
+    "EPL"
   ],
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "An Erling Haaland brace cuts Arsenal’s Premier League lead to three points. ⚽\n\nHaaland struck either side of half-time to secure a 2-1 victory over Hull City at the Etihad, taking his season tally to 15 goals and delivering City just their second league win in two months. Cody Gakpo also bagged a double to guide Liverpool past Tottenham 2-1, lifting the Reds into third on the table. Meanwhile, Harvey Barnes scored twice as Newcastle United fought back to defeat 10-man Brentford 4-1.\n\nWhere do you see Manchester City finishing this season?\n\nFollow along on Spor2u.\n\n#PremierLeague #ManCity #LiverpoolFC #spor2u",
+      "caption": "Arsenal edge five-goal thriller to leave Manchester United bottom at Christmas. ⚽\n\nThe Gunners held on for a 3-2 victory to restore their six-point cushion atop the Premier League table on 37 points. In contrast, Mauricio Pochettino’s side sit 20th with just two wins and 11 points from 16 fixtures heading into the festive break. Elsewhere, Liam Delap scored as Nottingham Forest beat Everton 2-1 to move five points clear of danger, while Kevin Danso's late equaliser rescued a 2-2 draw for Sunderland against Crystal Palace.\n\nWhere do you think Manchester United will finish this season? Follow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
       "headline": "EPL daily digest",
-      "item_id": "2026-12-20-epl",
+      "item_id": "2026-12-21-epl",
       "league": "EPL",
       "media": {
-        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-20-epl",
-        "control_message_id": 69,
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-21-epl",
+        "control_message_id": 80,
         "message_ids": [
-          64,
-          65,
-          66,
-          67,
-          68,
-          69
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
         ],
         "slide_paths": [
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_1.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_2.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_3.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_4.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-epl/slide_5.png"
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_6.png"
         ],
         "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_4.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-epl/slide_5.png"
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_1.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_2.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_3.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_4.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_5.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_6.png"
         ]
       },
       "post_time": "07:30",
       "slides": [
         {
-          "body": "City claimed their second league win in two months, while Liverpool also secured a 2-1 victory over Tottenham.",
+          "body": "The Gunners restored their six-point lead atop the Premier League, while Mauricio Pochettino's side remain 20th at Christmas.",
           "kind": "stat",
-          "title": "Haaland brace moves Manchester City within three points of Arsenal"
+          "title": "Arsenal beat Manchester United 3-2, leaving United bottom"
         },
         {
           "kind": "list",
           "league": "EPL",
           "rows": [
             {
-              "label": "Leeds United FC v Fulham FC",
-              "value": "3-0"
+              "label": "Brighton & Hove Albion FC v Ipswich Town FC",
+              "value": "4-0"
             },
             {
-              "label": "Manchester City FC v Hull City AFC",
+              "label": "Nottingham Forest FC v Everton FC",
               "value": "2-1"
             },
             {
-              "label": "AFC Bournemouth v Coventry City FC",
-              "value": "1-1"
+              "label": "Sunderland AFC v Crystal Palace FC",
+              "value": "2-2"
             },
             {
-              "label": "Liverpool FC v Tottenham Hotspur FC",
-              "value": "2-1"
+              "label": "Arsenal FC v Manchester United FC",
+              "value": "3-2"
             }
           ],
           "title": "EPL Results"
         },
         {
-          "body": "Erling Haaland scored either side of half-time to guide Manchester City to a 2-1 win over Hull City, closing the gap to Arsenal to three points. Cody Gakpo netted a double to lift Liverpool into third spot with a 2-1 triumph over Tottenham Hotspur. Meanwhile, Harvey Barnes scored twice as Newcastle United fought back to defeat 10-man Brentford 4-1.",
+          "body": "Arsenal held on for a 3-2 victory over Manchester United to restore their six-point lead at the top of the Premier League, leaving Mauricio Pochettino's side bottom at Christmas. Kevin Danso scored a late equaliser to help Sunderland rescue a 2-2 draw after trailing Crystal Palace by two goals. Meanwhile, Liam Delap was on target as Nottingham Forest defeated Everton 2-1 to move five points clear of the relegation zone.",
           "kind": "stat",
           "title": "In the news"
         },
@@ -108,13 +110,244 @@
           "title": "EPL Top Scorers"
         },
         {
-          "body": "Share your ladder predictions following the latest round of Premier League fixtures.",
-          "title": "Where will Manchester City finish this season?"
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Arsenal FC",
+              "rank": 1,
+              "value": "37 pts (11-4-1)"
+            },
+            {
+              "label": "Manchester City FC",
+              "rank": 2,
+              "value": "31 pts (9-4-3)"
+            },
+            {
+              "label": "Brighton & Hove Albion FC",
+              "rank": 3,
+              "value": "30 pts (9-3-4)"
+            },
+            {
+              "label": "Liverpool FC",
+              "rank": 4,
+              "value": "29 pts (8-5-3)"
+            },
+            {
+              "label": "Leeds United FC",
+              "rank": 5,
+              "value": "27 pts (7-6-3)"
+            },
+            {
+              "label": "Brentford FC",
+              "rank": 6,
+              "value": "25 pts (6-7-3)"
+            },
+            {
+              "label": "Newcastle United FC",
+              "rank": 7,
+              "value": "25 pts (7-4-5)"
+            },
+            {
+              "label": "Hull City AFC",
+              "rank": 8,
+              "value": "24 pts (6-6-4)"
+            }
+          ],
+          "title": "EPL Ladder"
+        },
+        {
+          "body": "Have your say on the relegation battle following the latest round of Premier League fixtures.",
+          "title": "Where will Manchester United finish this season?"
         }
       ],
       "slot": "EPL",
       "source": {
-        "extra": null,
+        "extra": {
+          "ladder": [
+            {
+              "drawn": 4,
+              "lost": 1,
+              "played": 16,
+              "points": 37,
+              "rank": 1,
+              "team": "Arsenal FC",
+              "won": 11
+            },
+            {
+              "drawn": 4,
+              "lost": 3,
+              "played": 16,
+              "points": 31,
+              "rank": 2,
+              "team": "Manchester City FC",
+              "won": 9
+            },
+            {
+              "drawn": 3,
+              "lost": 4,
+              "played": 16,
+              "points": 30,
+              "rank": 3,
+              "team": "Brighton & Hove Albion FC",
+              "won": 9
+            },
+            {
+              "drawn": 5,
+              "lost": 3,
+              "played": 16,
+              "points": 29,
+              "rank": 4,
+              "team": "Liverpool FC",
+              "won": 8
+            },
+            {
+              "drawn": 6,
+              "lost": 3,
+              "played": 16,
+              "points": 27,
+              "rank": 5,
+              "team": "Leeds United FC",
+              "won": 7
+            },
+            {
+              "drawn": 7,
+              "lost": 3,
+              "played": 16,
+              "points": 25,
+              "rank": 6,
+              "team": "Brentford FC",
+              "won": 6
+            },
+            {
+              "drawn": 4,
+              "lost": 5,
+              "played": 16,
+              "points": 25,
+              "rank": 7,
+              "team": "Newcastle United FC",
+              "won": 7
+            },
+            {
+              "drawn": 6,
+              "lost": 4,
+              "played": 16,
+              "points": 24,
+              "rank": 8,
+              "team": "Hull City AFC",
+              "won": 6
+            },
+            {
+              "drawn": 2,
+              "lost": 6,
+              "played": 15,
+              "points": 23,
+              "rank": 9,
+              "team": "Chelsea FC",
+              "won": 7
+            },
+            {
+              "drawn": 5,
+              "lost": 5,
+              "played": 16,
+              "points": 23,
+              "rank": 10,
+              "team": "AFC Bournemouth",
+              "won": 6
+            },
+            {
+              "drawn": 7,
+              "lost": 3,
+              "played": 15,
+              "points": 22,
+              "rank": 11,
+              "team": "Aston Villa FC",
+              "won": 5
+            },
+            {
+              "drawn": 5,
+              "lost": 6,
+              "played": 16,
+              "points": 20,
+              "rank": 12,
+              "team": "Tottenham Hotspur FC",
+              "won": 5
+            },
+            {
+              "drawn": 6,
+              "lost": 6,
+              "played": 16,
+              "points": 18,
+              "rank": 13,
+              "team": "Nottingham Forest FC",
+              "won": 4
+            },
+            {
+              "drawn": 6,
+              "lost": 6,
+              "played": 16,
+              "points": 18,
+              "rank": 14,
+              "team": "Everton FC",
+              "won": 4
+            },
+            {
+              "drawn": 1,
+              "lost": 10,
+              "played": 16,
+              "points": 16,
+              "rank": 15,
+              "team": "Coventry City FC",
+              "won": 5
+            },
+            {
+              "drawn": 5,
+              "lost": 8,
+              "played": 16,
+              "points": 14,
+              "rank": 16,
+              "team": "Sunderland AFC",
+              "won": 3
+            },
+            {
+              "drawn": 7,
+              "lost": 7,
+              "played": 16,
+              "points": 13,
+              "rank": 17,
+              "team": "Fulham FC",
+              "won": 2
+            },
+            {
+              "drawn": 3,
+              "lost": 10,
+              "played": 16,
+              "points": 12,
+              "rank": 18,
+              "team": "Crystal Palace FC",
+              "won": 3
+            },
+            {
+              "drawn": 3,
+              "lost": 10,
+              "played": 16,
+              "points": 12,
+              "rank": 19,
+              "team": "Ipswich Town FC",
+              "won": 3
+            },
+            {
+              "drawn": 5,
+              "lost": 9,
+              "played": 16,
+              "points": 11,
+              "rank": 20,
+              "team": "Manchester United FC",
+              "won": 2
+            }
+          ],
+          "type": "ladder"
+        },
         "leaders": [
           {
             "assists": null,
@@ -147,7 +380,7 @@
           {
             "assists": 2,
             "goals": 7,
-            "played": 15,
+            "played": 16,
             "player": "Thierno Barry",
             "team": "Everton FC"
           },
@@ -157,6 +390,13 @@
             "played": 15,
             "player": "Alexander Isak",
             "team": "Liverpool FC"
+          },
+          {
+            "assists": 4,
+            "goals": 7,
+            "played": 16,
+            "player": "Bruno Fernandes",
+            "team": "Manchester United FC"
           },
           {
             "assists": 3,
@@ -169,189 +409,71 @@
             "assists": 1,
             "goals": 6,
             "played": 16,
+            "player": "Kai Havertz",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 1,
+            "goals": 6,
+            "played": 16,
             "player": "Marcus Tavernier",
             "team": "AFC Bournemouth"
-          },
-          {
-            "assists": 2,
-            "goals": 6,
-            "played": 15,
-            "player": "Morgan Rogers",
-            "team": "Chelsea FC"
-          },
-          {
-            "assists": null,
-            "goals": 6,
-            "played": 14,
-            "player": "Alysson",
-            "team": "Aston Villa FC"
           }
         ],
         "league": "EPL",
         "news": [
           {
-            "link": "https://www.bbc.co.uk/sport/football/videos/cx8dvllr906vo?at_medium=RSS&at_campaign=rss",
-            "summary": "Cody Gakpo's double gives Liverpool a 2-1 win over Tottenham in a tightly contested fixture, to move third in the Premier League.",
-            "title": "Gakpo nets twice as Liverpool beat Spurs to keep pressure on top two"
+            "link": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss",
+            "summary": "Reigning champions Arsenal hold on for a 3-2 win over Manchester United to restore their six-point lead at the top of the Premier League and leave Mauricio Pochettino's side bottom at Christmas.",
+            "title": "Arsenal edge five-goal contest to leave Man Utd bottom at Christmas"
           },
           {
-            "link": "https://www.bbc.co.uk/sport/football/videos/ck868ee7wx5no?at_medium=RSS&at_campaign=rss",
-            "summary": "Erling Haaland scores either side of half-time to give Manchester City just their second win in the Premier League in two months, with a 2-1 victory over Hull City at the Etihad to move to within three points of champions Arsenal at the top of the table.",
-            "title": "Haaland scores twice as Man City beat Hull to keep pressure on Arsenal"
+            "link": "https://www.bbc.co.uk/sport/football/videos/cr4gn88p23xno?at_medium=RSS&at_campaign=rss",
+            "summary": "Kevin Danso's dramatic late equaliser helps Sunderland battle back from two goals down to earn a crucial point against Premier League relegation rivals Crystal Palace at the Stadium of Light.",
+            "title": "Palace squander two-goal lead as Sunderland leave it late to earn point"
           },
           {
-            "link": "https://www.bbc.co.uk/sport/football/videos/cw7v2vjddpv5o?at_medium=RSS&at_campaign=rss",
-            "summary": "Harvey Barnes scores twice as Newcastle United come from behind to beat 10-man Brentford 4-1 at the Gtech Community Stadium in the Premier League.",
-            "title": "Barnes scores twice as Newcastle come back to thrash Brentford"
+            "link": "https://www.bbc.co.uk/sport/football/videos/cqn7088ev33eo?at_medium=RSS&at_campaign=rss",
+            "summary": "Liam Delap gets on the scoresheet as Nottingham Forest hang on to claim a deserved 2-1 win over Everton at the City Ground to move five points clear of the Premier League relegation zone.",
+            "title": "Forest withstand nervy finish to earn win over Everton"
           }
         ],
         "scoreboard": [
           {
             "away_score": 0,
-            "away_team": "Fulham FC",
-            "date_sydney": "2:00 AM AEDT, Sun 20 Dec",
+            "away_team": "Ipswich Town FC",
+            "date_sydney": "1:00 AM AEDT, Mon 21 Dec",
+            "home_score": 4,
+            "home_team": "Brighton & Hove Albion FC",
+            "matchday": 16,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 1,
+            "away_team": "Everton FC",
+            "date_sydney": "1:00 AM AEDT, Mon 21 Dec",
+            "home_score": 2,
+            "home_team": "Nottingham Forest FC",
+            "matchday": 16,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 2,
+            "away_team": "Crystal Palace FC",
+            "date_sydney": "1:00 AM AEDT, Mon 21 Dec",
+            "home_score": 2,
+            "home_team": "Sunderland AFC",
+            "matchday": 16,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 2,
+            "away_team": "Manchester United FC",
+            "date_sydney": "3:30 AM AEDT, Mon 21 Dec",
             "home_score": 3,
-            "home_team": "Leeds United FC",
+            "home_team": "Arsenal FC",
             "matchday": 16,
             "status": "FINISHED"
-          },
-          {
-            "away_score": 1,
-            "away_team": "Hull City AFC",
-            "date_sydney": "2:00 AM AEDT, Sun 20 Dec",
-            "home_score": 2,
-            "home_team": "Manchester City FC",
-            "matchday": 16,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 1,
-            "away_team": "Coventry City FC",
-            "date_sydney": "2:00 AM AEDT, Sun 20 Dec",
-            "home_score": 1,
-            "home_team": "AFC Bournemouth",
-            "matchday": 16,
-            "status": "FINISHED"
-          },
-          {
-            "away_score": 1,
-            "away_team": "Tottenham Hotspur FC",
-            "date_sydney": "4:30 AM AEDT, Sun 20 Dec",
-            "home_score": 2,
-            "home_team": "Liverpool FC",
-            "matchday": 16,
-            "status": "FINISHED"
-          }
-        ]
-      },
-      "status": "sent_for_approval"
-    },
-    "NBA": {
-      "alt_text": "NBA daily update: results, news and stats.",
-      "caption": "Lakers and Mavericks power to impressive wins across today's NBA slate. 🏀\n\nThe Los Angeles Lakers secured a hard-fought 114-106 road victory over the Denver Nuggets, while the Dallas Mavericks produced a clinical offensive display to dismantle the Chicago Bulls 128-107. Elsewhere, the Portland Trail Blazers also handled business on the road with a 119-108 win against the Charlotte Hornets. To round out the action, the Atlanta Hawks defended home court to outlast the Orlando Magic 99-91.\n\nWhich result stood out the most to you from this slate?\n\nFollow along on Spor2u.\n\n#NBA #Lakers #Mavs #spor2u",
-      "content_type": "league_digest",
-      "format": "carousel",
-      "has_real_pick": true,
-      "headline": "NBA daily digest",
-      "item_id": "2026-12-20-nba",
-      "league": "NBA",
-      "media": {
-        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-20-nba",
-        "control_message_id": 73,
-        "message_ids": [
-          70,
-          71,
-          72,
-          73
-        ],
-        "slide_paths": [
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-nba/slide_1.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-nba/slide_2.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-nba/slide_3.png"
-        ],
-        "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-nba/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-nba/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-nba/slide_3.png"
-        ]
-      },
-      "post_time": "18:00",
-      "slides": [
-        {
-          "body": "Four fixtures concluded with road wins for Los Angeles and Portland alongside home victories for Dallas and Atlanta.",
-          "kind": "stat",
-          "title": "Lakers Down Nuggets 114-106 While Mavericks Rout Bulls 128-107"
-        },
-        {
-          "kind": "list",
-          "league": "NBA",
-          "rows": [
-            {
-              "label": "Portland Trail Blazers @ Charlotte Hornets",
-              "value": "119-108"
-            },
-            {
-              "label": "Orlando Magic @ Atlanta Hawks",
-              "value": "91-99"
-            },
-            {
-              "label": "Chicago Bulls @ Dallas Mavericks",
-              "value": "107-128"
-            },
-            {
-              "label": "Los Angeles Lakers @ Denver Nuggets",
-              "value": "114-106"
-            }
-          ],
-          "title": "NBA Results"
-        },
-        {
-          "body": "Share your thoughts on today's four scorelines across the league.",
-          "title": "Which result stood out the most today?"
-        }
-      ],
-      "slot": "NBA",
-      "source": {
-        "extra": null,
-        "leaders": [],
-        "league": "NBA",
-        "news": [],
-        "scoreboard": [
-          {
-            "date_sydney": "10:00 AM AEDT, Sun 20 Dec",
-            "home_team": "Charlotte Hornets",
-            "home_team_score": 108,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Portland Trail Blazers",
-            "visitor_team_score": 119
-          },
-          {
-            "date_sydney": "11:00 AM AEDT, Sun 20 Dec",
-            "home_team": "Atlanta Hawks",
-            "home_team_score": 99,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Orlando Magic",
-            "visitor_team_score": 91
-          },
-          {
-            "date_sydney": "12:00 PM AEDT, Sun 20 Dec",
-            "home_team": "Dallas Mavericks",
-            "home_team_score": 128,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Chicago Bulls",
-            "visitor_team_score": 107
-          },
-          {
-            "date_sydney": "1:00 PM AEDT, Sun 20 Dec",
-            "home_team": "Denver Nuggets",
-            "home_team_score": 106,
-            "postseason": false,
-            "status": "final",
-            "visitor_team": "Los Angeles Lakers",
-            "visitor_team_score": 114
           }
         ]
       },
