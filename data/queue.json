@@ -1,7 +1,8 @@
 {
   "date": "2026-12-20",
   "generated": [
-    "EPL"
+    "EPL",
+    "NBA"
   ],
   "posts": {
     "EPL": {
@@ -240,6 +241,117 @@
             "home_team": "Liverpool FC",
             "matchday": 16,
             "status": "FINISHED"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Lakers and Mavericks power to impressive wins across today's NBA slate. 🏀\n\nThe Los Angeles Lakers secured a hard-fought 114-106 road victory over the Denver Nuggets, while the Dallas Mavericks produced a clinical offensive display to dismantle the Chicago Bulls 128-107. Elsewhere, the Portland Trail Blazers also handled business on the road with a 119-108 win against the Charlotte Hornets. To round out the action, the Atlanta Hawks defended home court to outlast the Orlando Magic 99-91.\n\nWhich result stood out the most to you from this slate?\n\nFollow along on Spor2u.\n\n#NBA #Lakers #Mavs #spor2u",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-20-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-20-nba",
+        "control_message_id": 73,
+        "message_ids": [
+          70,
+          71,
+          72,
+          73
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-20/2026-12-20-nba/slide_3.png"
+        ],
+        "slides": [
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-nba/slide_1.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-nba/slide_2.png",
+          "https://spor2u-bs.github.io/spor2u-media/2026-12-20/2026-12-20-nba/slide_3.png"
+        ]
+      },
+      "post_time": "18:00",
+      "slides": [
+        {
+          "body": "Four fixtures concluded with road wins for Los Angeles and Portland alongside home victories for Dallas and Atlanta.",
+          "kind": "stat",
+          "title": "Lakers Down Nuggets 114-106 While Mavericks Rout Bulls 128-107"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Portland Trail Blazers @ Charlotte Hornets",
+              "value": "119-108"
+            },
+            {
+              "label": "Orlando Magic @ Atlanta Hawks",
+              "value": "91-99"
+            },
+            {
+              "label": "Chicago Bulls @ Dallas Mavericks",
+              "value": "107-128"
+            },
+            {
+              "label": "Los Angeles Lakers @ Denver Nuggets",
+              "value": "114-106"
+            }
+          ],
+          "title": "NBA Results"
+        },
+        {
+          "body": "Share your thoughts on today's four scorelines across the league.",
+          "title": "Which result stood out the most today?"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "extra": null,
+        "leaders": [],
+        "league": "NBA",
+        "news": [],
+        "scoreboard": [
+          {
+            "date_sydney": "10:00 AM AEDT, Sun 20 Dec",
+            "home_team": "Charlotte Hornets",
+            "home_team_score": 108,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Portland Trail Blazers",
+            "visitor_team_score": 119
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Sun 20 Dec",
+            "home_team": "Atlanta Hawks",
+            "home_team_score": 99,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Orlando Magic",
+            "visitor_team_score": 91
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Sun 20 Dec",
+            "home_team": "Dallas Mavericks",
+            "home_team_score": 128,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Chicago Bulls",
+            "visitor_team_score": 107
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Sun 20 Dec",
+            "home_team": "Denver Nuggets",
+            "home_team_score": 106,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Los Angeles Lakers",
+            "visitor_team_score": 114
           }
         ]
       },
