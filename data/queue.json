@@ -6,7 +6,7 @@
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "Arsenal edge five-goal thriller to leave Manchester United bottom at Christmas. ⚽\n\nThe Gunners held on for a 3-2 victory to restore their six-point cushion atop the Premier League table on 37 points. In contrast, Mauricio Pochettino’s side sit 20th with just two wins and 11 points from 16 fixtures heading into the festive break. Elsewhere, Liam Delap scored as Nottingham Forest beat Everton 2-1 to move five points clear of danger, while Kevin Danso's late equaliser rescued a 2-2 draw for Sunderland against Crystal Palace.\n\nWhere do you think Manchester United will finish this season? Follow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #spor2u",
+      "caption": "Arsenal edge five-goal thriller to leave Manchester United bottom at Christmas. \u26bd\n\nThe Gunners held on for a 3-2 victory to restore their six-point cushion atop the Premier League table on 37 points. In contrast, Mauricio Pochettino\u2019s side sit 20th with just two wins and 11 points from 16 fixtures heading into the festive break. Elsewhere, Liam Delap scored as Nottingham Forest beat Everton 2-1 to move five points clear of danger, while Kevin Danso's late equaliser rescued a 2-2 draw for Sunderland against Crystal Palace.\n\nWhere do you think Manchester United will finish this season? Follow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
@@ -34,12 +34,12 @@
           "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-epl/slide_6.png"
         ],
         "slides": [
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_1.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_2.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_3.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_4.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_5.png",
-          "https://spor2u-bs.github.io/spor2u-media/2026-12-21/2026-12-21-epl/slide_6.png"
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-epl/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-epl/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-epl/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-epl/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-epl/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-epl/slide_6.png"
         ]
       },
       "post_time": "07:30",
