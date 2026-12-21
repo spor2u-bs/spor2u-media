@@ -1,0 +1,21 @@
+name: verify-ig-auth
+
+# One-off, read-only check that IG_ACCESS_TOKEN/IG_USER_ID actually
+# authenticate -- publisher.py skips the real Graph API call entirely under
+# DRY_RUN, so a normal tick run can't prove the credentials work. This makes
+# no posts and no writes; delete this workflow once verified.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Instagram account info (read-only)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          curl -s -G "https://graph.facebook.com/v27.0/${IG_USER_ID}" \
+            --data-urlencode "fields=username,media_count" \
+            --data-urlencode "access_token=${IG_ACCESS_TOKEN}"
