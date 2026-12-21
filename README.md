@@ -9,10 +9,23 @@ original news-driven story picks with a structured stats digest, and
 17 Dec 2026 moved from 3 shared daily slots to one post per sporting code.
 Both described below, not in the handover doc.
 
-**Status:** Digest (data + writer), Designer, Approver and Publisher are all
-built and tested against live data/Telegram. Posting stays `DRY_RUN=true`
-until Meta business verification finishes (blocks `IG_ACCESS_TOKEN`/
-`IG_USER_ID`) and Blake has watched a manual publish succeed.
+**Status:** Live. Meta business verification completed, `IG_ACCESS_TOKEN`/
+`IG_USER_ID` are set, and the full pipeline (generate -> Telegram approval ->
+Instagram publish) was confirmed end-to-end with a real post on 21 Dec 2026
+(`IG_ACCESS_TOKEN`/`IG_USER_ID` set up via Unified Login -- see git history
+around that date for the exact Meta App Dashboard steps, since the UI moves
+around). `DRY_RUN` is now `false` (repo variable) -- every approved post
+publishes for real.
+
+That first real publish also surfaced two bugs, both fixed:
+- GitHub Pages' default Jekyll processing was silently dropping the entire
+  `docs/media/` directory (added `docs/.nojekyll`, but see next point --
+  not actually relied on any more).
+- `MEDIA_BASE_URL` now points at `raw.githubusercontent.com/.../docs/media`
+  instead of the `spor2u-bs.github.io` Pages URL -- serves the exact
+  committed file directly, no build step, no propagation delay, and no
+  path-prefix ambiguity (the old default omitted the `/media` segment that
+  `docs/media/` actually needs).
 
 ## What gets posted
 
@@ -103,8 +116,10 @@ python -m agents.approver --read           # process button taps + redo notes
 python -m agents.publisher                 # publish anything approved and due
 ```
 
-`DRY_RUN=true` (the default) makes the Publisher log instead of posting to
-Instagram.
+`DRY_RUN=true` (the default for local runs, via `.env`) makes the Publisher
+log instead of posting to Instagram -- useful for local testing. The GitHub
+Actions repo variable `DRY_RUN` is `false`, so scheduled `tick.yml` runs
+publish approved posts for real.
 
 ## Changing things
 
