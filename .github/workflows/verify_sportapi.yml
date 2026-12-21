@@ -5,9 +5,20 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Check box score endpoint (read-only)
+      - name: Dump one player's full stat line (read-only)
         env:
           SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
         run: |
-          curl -s "https://sportapi.ai/api/basketball/games/1859/players" \
-            -H "X-Api-Key: ${SPORTAPI_KEY}" | python3 -m json.tool | head -60
+          python3 -c "
+          import urllib.request, json, os
+          req = urllib.request.Request(
+              'https://sportapi.ai/api/basketball/games/1859/players',
+              headers={'X-Api-Key': os.environ['SPORTAPI_KEY']}
+          )
+          data = json.loads(urllib.request.urlopen(req).read())
+          print(json.dumps(data['data']['home'][0], indent=2))
+          print('--- top scorer check across both teams ---')
+          all_players = data['data']['home'] + data['data']['away']
+          print('total players:', len(all_players))
+          print('keys in a stat line:', list(all_players[0].keys()))
+          "
