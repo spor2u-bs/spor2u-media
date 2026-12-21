@@ -74,12 +74,20 @@ providers change their free tiers):
 
 **NBA box-score leaders** (`agents/researcher.get_nba_league_leaders`): top 5
 players in each of points/rebounds/assists/steals/blocks/turnovers/
-3-pointers-made -- **one slide per category** (Blake's call, 21 Dec 2026),
-not a single condensed slide. balldontlie's `/stats` and `/season_averages`
-are still 401 on the free key (re-confirmed live, 21 Dec 2026, despite
-their marketing copy suggesting the free tier covers player stats) --
-[SportAPI.ai](https://sportapi.ai) has a purpose-built leaders endpoint on
-its free tier (1000 req/day, no card) instead. Needs `SPORTAPI_KEY` (same
+3-pointers-made, from **that day's games only** (Blake's call, 22 Dec
+2026) -- **one slide per category** (Blake's call, 21 Dec 2026), not a
+single condensed slide. This is per-game box scores, not season-to-date
+stats: SportAPI.ai's `/leagues/nba/leaders` endpoint is season-average-only
+with no date filter, so instead this fetches that day's games
+(`/basketball/games/date/{date}`, with `tz=Australia/Sydney` -- confirmed
+live to bucket by Sydney's calendar day correctly, unlike balldontlie/
+football-data's US/UK-date-anchored filters) and each one's box score
+(`/basketball/games/{id}/players`, ~10 calls/day), then ranks every
+non-DNP player across all of that day's games per category. balldontlie's
+`/stats` and `/season_averages` are still 401 on the free key (re-confirmed
+live, 21 Dec 2026, despite their marketing copy suggesting the free tier
+covers player stats) -- [SportAPI.ai](https://sportapi.ai)'s free tier
+(1000 req/day, no card) is used instead. Needs `SPORTAPI_KEY` (same
 `gh secret set` flow as the other keys).
 
 Scraping ESPN's own `/nba/dailyleaders` page for this (Blake's original
