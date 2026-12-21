@@ -1,12 +1,13 @@
 {
   "date": "2026-12-21",
   "generated": [
-    "EPL"
+    "EPL",
+    "NBA"
   ],
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "Arsenal edge five-goal thriller to leave Manchester United bottom at Christmas. \u26bd\n\nThe Gunners held on for a 3-2 victory to restore their six-point cushion atop the Premier League table on 37 points. In contrast, Mauricio Pochettino\u2019s side sit 20th with just two wins and 11 points from 16 fixtures heading into the festive break. Elsewhere, Liam Delap scored as Nottingham Forest beat Everton 2-1 to move five points clear of danger, while Kevin Danso's late equaliser rescued a 2-2 draw for Sunderland against Crystal Palace.\n\nWhere do you think Manchester United will finish this season? Follow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #spor2u",
+      "caption": "Arsenal edge five-goal thriller to leave Manchester United bottom at Christmas. ⚽\n\nThe Gunners held on for a 3-2 victory to restore their six-point cushion atop the Premier League table on 37 points. In contrast, Mauricio Pochettino’s side sit 20th with just two wins and 11 points from 16 fixtures heading into the festive break. Elsewhere, Liam Delap scored as Nottingham Forest beat Everton 2-1 to move five points clear of danger, while Kevin Danso's late equaliser rescued a 2-2 draw for Sunderland against Crystal Palace.\n\nWhere do you think Manchester United will finish this season? Follow along on Spor2u.\n\n#PremierLeague #Arsenal #MUFC #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
@@ -478,6 +479,754 @@
         ]
       },
       "status": "approved"
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Boston hit double digits as Embiid faces another sideline stint. 🏀\n\nThe Boston Celtics extended their winning run to 10 games with a tight 118-115 victory over the Detroit Pistons. Meanwhile, Philadelphia centre Joel Embiid will miss Monday's clash with Charlotte after suffering a left ankle sprain and bone bruise, with re-evaluation scheduled in one week. Off the court, NBPA president Fred VanVleet defended Gary Trent Jr. and warned the league of a slippery slope following Milwaukee's punishment for salary cap circumvention.\n\nHow do you see these results shaping the Eastern Conference standings? Follow along on Spor2u.\n\n#NBA #Celtics #76ers #spor2u",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-21-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-21-nba",
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_11.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_12.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_13.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_14.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_11.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_12.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_13.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_14.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "The 76ers centre will miss Monday's clash against Charlotte before undergoing further medical re-evaluation.",
+          "kind": "stat",
+          "title": "Joel Embiid Sidelined One Week With Left Ankle Sprain"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Washington Wizards @ Brooklyn Nets",
+              "value": "102-105"
+            },
+            {
+              "label": "Houston Rockets @ Toronto Raptors",
+              "value": "106-108"
+            },
+            {
+              "label": "Phoenix Suns @ Memphis Grizzlies",
+              "value": "105-96"
+            },
+            {
+              "label": "Utah Jazz @ Cleveland Cavaliers",
+              "value": "115-119"
+            },
+            {
+              "label": "Sacramento Kings @ Miami Heat",
+              "value": "107-119"
+            },
+            {
+              "label": "Oklahoma City Thunder @ Atlanta Hawks",
+              "value": "120-110"
+            },
+            {
+              "label": "San Antonio Spurs @ New Orleans Pelicans",
+              "value": "109-96"
+            },
+            {
+              "label": "Detroit Pistons @ Boston Celtics",
+              "value": "115-118"
+            }
+          ],
+          "title": "NBA Results (1/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Golden State Warriors @ Milwaukee Bucks",
+              "value": "116-101"
+            },
+            {
+              "label": "Indiana Pacers @ LA Clippers",
+              "value": "132-124"
+            }
+          ],
+          "title": "NBA Results (2/2)",
+          "variant": ""
+        },
+        {
+          "body": "NBPA president Fred VanVleet defended Gary Trent Jr. following the league's decision to amend his contract, calling the punishment a slippery slope after an investigation into the Bucks for salary cap circumvention. Trent declined to comment on Sunday, whilst coach Jenkins described the situation as a difficult day for Milwaukee. Meanwhile, Philadelphia centre Joel Embiid will miss Monday's match against the Charlotte Hornets due to a left ankle sprain and bone bruise, with re-evaluation slated in one week.",
+          "kind": "stat",
+          "title": "In the news"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 1,
+              "value": "36.4"
+            },
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 2,
+              "value": "31.9"
+            },
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 3,
+              "value": "31"
+            },
+            {
+              "label": "Stephen Curry (GS)",
+              "rank": 4,
+              "value": "28.9"
+            },
+            {
+              "label": "Scottie Barnes (TOR)",
+              "rank": 5,
+              "value": "28.1"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Karl-Anthony Towns (NY)",
+              "rank": 1,
+              "value": "13.2"
+            },
+            {
+              "label": "Domantas Sabonis (SAC)",
+              "rank": 2,
+              "value": "13"
+            },
+            {
+              "label": "Giannis Antetokounmpo (MIA)",
+              "rank": 3,
+              "value": "12.8"
+            },
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 4,
+              "value": "12.6"
+            },
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 5,
+              "value": "11.1"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Trae Young (WSH)",
+              "rank": 1,
+              "value": "8.9"
+            },
+            {
+              "label": "Davion Mitchell (MIA)",
+              "rank": 2,
+              "value": "8.9"
+            },
+            {
+              "label": "Josh Giddey (CHI)",
+              "rank": 3,
+              "value": "8.7"
+            },
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 4,
+              "value": "8.7"
+            },
+            {
+              "label": "Cade Cunningham (DET)",
+              "rank": 5,
+              "value": "8.3"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Dyson Daniels (ATL)",
+              "rank": 1,
+              "value": "2.9"
+            },
+            {
+              "label": "Matisse Thybulle (LAL)",
+              "rank": 2,
+              "value": "2.3"
+            },
+            {
+              "label": "Cooper Flagg (DAL)",
+              "rank": 3,
+              "value": "2.1"
+            },
+            {
+              "label": "Paul George (BOS)",
+              "rank": 4,
+              "value": "1.9"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 5,
+              "value": "1.8"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 1,
+              "value": "3.8"
+            },
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 2,
+              "value": "2.2"
+            },
+            {
+              "label": "Myles Turner (MIL)",
+              "rank": 3,
+              "value": "2.2"
+            },
+            {
+              "label": "Donovan Clingan (POR)",
+              "rank": 4,
+              "value": "1.9"
+            },
+            {
+              "label": "Aday Mara (OKC)",
+              "rank": 5,
+              "value": "1.7"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 1,
+              "value": "5"
+            },
+            {
+              "label": "Darius Garland (LAC)",
+              "rank": 2,
+              "value": "3.8"
+            },
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 3,
+              "value": "3.8"
+            },
+            {
+              "label": "Keyonte George (UTAH)",
+              "rank": 4,
+              "value": "3.7"
+            },
+            {
+              "label": "Julius Randle (BKN)",
+              "rank": 5,
+              "value": "3.7"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 1,
+              "value": "4.8"
+            },
+            {
+              "label": "Stephen Curry (GS)",
+              "rank": 2,
+              "value": "4.8"
+            },
+            {
+              "label": "Desmond Bane (ORL)",
+              "rank": 3,
+              "value": "4.2"
+            },
+            {
+              "label": "Klay Thompson (MIA)",
+              "rank": 4,
+              "value": "3.6"
+            },
+            {
+              "label": "LaMelo Ball (MIN)",
+              "rank": 5,
+              "value": "3.5"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W10"
+            },
+            {
+              "label": "Los Angeles Lakers",
+              "rank": 2,
+              "value": "W4"
+            },
+            {
+              "label": "Phoenix Suns",
+              "rank": 3,
+              "value": "W4"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "For the MVP award, ESPN published 'Updated NBA championship, MVP odds: Celtics gaining ground; Tatum fourth for MVP'. For Defensive Player of the Year, ESPN reported on the contenders in 'NBA awards watch: The latest on the MVP, Rookie of the Year and other races'. For Rookie of the Year, ESPN covered the contest in 'NBA awards watch: The latest on the MVP, Rookie of the Year and other races'. For Most Improved Player, ESPN analysed the field in 'How NBA title, MVP race has become wide open in two weeks'.",
+          "kind": "stat",
+          "title": "Awards Watch"
+        },
+        {
+          "body": "Share your predictions on how these ten scorelines impact the playoff picture.",
+          "title": "How will Monday's results reshape the conference standings?"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": {
+          "items": [
+            {
+              "award": "MVP",
+              "source": "ESPN",
+              "summary": "",
+              "title": "Updated NBA championship, MVP odds: Celtics gaining ground; Tatum fourth for MVP - ESPN"
+            },
+            {
+              "award": "Defensive Player of the Year",
+              "source": "ESPN",
+              "summary": "",
+              "title": "NBA awards watch: The latest on the MVP, Rookie of the Year and other races - ESPN"
+            },
+            {
+              "award": "Rookie of the Year",
+              "source": "ESPN",
+              "summary": "",
+              "title": "NBA awards watch: The latest on the MVP, Rookie of the Year and other races - ESPN"
+            },
+            {
+              "award": "Most Improved Player",
+              "source": "ESPN",
+              "summary": "",
+              "title": "How NBA title, MVP race has become wide open in two weeks - ESPN"
+            }
+          ],
+          "type": "awards"
+        },
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 36.4
+              },
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 31.9
+              },
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 31
+              },
+              {
+                "player": "Stephen Curry",
+                "team": "GS",
+                "value": 28.9
+              },
+              {
+                "player": "Scottie Barnes",
+                "team": "TOR",
+                "value": 28.1
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Karl-Anthony Towns",
+                "team": "NY",
+                "value": 13.2
+              },
+              {
+                "player": "Domantas Sabonis",
+                "team": "SAC",
+                "value": 13
+              },
+              {
+                "player": "Giannis Antetokounmpo",
+                "team": "MIA",
+                "value": 12.8
+              },
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 12.6
+              },
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 11.1
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Trae Young",
+                "team": "WSH",
+                "value": 8.9
+              },
+              {
+                "player": "Davion Mitchell",
+                "team": "MIA",
+                "value": 8.9
+              },
+              {
+                "player": "Josh Giddey",
+                "team": "CHI",
+                "value": 8.7
+              },
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 8.7
+              },
+              {
+                "player": "Cade Cunningham",
+                "team": "DET",
+                "value": 8.3
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Dyson Daniels",
+                "team": "ATL",
+                "value": 2.9
+              },
+              {
+                "player": "Matisse Thybulle",
+                "team": "LAL",
+                "value": 2.3
+              },
+              {
+                "player": "Cooper Flagg",
+                "team": "DAL",
+                "value": 2.1
+              },
+              {
+                "player": "Paul George",
+                "team": "BOS",
+                "value": 1.9
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 1.8
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 3.8
+              },
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 2.2
+              },
+              {
+                "player": "Myles Turner",
+                "team": "MIL",
+                "value": 2.2
+              },
+              {
+                "player": "Donovan Clingan",
+                "team": "POR",
+                "value": 1.9
+              },
+              {
+                "player": "Aday Mara",
+                "team": "OKC",
+                "value": 1.7
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 5
+              },
+              {
+                "player": "Darius Garland",
+                "team": "LAC",
+                "value": 3.8
+              },
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 3.8
+              },
+              {
+                "player": "Keyonte George",
+                "team": "UTAH",
+                "value": 3.7
+              },
+              {
+                "player": "Julius Randle",
+                "team": "BKN",
+                "value": 3.7
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 4.8
+              },
+              {
+                "player": "Stephen Curry",
+                "team": "GS",
+                "value": 4.8
+              },
+              {
+                "player": "Desmond Bane",
+                "team": "ORL",
+                "value": 4.2
+              },
+              {
+                "player": "Klay Thompson",
+                "team": "MIA",
+                "value": 3.6
+              },
+              {
+                "player": "LaMelo Ball",
+                "team": "MIN",
+                "value": 3.5
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [
+          {
+            "link": "https://www.espn.com/nba/story/_/id/50844955/nbpa-vanvleet-defends-trent-warns-nba-slippery-slope",
+            "summary": "NBPA president Fred VanVleet defended Gary Trent Jr. following the league's decision to amend his contract, calling the punishment a \"slippery slope.\"",
+            "title": "NBPA's VanVleet defends Trent, warns NBA of 'slippery slope'"
+          },
+          {
+            "link": "https://www.espn.com/nba/story/_/id/50843767/bucks-jenkins-details-difficult-day-wake-nba-probe",
+            "summary": "Gary Trent Jr. declined to comment Sunday on the results of the NBA's investigation into the Bucks for salary cap circumvention on his contract.",
+            "title": "Jenkins details 'difficult day for Bucks' in wake of punishments"
+          },
+          {
+            "link": "https://www.espn.com/nba/story/_/id/50841347/source-joel-embiid-ankle-reevaluated-one-week",
+            "summary": "76ers center Joel Embiid is out for Monday's game against the Charlotte Hornets with a left ankle sprain/bone bruise and will be reevaluated in one week.",
+            "title": "Source: 76ers' Embiid (ankle) to be reevaluated in 1 week"
+          }
+        ],
+        "scoreboard": [
+          {
+            "date_sydney": "7:00 AM AEDT, Mon 21 Dec",
+            "home_team": "Brooklyn Nets",
+            "home_team_score": 105,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Washington Wizards",
+            "visitor_team_score": 102
+          },
+          {
+            "date_sydney": "7:30 AM AEDT, Mon 21 Dec",
+            "home_team": "Toronto Raptors",
+            "home_team_score": 108,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Houston Rockets",
+            "visitor_team_score": 106
+          },
+          {
+            "date_sydney": "8:00 AM AEDT, Mon 21 Dec",
+            "home_team": "Memphis Grizzlies",
+            "home_team_score": 96,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Phoenix Suns",
+            "visitor_team_score": 105
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 21 Dec",
+            "home_team": "Cleveland Cavaliers",
+            "home_team_score": 119,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Utah Jazz",
+            "visitor_team_score": 115
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 21 Dec",
+            "home_team": "Miami Heat",
+            "home_team_score": 119,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Sacramento Kings",
+            "visitor_team_score": 107
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Mon 21 Dec",
+            "home_team": "Atlanta Hawks",
+            "home_team_score": 110,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Oklahoma City Thunder",
+            "visitor_team_score": 120
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Mon 21 Dec",
+            "home_team": "New Orleans Pelicans",
+            "home_team_score": 96,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "San Antonio Spurs",
+            "visitor_team_score": 109
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Mon 21 Dec",
+            "home_team": "Boston Celtics",
+            "home_team_score": 118,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Detroit Pistons",
+            "visitor_team_score": 115
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Mon 21 Dec",
+            "home_team": "Milwaukee Bucks",
+            "home_team_score": 101,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Golden State Warriors",
+            "visitor_team_score": 116
+          },
+          {
+            "date_sydney": "2:00 PM AEDT, Mon 21 Dec",
+            "home_team": "LA Clippers",
+            "home_team_score": 124,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Indiana Pacers",
+            "visitor_team_score": 132
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 10,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 4,
+            "team": "Los Angeles Lakers"
+          },
+          {
+            "length": 4,
+            "team": "Phoenix Suns"
+          }
+        ]
+      },
+      "status": "designed"
     }
   }
 }
