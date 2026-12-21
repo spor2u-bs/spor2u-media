@@ -1,0 +1,20 @@
+name: verify-sportapi
+on:
+  workflow_dispatch: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check games-by-date and box score endpoints (read-only)
+        env:
+          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
+        run: |
+          curl -s -G "https://sportapi.ai/api/basketball/games/date/2026-12-21" \
+            -H "X-Api-Key: ${SPORTAPI_KEY}" \
+            --data-urlencode "tz=Australia/Sydney" \
+            --data-urlencode "league=nba" > /tmp/games.json
+          echo "=== games response (first 2000 chars) ==="
+          head -c 2000 /tmp/games.json
+          echo ""
+          echo "=== game count ==="
+          python3 -c "import json; d=json.load(open('/tmp/games.json')); print(len(d) if isinstance(d, list) else d)"
