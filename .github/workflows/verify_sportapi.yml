@@ -11,26 +11,21 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install -r requirements.txt
-      - name: Check leaders list sizes + balldontlie season window (read-only)
+      - name: Check football-data match detail for goal events (read-only)
         env:
-          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
-          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: |
           python -c "
-          from agents.researcher import _sportapi_get, SPORTAPI_STAT_LABELS, _bdl_get, _fd_get
+          from agents.researcher import _fd_get
           import json
 
-          print('=== SportAPI leaders list sizes ===')
-          resp = _sportapi_get('/basketball/leagues/nba/leaders', {'stat': ','.join(SPORTAPI_STAT_LABELS)})
-          data = resp.get('data', {})
-          for k, v in data.items():
-              print(k, '-> count:', len(v))
-          print(json.dumps(data.get('pts', [])[:3], indent=2)[:500])
-
-          print()
-          print('=== balldontlie full season games ===')
-          raw = _bdl_get('/games', {'start_date': '2026-10-01', 'end_date': '2026-12-21', 'per_page': 100})
-          print('page count:', len(raw.get('data', [])))
-          print('meta:', raw.get('meta'))
+          raw = _fd_get('/competitions/PL/matches', {'status': 'FINISHED'})
+          matches = raw.get('matches', [])
+          last = matches[-1]
+          match_id = last['id']
+          print('testing match id:', match_id, last['homeTeam']['name'], 'vs', last['awayTeam']['name'])
+          detail = _fd_get(f'/matches/{match_id}')
+          print(json.dumps(list(detail.keys())))
+          print(json.dumps(detail.get('goals', 'NO GOALS KEY'), indent=2)[:1500])
+          print('bookings:', json.dumps(detail.get('bookings', 'NO BOOKINGS KEY'))[:300])
           "
