@@ -14,4 +14,4 @@ jobs:
         run: |
           curl -s -G "https://sportapi.ai/api/basketball/leagues/nba/leaders" \
             -H "X-Api-Key: ${SPORTAPI_KEY}" \
-            --data-urlencode "stat=points,rebounds,assists,steals,blocks,turnovers,3pm"
+            --data-urlencode "stat=pts,reb,ast,stl,blk,tov,tpm"
