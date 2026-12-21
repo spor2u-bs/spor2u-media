@@ -24,10 +24,13 @@ log = get_logger("digest")
 LEAGUE_POST_TIME = {
     # NBA tips off US-evening, landing Sydney-morning through ~2pm AEDT;
     # games run ~2.5h, so the full day's slate isn't done until ~4:30pm.
-    "NBA": (18, 0),
+    # Posted at 7pm (Blake's call, 21 Dec 2026) rather than right at ~4:30pm
+    # for extra buffer.
+    "NBA": (19, 0),
     # EPL kicks off UK-afternoon/evening, landing Sydney ~2-5am AEDT and
-    # wrapping by ~7am -- an early slot already captures the full slate.
-    "EPL": (7, 30),
+    # wrapping by ~7am -- posted at 9am (Blake's call, 21 Dec 2026) for
+    # extra buffer beyond the ~7am full-slate finish.
+    "EPL": (9, 0),
     # AFL/NRL are Australian-local competitions that often play night
     # fixtures -- no real season data to validate against yet (both
     # off-season as of Dec 2026), so these are a reasonable placeholder;
