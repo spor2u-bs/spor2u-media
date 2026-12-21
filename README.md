@@ -50,9 +50,11 @@ editorial "is this interesting" judgment):
   overflows a single slide).
 - **Real news**, when available, from reputable sources -- never a
   clickbait tease.
-- **Stat leaders**, where the league has a free data source for them -- for
-  EPL also **assist leaders** and **clean sheets**; for either, a notable
-  active **streak** (win/unbeaten for EPL) if one meets `MIN_STREAK_LENGTH`.
+- **Stat leaders**, where the league has a free data source for them -- NBA
+  gets one slide per box-score category (points/rebounds/assists/steals/
+  blocks/turnovers/3PM); EPL also gets **assist leaders** and **clean
+  sheets**. Either league also gets a **win streaks** list slide when any
+  team qualifies (3+ wins in a row).
 - **A weekly ladder** (Mondays) or **today's biggest upset** (a lower-
   ranked team beating one ranked `UPSET_RANK_GAP`+ places above it --
   position-based, never odds), whichever applies. NBA has no free ladder
@@ -71,14 +73,15 @@ providers change their free tiers):
 | AFL | yes | no (Squiggle's `pav` endpoint returned empty in every test) | yes | headline + source only (no outlet has a good direct AFL feed; falls back to reputable-domain-filtered Google News) |
 | NRL | no (no free API at all) | no | only via `data/nrl_ladder.csv`, if Blake keeps it updated | headline + source only, same fallback as AFL |
 
-**NBA box-score leaders** (`agents/researcher.get_nba_league_leaders`): the
-current league leader in each of points/rebounds/assists/steals/blocks/
-turnovers/3-pointers-made, one slide. balldontlie's `/stats` and
-`/season_averages` are still 401 on the free key (re-confirmed live, 21 Dec
-2026, despite their marketing copy suggesting the free tier covers player
-stats) -- [SportAPI.ai](https://sportapi.ai) has a purpose-built leaders
-endpoint on its free tier (1000 req/day, no card) instead. Needs
-`SPORTAPI_KEY` (same `gh secret set` flow as the other keys).
+**NBA box-score leaders** (`agents/researcher.get_nba_league_leaders`): top 5
+players in each of points/rebounds/assists/steals/blocks/turnovers/
+3-pointers-made -- **one slide per category** (Blake's call, 21 Dec 2026),
+not a single condensed slide. balldontlie's `/stats` and `/season_averages`
+are still 401 on the free key (re-confirmed live, 21 Dec 2026, despite
+their marketing copy suggesting the free tier covers player stats) --
+[SportAPI.ai](https://sportapi.ai) has a purpose-built leaders endpoint on
+its free tier (1000 req/day, no card) instead. Needs `SPORTAPI_KEY` (same
+`gh secret set` flow as the other keys).
 
 Scraping ESPN's own `/nba/dailyleaders` page for this (Blake's original
 suggestion) was ruled out: ESPN's `robots.txt` explicitly disallows the
@@ -86,15 +89,29 @@ suggestion) was ruled out: ESPN's `robots.txt` explicitly disallows the
 there programmatically, regardless of whether the general `User-agent: *`
 rules would technically allow that specific path.
 
-**EPL assist leaders / clean sheets / streaks**
-(`agents/researcher.get_assist_leaders` / `get_clean_sheets` /
-`detect_streak`): all computed from data already being fetched for the
+Carousel slide count isn't a concern here: Meta's own Content Publishing
+docs (confirmed 21 Dec 2026, two separate doc pages) put the API limit at
+20 items, not the 10 widely repeated in third-party blog summaries -- 7
+NBA category slides plus the rest of a daily post comfortably fits.
+
+**EPL assist leaders / clean sheets** (`agents/researcher.get_assist_leaders`
+/ `get_clean_sheets`): computed from data already being fetched for the
 existing goals/scores -- `/scorers` already returns `assists` (just
 re-sorted; a player with assists but no goals wouldn't appear, since
-there's no separate assists-only endpoint), clean sheets come from today's
-match scores (opponent scored 0), and streaks come from one extra daily
-call for the season's full set of finished matches (159 so far this
-season, well within the free tier's 10 req/min).
+there's no separate assists-only endpoint), and clean sheets come from
+today's match scores (opponent scored 0).
+
+**Win streaks** (`agents/researcher.get_win_streaks`, both EPL and NBA): a
+daily list slide of every team currently on a win streak of
+`MIN_WIN_STREAK_LENGTH`+ (3), computed from a full season of finished
+matches -- one extra daily call each (EPL: 159 matches so far this season;
+NBA: paginated via balldontlie, since `fetch_nba()` only keeps a rolling
+window). **Not feasible**: player-level scoring/assist streaks (a player
+having scored in each of their last N matches) -- confirmed by directly
+checking football-data.org's `/matches/{id}` endpoint, which on this tier
+returns no `goals`/`bookings` event data at all, only the final score. Only
+season-aggregate stats are available, not a per-match breakdown, so there's
+no way to compute this without a higher-tier plan or a different provider.
 
 **NBA weekly awards-race roundup** (`agents/researcher.get_award_tracker`,
 runs each Monday via `agents/digest._build_extra`): originally planned to
