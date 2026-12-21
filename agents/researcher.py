@@ -8,8 +8,10 @@ Data coverage is uneven across free tiers (confirmed 13 Dec 2026):
   - NBA (balldontlie): scores only. /stats and /season_averages are both
     401 on the free key -- no player stats, so no NBA stat leaders and no
     NBA ladder (no free standings endpoint either).
-  - EPL (football-data.org): scores, stat leaders (/scorers), ladder
-    (/standings) -- full coverage.
+  - EPL (football-data.org): scores, stat leaders (/scorers, also used for
+    assist leaders), ladder (/standings), clean sheets (computed from
+    scores) and win/unbeaten/clean-sheet/scoring streaks (computed from a
+    full season of finished matches) -- full coverage.
   - AFL (Squiggle): scores, ladder (/standings) -- /pav (player value)
     returned empty for every param combination tried, including a
     definitely-completed 2024 round, so treated as unusable for now.
@@ -244,9 +246,26 @@ def fetch_epl() -> dict:
             elif today < match_date <= today + timedelta(days=7):
                 upcoming_matches.append(m)
 
+        # limit=100 (confirmed the API's actual max, 21 Dec 2026) rather than
+        # the original 10 -- /scorers is sorted by goals with no assists-sort
+        # option, so a wide pool is needed for get_assist_leaders() to find
+        # genuine assist leaders rather than just the top goalscorers' own
+        # assist counts. Still won't surface a 0-goal pure playmaker, a real
+        # but narrow gap given there's no dedicated assists endpoint.
+        scorers = _slim_fd_scorers(_fd_get("/competitions/PL/scorers", {"limit": 100}))
+
+        # Full season of finished matches, for detect_streak() -- used to
+        # compute each team's current form across all their matches, not
+        # just today's. One extra call/day, well within the free tier's
+        # 10 req/min limit; 159 matches so far this season (confirmed 21 Dec
+        # 2026) is small enough to hold and process in memory directly.
+        season_raw = _fd_get("/competitions/PL/matches", {"status": "FINISHED"}) or {}
+        season_matches = [_slim_fd_match(m) for m in season_raw.get("matches", [])]
+
         return {
             "standings": _slim_fd_standings(_fd_get("/competitions/PL/standings")),
-            "scorers": _slim_fd_scorers(_fd_get("/competitions/PL/scorers", {"limit": 10})),
+            "scorers": scorers,
+            "season_matches": season_matches,
             "yesterday_matches": {"matches": [_slim_fd_match(m) for m in yesterday_matches]},
             "today_matches": {"matches": [_slim_fd_match(m) for m in today_matches]},
             "upcoming_matches": {"matches": [_slim_fd_match(m) for m in upcoming_matches]},
@@ -384,6 +403,89 @@ def get_stat_leaders(league: str) -> list[dict]:
     if league == "EPL":
         return fetch_epl().get("scorers", [])
     return []
+
+
+def get_assist_leaders(league: str) -> list[dict]:
+    """EPL only -- the same /scorers data as get_stat_leaders, re-sorted by
+    assists. Only includes players with at least one goal this season (the
+    endpoint has no separate assists-only listing), so a pure 0-goal
+    playmaker wouldn't appear -- a narrow but real gap worth being upfront
+    about."""
+    if league != "EPL":
+        return []
+    scorers = fetch_epl().get("scorers", [])
+    with_assists = [s for s in scorers if s.get("assists")]
+    return sorted(with_assists, key=lambda s: s["assists"], reverse=True)
+
+
+def get_clean_sheets(league: str) -> list[dict]:
+    """Teams that didn't concede in today's completed matches -- computed
+    directly from scores already fetched, no extra API call needed."""
+    if league != "EPL":
+        return []
+    sheets = []
+    for g in get_scoreboard(league):
+        home, away = g["home_team"], g["away_team"]
+        home_score, away_score = g["home_score"], g["away_score"]
+        if home_score is None or away_score is None:
+            continue
+        if away_score == 0:
+            sheets.append({"team": home, "result": f"{home_score}-{away_score} vs {away}"})
+        if home_score == 0:
+            sheets.append({"team": away, "result": f"{away_score}-{home_score} vs {home}"})
+    return sheets
+
+
+# A streak shorter than this isn't really newsworthy -- avoids calling a
+# 2-game run a "streak".
+MIN_STREAK_LENGTH = 3
+
+_STREAK_PREDICATES = {
+    "win": lambda gf, ga: gf > ga,
+    "unbeaten": lambda gf, ga: gf >= ga,
+    "clean_sheet": lambda gf, ga: ga == 0,
+    "scoring": lambda gf, ga: gf > 0,
+}
+
+
+def _streak_length(games_newest_first: list[tuple[int, int]], predicate) -> int:
+    n = 0
+    for gf, ga in games_newest_first:
+        if not predicate(gf, ga):
+            break
+        n += 1
+    return n
+
+
+def detect_streak(league: str, min_length: int = MIN_STREAK_LENGTH) -> dict | None:
+    """The league's single most notable active streak (longest win run,
+    else unbeaten run, else clean-sheet run, else scoring run), computed
+    from this season's full match history. Returns None if nothing meets
+    min_length -- most days won't have anything streak-worthy."""
+    if league != "EPL":
+        return None
+
+    matches = [
+        m for m in fetch_epl().get("season_matches", [])
+        if m.get("home_score") is not None and m.get("away_score") is not None
+    ]
+    matches.sort(key=lambda m: m.get("date_sydney") or "")
+
+    team_games: dict[str, list[tuple[int, int]]] = {}
+    for m in matches:
+        home, away = m["home_team"], m["away_team"]
+        home_score, away_score = m["home_score"], m["away_score"]
+        team_games.setdefault(home, []).append((home_score, away_score))
+        team_games.setdefault(away, []).append((away_score, home_score))
+
+    best = None
+    for team, games in team_games.items():
+        games_newest_first = list(reversed(games))
+        for streak_type, predicate in _STREAK_PREDICATES.items():
+            length = _streak_length(games_newest_first, predicate)
+            if length >= min_length and (best is None or length > best["length"]):
+                best = {"team": team, "type": streak_type, "length": length}
+    return best
 
 
 def get_ladder(league: str) -> list[dict]:

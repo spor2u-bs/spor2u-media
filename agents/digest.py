@@ -87,10 +87,14 @@ def assemble_for_leagues(leagues: list[str]) -> dict:
         leaders = researcher.get_stat_leaders(league)
         news = researcher.get_news(league)
         extra = _build_extra(league)
+        assist_leaders = researcher.get_assist_leaders(league)
+        clean_sheets = researcher.get_clean_sheets(league)
+        streak = researcher.detect_streak(league)
         has_real_pick = True  # the app always supports predicting this league while it's in season
 
         post = writer.write_league_digest(
-            league, scoreboard, leaders, news, extra, f"{date}-{league.lower()}", has_real_pick
+            league, scoreboard, leaders, news, extra, f"{date}-{league.lower()}", has_real_pick,
+            assist_leaders=assist_leaders, clean_sheets=clean_sheets, streak=streak,
         )
         if post:
             hour, minute = LEAGUE_POST_TIME.get(league, (12, 0))

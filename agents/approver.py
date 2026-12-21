@@ -130,7 +130,9 @@ def _find_post_by_message_id(posts: dict, message_id: int):
 _REDO_DISPATCH = {
     "league_digest": lambda source, item_id, pick, note: writer.write_league_digest(
         source["league"], source["scoreboard"], source["leaders"], source["news"], source["extra"],
-        item_id, pick, redo_note=note,
+        item_id, pick,
+        assist_leaders=source.get("assist_leaders"), clean_sheets=source.get("clean_sheets"),
+        streak=source.get("streak"), redo_note=note,
     ),
 }
 

@@ -72,6 +72,42 @@ def _list_slides(league: str, title: str, rows: list[dict]) -> list[dict]:
     ]
 
 
+def _assist_rows(assist_leaders: list[dict]) -> list[dict]:
+    rows = []
+    for i, leader in enumerate(assist_leaders[:5]):
+        value = f"{leader['assists']} ast"
+        if leader.get("goals"):
+            value += f", {leader['goals']} goals"
+        rows.append({"rank": i + 1, "label": f"{leader['player']} ({leader['team']})", "value": value})
+    return rows
+
+
+def _clean_sheet_rows(clean_sheets: list[dict]) -> list[dict]:
+    return [{"label": cs["team"], "value": cs["result"]} for cs in clean_sheets]
+
+
+_STREAK_BODIES = {
+    "win": "{team} have won {length} matches in a row.",
+    "unbeaten": "{team} are unbeaten in their last {length} matches.",
+    "clean_sheet": "{team} have kept a clean sheet in {length} consecutive matches.",
+    "scoring": "{team} have scored in {length} straight matches.",
+}
+_STREAK_TITLES = {
+    "win": "{team}: {length}-match win streak",
+    "unbeaten": "{team}: {length}-match unbeaten run",
+    "clean_sheet": "{team}: {length}-match clean sheet streak",
+    "scoring": "{team}: {length}-match scoring streak",
+}
+
+
+def _streak_slide(streak: dict) -> dict:
+    return {
+        "kind": "stat",
+        "title": _STREAK_TITLES[streak["type"]].format(**streak),
+        "body": _STREAK_BODIES[streak["type"]].format(**streak),
+    }
+
+
 def _ladder_rows(ladder: list[dict], top_n: int = 8) -> list[dict]:
     rows = []
     for row in ladder[:top_n]:
@@ -128,6 +164,9 @@ def write_league_digest(
     extra: dict | None,
     item_id: str,
     has_real_pick: bool,
+    assist_leaders: list[dict] | None = None,
+    clean_sheets: list[dict] | None = None,
+    streak: dict | None = None,
     redo_note: str = "",
 ) -> dict | None:
     if not scoreboard and not leaders and not news and not extra:
@@ -169,6 +208,15 @@ def write_league_digest(
 
     slides.extend(_list_slides(league, f"{league} Top Scorers", _leaders_rows(leaders)))
 
+    if assist_leaders:
+        slides.extend(_list_slides(league, f"{league} Assist Leaders", _assist_rows(assist_leaders)))
+
+    if clean_sheets:
+        slides.extend(_list_slides(league, "Clean Sheets", _clean_sheet_rows(clean_sheets)))
+
+    if streak:
+        slides.append(_streak_slide(streak))
+
     if extra:
         if extra.get("type") == "ladder":
             slides.extend(_list_slides(league, f"{league} Ladder", _ladder_rows(extra["ladder"])))
@@ -195,5 +243,8 @@ def write_league_digest(
         "league": league,
         "has_real_pick": has_real_pick,
         "content_type": "league_digest",
-        "source": {"league": league, "scoreboard": scoreboard, "leaders": leaders, "news": news, "extra": extra},
+        "source": {
+            "league": league, "scoreboard": scoreboard, "leaders": leaders, "news": news, "extra": extra,
+            "assist_leaders": assist_leaders, "clean_sheets": clean_sheets, "streak": streak,
+        },
     }
