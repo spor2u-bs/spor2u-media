@@ -132,7 +132,7 @@ _REDO_DISPATCH = {
         source["league"], source["scoreboard"], source["leaders"], source["news"], source["extra"],
         item_id, pick,
         assist_leaders=source.get("assist_leaders"), clean_sheets=source.get("clean_sheets"),
-        streak=source.get("streak"), redo_note=note,
+        win_streaks=source.get("win_streaks"), redo_note=note,
     ),
 }
 

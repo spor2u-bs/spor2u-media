@@ -72,11 +72,22 @@ def _list_slides(league: str, title: str, rows: list[dict]) -> list[dict]:
     ]
 
 
-def _nba_leaders_rows(leaders: list[dict]) -> list[dict]:
+def _nba_leader_category_rows(category: dict) -> list[dict]:
     return [
-        {"label": f"{leader['stat']} — {leader['player']} ({leader['team']})", "value": str(leader["value"])}
-        for leader in leaders
+        {"rank": i + 1, "label": f"{leader['player']} ({leader['team']})", "value": str(leader["value"])}
+        for i, leader in enumerate(category["leaders"])
     ]
+
+
+def _nba_leader_slides(league: str, categories: list[dict]) -> list[dict]:
+    """One slide per stat category (Blake's call, 21 Dec 2026) -- confirmed
+    a carousel has headroom for this via the API's 20-item limit."""
+    slides = []
+    for category in categories:
+        slides.extend(
+            _list_slides(league, f"{league} {category['stat']} Leaders", _nba_leader_category_rows(category))
+        )
+    return slides
 
 
 def _assist_rows(assist_leaders: list[dict]) -> list[dict]:
@@ -93,26 +104,11 @@ def _clean_sheet_rows(clean_sheets: list[dict]) -> list[dict]:
     return [{"label": cs["team"], "value": cs["result"]} for cs in clean_sheets]
 
 
-_STREAK_BODIES = {
-    "win": "{team} have won {length} matches in a row.",
-    "unbeaten": "{team} are unbeaten in their last {length} matches.",
-    "clean_sheet": "{team} have kept a clean sheet in {length} consecutive matches.",
-    "scoring": "{team} have scored in {length} straight matches.",
-}
-_STREAK_TITLES = {
-    "win": "{team}: {length}-match win streak",
-    "unbeaten": "{team}: {length}-match unbeaten run",
-    "clean_sheet": "{team}: {length}-match clean sheet streak",
-    "scoring": "{team}: {length}-match scoring streak",
-}
-
-
-def _streak_slide(streak: dict) -> dict:
-    return {
-        "kind": "stat",
-        "title": _STREAK_TITLES[streak["type"]].format(**streak),
-        "body": _STREAK_BODIES[streak["type"]].format(**streak),
-    }
+def _win_streak_rows(win_streaks: list[dict]) -> list[dict]:
+    return [
+        {"rank": i + 1, "label": s["team"], "value": f"W{s['length']}"}
+        for i, s in enumerate(win_streaks)
+    ]
 
 
 def _ladder_rows(ladder: list[dict], top_n: int = 8) -> list[dict]:
@@ -173,7 +169,7 @@ def write_league_digest(
     has_real_pick: bool,
     assist_leaders: list[dict] | None = None,
     clean_sheets: list[dict] | None = None,
-    streak: dict | None = None,
+    win_streaks: list[dict] | None = None,
     redo_note: str = "",
 ) -> dict | None:
     if not scoreboard and not leaders and not news and not extra:
@@ -214,7 +210,7 @@ def write_league_digest(
         slides.append({"kind": "stat", "title": "In the news", "body": checked["news_summary"]})
 
     if league == "NBA" and leaders:
-        slides.extend(_list_slides(league, f"{league} League Leaders", _nba_leaders_rows(leaders)))
+        slides.extend(_nba_leader_slides(league, leaders))
     else:
         slides.extend(_list_slides(league, f"{league} Top Scorers", _leaders_rows(leaders)))
 
@@ -224,8 +220,8 @@ def write_league_digest(
     if clean_sheets:
         slides.extend(_list_slides(league, "Clean Sheets", _clean_sheet_rows(clean_sheets)))
 
-    if streak:
-        slides.append(_streak_slide(streak))
+    if win_streaks:
+        slides.extend(_list_slides(league, "Win Streaks", _win_streak_rows(win_streaks)))
 
     if extra:
         if extra.get("type") == "ladder":
@@ -255,6 +251,6 @@ def write_league_digest(
         "content_type": "league_digest",
         "source": {
             "league": league, "scoreboard": scoreboard, "leaders": leaders, "news": news, "extra": extra,
-            "assist_leaders": assist_leaders, "clean_sheets": clean_sheets, "streak": streak,
+            "assist_leaders": assist_leaders, "clean_sheets": clean_sheets, "win_streaks": win_streaks,
         },
     }

@@ -173,10 +173,16 @@ def _sportapi_get(path: str, params: dict | None = None):
     return resp.json()
 
 
+NBA_LEADERS_PER_CATEGORY = 5
+
+
 def get_nba_league_leaders() -> list[dict]:
-    """The single current league leader in each of 7 box-score categories --
-    one slide's worth, not a full top-5-per-category dump (that would be
-    ~35 rows across a daily post)."""
+    """Top 5 players in each of 7 box-score categories -- one slide per
+    category (Blake's call, 21 Dec 2026; confirmed via Meta's own Content
+    Publishing docs that a carousel allows up to 20 items via the API, so
+    7 category slides alongside the rest of a daily post has plenty of
+    headroom). Returns a list of {"stat", "leaders": [...]} dicts, one per
+    category, each "leaders" entry shaped {"player", "team", "value"}."""
     def fetch():
         resp = _sportapi_get(
             "/basketball/leagues/nba/leaders", {"stat": ",".join(SPORTAPI_STAT_LABELS)}
@@ -185,19 +191,19 @@ def get_nba_league_leaders() -> list[dict]:
             log.warning("SportAPI leaders request unsuccessful: %s", resp.get("error"))
             return None
         data = resp.get("data", {})
-        leaders = []
+        categories = []
         for stat_key, label in SPORTAPI_STAT_LABELS.items():
             entries = data.get(stat_key) or []
             if not entries:
                 continue
-            top = entries[0]
-            leaders.append({
+            categories.append({
                 "stat": label,
-                "player": top["player"]["name"],
-                "team": top["team"]["abbreviation"],
-                "value": top["value"],
+                "leaders": [
+                    {"player": e["player"]["name"], "team": e["team"]["abbreviation"], "value": e["value"]}
+                    for e in entries[:NBA_LEADERS_PER_CATEGORY]
+                ],
             })
-        return leaders
+        return categories
 
     return _cached_or("nba_leaders", fetch) or []
 
@@ -301,7 +307,7 @@ def fetch_epl() -> dict:
         # but narrow gap given there's no dedicated assists endpoint.
         scorers = _slim_fd_scorers(_fd_get("/competitions/PL/scorers", {"limit": 100}))
 
-        # Full season of finished matches, for detect_streak() -- used to
+        # Full season of finished matches, for get_win_streaks() -- used to
         # compute each team's current form across all their matches, not
         # just today's. One extra call/day, well within the free tier's
         # 10 req/min limit; 159 matches so far this season (confirmed 21 Dec
@@ -446,9 +452,10 @@ def get_scoreboard(league: str) -> list[dict]:
 
 
 def get_stat_leaders(league: str) -> list[dict]:
-    """EPL: top scorers. NBA: the league leader in each box-score category
-    (see get_nba_league_leaders) -- a differently-shaped list, handled by
-    writer._nba_leaders_rows rather than writer._leaders_rows."""
+    """EPL: top scorers. NBA: top 5 per box-score category (see
+    get_nba_league_leaders) -- a differently-shaped list (one slide per
+    category), handled by writer._nba_leader_slides rather than
+    writer._leaders_rows."""
     if league == "EPL":
         return fetch_epl().get("scorers", [])
     if league == "NBA":
@@ -488,55 +495,92 @@ def get_clean_sheets(league: str) -> list[dict]:
 
 
 # A streak shorter than this isn't really newsworthy -- avoids calling a
-# 2-game run a "streak".
-MIN_STREAK_LENGTH = 3
+# 2-game win run a "streak".
+MIN_WIN_STREAK_LENGTH = 3
 
-_STREAK_PREDICATES = {
-    "win": lambda gf, ga: gf > ga,
-    "unbeaten": lambda gf, ga: gf >= ga,
-    "clean_sheet": lambda gf, ga: ga == 0,
-    "scoring": lambda gf, ga: gf > 0,
-}
+# Only "win" is offered as a cross-league streak -- NBA has no free
+# per-player match-log endpoint and EPL's /scorers is season-totals only
+# (confirmed 21 Dec 2026: /matches/{id} on this tier returns no goals/
+# bookings events), so there's no way to compute a player's "scored in each
+# of the last N matches" streak. Team win streaks are fully computable for
+# both leagues from scores alone, which is what's offered here.
 
 
-def _streak_length(games_newest_first: list[tuple[int, int]], predicate) -> int:
+def _streak_length(games_newest_first: list[tuple[int, int]]) -> int:
+    """How many of the most recent games (newest first) this team won."""
     n = 0
     for gf, ga in games_newest_first:
-        if not predicate(gf, ga):
+        if gf <= ga:
             break
         n += 1
     return n
 
 
-def detect_streak(league: str, min_length: int = MIN_STREAK_LENGTH) -> dict | None:
-    """The league's single most notable active streak (longest win run,
-    else unbeaten run, else clean-sheet run, else scoring run), computed
-    from this season's full match history. Returns None if nothing meets
-    min_length -- most days won't have anything streak-worthy."""
-    if league != "EPL":
-        return None
-
-    matches = [
-        m for m in fetch_epl().get("season_matches", [])
-        if m.get("home_score") is not None and m.get("away_score") is not None
-    ]
-    matches.sort(key=lambda m: m.get("date_sydney") or "")
-
+def _team_game_outcomes(matches: list[tuple[str, str, int, int]]) -> dict[str, list[tuple[int, int]]]:
+    """matches: chronologically-ordered (team_a, team_b, score_a, score_b).
+    Returns each team's (goals/points_for, goals/points_against) per game,
+    oldest first."""
     team_games: dict[str, list[tuple[int, int]]] = {}
-    for m in matches:
-        home, away = m["home_team"], m["away_team"]
-        home_score, away_score = m["home_score"], m["away_score"]
-        team_games.setdefault(home, []).append((home_score, away_score))
-        team_games.setdefault(away, []).append((away_score, home_score))
+    for a, b, sa, sb in matches:
+        team_games.setdefault(a, []).append((sa, sb))
+        team_games.setdefault(b, []).append((sb, sa))
+    return team_games
 
-    best = None
-    for team, games in team_games.items():
-        games_newest_first = list(reversed(games))
-        for streak_type, predicate in _STREAK_PREDICATES.items():
-            length = _streak_length(games_newest_first, predicate)
-            if length >= min_length and (best is None or length > best["length"]):
-                best = {"team": team, "type": streak_type, "length": length}
-    return best
+
+def _fetch_nba_season_games() -> list[dict]:
+    """All of this season's balldontlie games so far (scores only, free
+    tier) -- paginated, since the season already exceeds one page (100) by
+    December. Cached once/day like everything else in this module."""
+    season_start = "2026-10-01"  # NBA 2026-27 regular season start
+    today = now_sydney().date()
+    all_games = []
+    cursor = None
+    for _ in range(10):  # safety cap, well above what a partial season needs
+        params = {"start_date": season_start, "end_date": str(today), "per_page": 100}
+        if cursor:
+            params["cursor"] = cursor
+        raw = _bdl_get("/games", params) or {}
+        all_games.extend(raw.get("data", []))
+        cursor = (raw.get("meta") or {}).get("next_cursor")
+        if not cursor:
+            break
+    return all_games
+
+
+def get_win_streaks(league: str, min_length: int = MIN_WIN_STREAK_LENGTH, top_n: int = 5) -> list[dict]:
+    """Every team currently on a win streak of at least min_length, longest
+    first -- a daily list slide, not a single highlight. EPL: from this
+    season's finished matches (same data as get_clean_sheets). NBA: from a
+    separate paginated balldontlie fetch, since fetch_nba() only keeps a
+    rolling window, not the full season."""
+    if league == "EPL":
+        matches = [
+            (m["home_team"], m["away_team"], m["home_score"], m["away_score"])
+            for m in sorted(fetch_epl().get("season_matches", []), key=lambda m: m.get("date_sydney") or "")
+            if m.get("home_score") is not None and m.get("away_score") is not None
+        ]
+    elif league == "NBA":
+        def fetch():
+            return _fetch_nba_season_games()
+        games = _cached_or("nba_season_games", fetch) or []
+        finished = [g for g in games if g.get("status_state") == "final"]
+        finished.sort(key=lambda g: g.get("datetime") or "")
+        matches = [
+            ((g.get("home_team") or {}).get("full_name"), (g.get("visitor_team") or {}).get("full_name"),
+             g.get("home_team_score"), g.get("visitor_team_score"))
+            for g in finished
+            if g.get("home_team_score") is not None and g.get("visitor_team_score") is not None
+        ]
+    else:
+        return []
+
+    team_games = _team_game_outcomes(matches)
+    streaks = [
+        {"team": team, "length": _streak_length(list(reversed(games)))}
+        for team, games in team_games.items()
+    ]
+    streaks = [s for s in streaks if s["length"] >= min_length]
+    return sorted(streaks, key=lambda s: s["length"], reverse=True)[:top_n]
 
 
 def get_ladder(league: str) -> list[dict]:
