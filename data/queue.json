@@ -6,7 +6,7 @@
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
-      "caption": "Ten-man Aston Villa stun Chelsea 2-0 at Stamford Bridge.\n\nAlysson struck twice to take his league tally to eight goals, steering the visitors through adversity and securing a crucial clean sheet in London. The victory extends Villa's unbeaten Premier League run to 12 matches, with teammate Johan Manzambi continuing to lead the competition with seven assists. Elsewhere in Matchday 16, Arsenal held on for a 3-2 win over Manchester United to restore a six-point cushion at the summit, leaving Mauricio Pochettino's side bottom at Christmas.\n\nWhere do you think Aston Villa will finish on the ladder this season?\n\nFollow along on Spor2u.\n\n#EPL #AVFC #CFC #spor2u",
+      "caption": "Aston Villa extend their unbeaten Premier League run to 12 matches. ⚽\n\nAlysson struck twice at Stamford Bridge to guide Aston Villa to a 2-0 win over Chelsea in matchday 16. The victory extends Villa's unbeaten streak to 12 matches, backed by a strong defensive display and a clean sheet away from home. Alysson's double brings his tally to eight goals this campaign, behind teammate Nicolas Jackson on nine goals while Johan Manzambi continues to lead the league with seven assists.\n\nHow far do you think Aston Villa can extend their unbeaten run this season?\n\nFollow along on Spor2u.\n\n#EPL #AstonVilla #ChelseaFC #spor2u",
       "content_type": "league_digest",
       "format": "carousel",
       "has_real_pick": true,
@@ -15,16 +15,16 @@
       "league": "EPL",
       "media": {
         "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-22-epl",
-        "control_message_id": 119,
+        "control_message_id": 129,
         "message_ids": [
-          112,
-          113,
-          114,
-          115,
-          116,
-          117,
-          118,
-          119
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129
         ],
         "slide_paths": [
           "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-22/2026-12-22-epl/slide_1.png",
@@ -45,12 +45,11 @@
           "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-22/2026-12-22-epl/slide_7.png"
         ]
       },
-      "post_time": "09:00",
       "slides": [
         {
-          "body": "Alysson scored twice to extend Villa's unbeaten Premier League run to 12 matches.",
+          "body": "Aston Villa extend their unbeaten Premier League run to 12 games following victory at Stamford Bridge.",
           "kind": "stat",
-          "title": "Ten-Man Aston Villa Beat Chelsea 2-0 at Stamford Bridge"
+          "title": "Alysson Double Helps Aston Villa Beat Chelsea 2-0"
         },
         {
           "kind": "list",
@@ -65,7 +64,7 @@
           "variant": ""
         },
         {
-          "body": "Alysson scored twice as 10-man Aston Villa secured a 2-0 away victory over Chelsea to extend their unbeaten run to 12 league matches. Reigning champions Arsenal held on for a 3-2 win over Manchester United to restore a six-point lead at the top, leaving Mauricio Pochettino's side bottom at Christmas. Elsewhere, Kevin Danso struck a late equaliser as Sunderland recovered from two goals down to claim a point against Crystal Palace.",
+          "body": "Alysson scored twice as Aston Villa earned a 2-0 win over Chelsea at Stamford Bridge to extend their unbeaten run to 12 matches. Arsenal maintained their six-point lead at the top of the table after a 3-2 victory against Manchester United, leaving United bottom at Christmas. Additionally, Kevin Danso scored a late equaliser as Sunderland rallied from two goals down to draw with Crystal Palace.",
           "kind": "stat",
           "title": "In the news"
         },
@@ -148,8 +147,8 @@
           "variant": ""
         },
         {
-          "body": "Predict their final ladder position as their unbeaten league run reaches 12 matches.",
-          "title": "Where will Aston Villa finish this season?"
+          "body": "Have your say on the latest Premier League action and matchday results below.",
+          "title": "How far can Aston Villa extend their unbeaten run?"
         }
       ],
       "slot": "EPL",
@@ -1344,7 +1343,7 @@
         ],
         "win_streaks": []
       },
-      "status": "redo_requested"
+      "status": "sent_for_approval"
     }
   }
 }
