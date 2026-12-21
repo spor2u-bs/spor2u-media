@@ -72,6 +72,13 @@ def _list_slides(league: str, title: str, rows: list[dict]) -> list[dict]:
     ]
 
 
+def _nba_leaders_rows(leaders: list[dict]) -> list[dict]:
+    return [
+        {"label": f"{leader['stat']} — {leader['player']} ({leader['team']})", "value": str(leader["value"])}
+        for leader in leaders
+    ]
+
+
 def _assist_rows(assist_leaders: list[dict]) -> list[dict]:
     rows = []
     for i, leader in enumerate(assist_leaders[:5]):
@@ -206,7 +213,10 @@ def write_league_digest(
     if checked.get("news_summary"):
         slides.append({"kind": "stat", "title": "In the news", "body": checked["news_summary"]})
 
-    slides.extend(_list_slides(league, f"{league} Top Scorers", _leaders_rows(leaders)))
+    if league == "NBA" and leaders:
+        slides.extend(_list_slides(league, f"{league} League Leaders", _nba_leaders_rows(leaders)))
+    else:
+        slides.extend(_list_slides(league, f"{league} Top Scorers", _leaders_rows(leaders)))
 
     if assist_leaders:
         slides.extend(_list_slides(league, f"{league} Assist Leaders", _assist_rows(assist_leaders)))

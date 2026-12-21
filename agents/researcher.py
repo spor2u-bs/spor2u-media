@@ -51,6 +51,7 @@ REQUEST_TIMEOUT = 15
 BALLDONTLIE_BASE = "https://api.balldontlie.io/v1"
 FOOTBALL_DATA_BASE = "https://api.football-data.org/v4"
 SQUIGGLE_BASE = "https://api.squiggle.com.au/"
+SPORTAPI_BASE = "https://sportapi.ai/api"
 
 # An upset is a lower-ranked team beating a team at least this many ladder
 # places above it -- a position-based definition only, deliberately not
@@ -153,6 +154,52 @@ def nba_in_season() -> bool:
     data = fetch_nba()
     upcoming = (data.get("upcoming_games") or {}).get("data") or []
     return len(upcoming) > 0
+
+
+# balldontlie's /stats and /season_averages are still 401 on the free key
+# (confirmed again 21 Dec 2026, despite their own marketing copy suggesting
+# otherwise -- tested directly, not taken on faith). SportAPI.ai's free tier
+# (1000 req/day, no card) has a purpose-built leaders endpoint instead.
+SPORTAPI_STAT_LABELS = {
+    "pts": "Points", "reb": "Rebounds", "ast": "Assists",
+    "stl": "Steals", "blk": "Blocks", "tov": "Turnovers", "tpm": "3-Pointers Made",
+}
+
+
+def _sportapi_get(path: str, params: dict | None = None):
+    headers = {"X-Api-Key": require_env("SPORTAPI_KEY")}
+    resp = requests.get(f"{SPORTAPI_BASE}{path}", headers=headers, params=params, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def get_nba_league_leaders() -> list[dict]:
+    """The single current league leader in each of 7 box-score categories --
+    one slide's worth, not a full top-5-per-category dump (that would be
+    ~35 rows across a daily post)."""
+    def fetch():
+        resp = _sportapi_get(
+            "/basketball/leagues/nba/leaders", {"stat": ",".join(SPORTAPI_STAT_LABELS)}
+        )
+        if not resp.get("success"):
+            log.warning("SportAPI leaders request unsuccessful: %s", resp.get("error"))
+            return None
+        data = resp.get("data", {})
+        leaders = []
+        for stat_key, label in SPORTAPI_STAT_LABELS.items():
+            entries = data.get(stat_key) or []
+            if not entries:
+                continue
+            top = entries[0]
+            leaders.append({
+                "stat": label,
+                "player": top["player"]["name"],
+                "team": top["team"]["abbreviation"],
+                "value": top["value"],
+            })
+        return leaders
+
+    return _cached_or("nba_leaders", fetch) or []
 
 
 # --- EPL (football-data.org) --------------------------------------------
@@ -399,9 +446,13 @@ def get_scoreboard(league: str) -> list[dict]:
 
 
 def get_stat_leaders(league: str) -> list[dict]:
-    """Only EPL has a free stat-leaders source (top scorers)."""
+    """EPL: top scorers. NBA: the league leader in each box-score category
+    (see get_nba_league_leaders) -- a differently-shaped list, handled by
+    writer._nba_leaders_rows rather than writer._leaders_rows."""
     if league == "EPL":
         return fetch_epl().get("scorers", [])
+    if league == "NBA":
+        return get_nba_league_leaders()
     return []
 
 
