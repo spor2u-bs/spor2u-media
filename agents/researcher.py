@@ -179,11 +179,16 @@ def nba_in_season() -> bool:
 # balldontlie's /stats and /season_averages are still 401 on the free key
 # (confirmed again 21 Dec 2026, despite their own marketing copy suggesting
 # otherwise -- tested directly, not taken on faith). SportAPI.ai's free tier
-# (1000 req/day, no card) has a purpose-built leaders endpoint instead.
-SPORTAPI_STAT_LABELS = {
+# (1000 req/day, no card) has the box-score data instead -- note its
+# /leagues/nba/leaders endpoint is season-to-date averages with no date
+# filter, which is NOT what's used below (Blake's call, 22 Dec 2026: today's
+# games only, not the season) -- see get_nba_league_leaders.
+NBA_DAILY_STAT_KEYS = {
     "pts": "Points", "reb": "Rebounds", "ast": "Assists",
     "stl": "Steals", "blk": "Blocks", "tov": "Turnovers", "tpm": "3-Pointers Made",
 }
+
+NBA_LEADERS_PER_CATEGORY = 5
 
 
 def _sportapi_get(path: str, params: dict | None = None):
@@ -193,36 +198,65 @@ def _sportapi_get(path: str, params: dict | None = None):
     return resp.json()
 
 
-NBA_LEADERS_PER_CATEGORY = 5
+def _sportapi_games_on_date(date_str: str) -> list[dict]:
+    """league="nba" and tz=Australia/Sydney both confirmed live (21 Dec
+    2026): the tz param buckets games by Sydney's calendar day itself, so
+    (unlike balldontlie/football-data) there's no US/UK-date-boundary
+    class of bug to work around here."""
+    resp = _sportapi_get(
+        f"/basketball/games/date/{date_str}", {"tz": "Australia/Sydney", "league": "nba"}
+    )
+    if not resp.get("success"):
+        return []
+    return resp.get("data", [])
+
+
+def _sportapi_box_score_with_teams(game: dict) -> list[dict]:
+    resp = _sportapi_get(f"/basketball/games/{game['id']}/players")
+    if not resp.get("success"):
+        return []
+    data = resp.get("data", {})
+    home_abbr = (game.get("home") or {}).get("abbreviation", "")
+    away_abbr = (game.get("away") or {}).get("abbreviation", "")
+    return [
+        {**p, "team_abbr": home_abbr} for p in (data.get("home") or [])
+    ] + [
+        {**p, "team_abbr": away_abbr} for p in (data.get("away") or [])
+    ]
 
 
 def get_nba_league_leaders() -> list[dict]:
-    """Top 5 players in each of 7 box-score categories -- one slide per
-    category (Blake's call, 21 Dec 2026; confirmed via Meta's own Content
-    Publishing docs that a carousel allows up to 20 items via the API, so
-    7 category slides alongside the rest of a daily post has plenty of
-    headroom). Returns a list of {"stat", "leaders": [...]} dicts, one per
-    category, each "leaders" entry shaped {"player", "team", "value"}."""
+    """Top 5 performers in each of 7 box-score categories from TODAY's
+    games specifically, not season averages (Blake's call, 22 Dec 2026) --
+    one slide per category. Aggregates every non-DNP player's box score
+    across all of today's completed NBA games (SportAPI.ai's /leaders
+    endpoint has no date filter, so this hits the per-game box-score
+    endpoint once per game instead -- ~10 calls/day, well within the free
+    tier's 1000 req/day). Returns a list of {"stat", "leaders": [...]}
+    dicts, one per category, each "leaders" entry shaped
+    {"player", "team", "value"}."""
     def fetch():
-        resp = _sportapi_get(
-            "/basketball/leagues/nba/leaders", {"stat": ",".join(SPORTAPI_STAT_LABELS)}
-        )
-        if not resp.get("success"):
-            log.warning("SportAPI leaders request unsuccessful: %s", resp.get("error"))
-            return None
-        data = resp.get("data", {})
+        date_str = now_sydney().date().isoformat()
+        games = [g for g in _sportapi_games_on_date(date_str) if g.get("status") == "FT"]
+
+        all_stats = []
+        for g in games:
+            all_stats.extend(p for p in _sportapi_box_score_with_teams(g) if not p.get("dnp"))
+
         categories = []
-        for stat_key, label in SPORTAPI_STAT_LABELS.items():
-            entries = data.get(stat_key) or []
-            if not entries:
-                continue
-            categories.append({
-                "stat": label,
-                "leaders": [
-                    {"player": e["player"]["name"], "team": e["team"]["abbreviation"], "value": e["value"]}
-                    for e in entries[:NBA_LEADERS_PER_CATEGORY]
-                ],
-            })
+        for stat_key, label in NBA_DAILY_STAT_KEYS.items():
+            ranked = sorted(
+                (p for p in all_stats if p.get(stat_key) is not None),
+                key=lambda p: p[stat_key], reverse=True,
+            )[:NBA_LEADERS_PER_CATEGORY]
+            if ranked:
+                categories.append({
+                    "stat": label,
+                    "leaders": [
+                        {"player": p["player"]["name"], "team": p["team_abbr"], "value": p[stat_key]}
+                        for p in ranked
+                    ],
+                })
         return categories
 
     return _cached_or("nba_leaders", fetch) or []

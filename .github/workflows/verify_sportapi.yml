@@ -5,20 +5,21 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Dump one player's full stat line (read-only)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Call the new daily get_nba_league_leaders() (read-only)
         env:
           SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
         run: |
-          python3 -c "
-          import urllib.request, json, os
-          req = urllib.request.Request(
-              'https://sportapi.ai/api/basketball/games/1859/players',
-              headers={'X-Api-Key': os.environ['SPORTAPI_KEY']}
-          )
-          data = json.loads(urllib.request.urlopen(req).read())
-          print(json.dumps(data['data']['home'][0], indent=2))
-          print('--- top scorer check across both teams ---')
-          all_players = data['data']['home'] + data['data']['away']
-          print('total players:', len(all_players))
-          print('keys in a stat line:', list(all_players[0].keys()))
+          python -c "
+          from agents import researcher
+          categories = researcher.get_nba_league_leaders()
+          for c in categories:
+              print(c['stat'], '->')
+              for l in c['leaders']:
+                  print('   ', l)
           "
