@@ -37,8 +37,8 @@ than forcing unrelated leagues into shared slots:
 
 | League | Post time (Sydney) | Why that time |
 |---|---|---|
-| EPL | 07:30 | Kicks off UK-afternoon/evening, landing Sydney ~2-5am AEDT; wraps by ~7am |
-| NBA | 18:00 | Tips off US-evening, landing Sydney-morning through ~2pm AEDT; games run ~2.5h, so the full slate isn't done until ~4:30pm |
+| EPL | 09:00 | Kicks off UK-afternoon/evening, landing Sydney ~2-5am AEDT; wraps by ~7am, posted with extra buffer |
+| NBA | 19:00 | Tips off US-evening, landing Sydney-morning through ~2pm AEDT; games run ~2.5h, so the full slate isn't done until ~4:30pm, posted with extra buffer |
 | AFL | 21:00 | Placeholder -- off-season as of Dec 2026, no real fixture times to validate against yet |
 | NRL | 21:30 | Placeholder, same reason |
 
