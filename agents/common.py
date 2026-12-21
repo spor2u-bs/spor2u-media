@@ -30,7 +30,14 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 # pacing) by default and only needed if you point GEMINI_MODEL at a model
 # with a tight RPM limit.
 GEMINI_CALL_DELAY_SECONDS = float(os.environ.get("GEMINI_CALL_DELAY_SECONDS", "0"))
-MEDIA_BASE_URL = os.environ.get("MEDIA_BASE_URL", "https://spor2u-bs.github.io/spor2u-media")
+# raw.githubusercontent.com, not the spor2u-bs.github.io Pages URL -- Pages
+# requires Jekyll processing (or a .nojekyll file) and was silently dropping
+# the whole docs/media/ directory; raw.githubusercontent.com serves the exact
+# committed file with no build step and no propagation delay, and needs the
+# full path including "docs/media" since that's where images actually live.
+MEDIA_BASE_URL = os.environ.get(
+    "MEDIA_BASE_URL", "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media"
+)
 
 logging.basicConfig(
     level=os.environ.get("LOG_LEVEL", "INFO"),
