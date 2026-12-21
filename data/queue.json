@@ -1344,7 +1344,7 @@
         ],
         "win_streaks": []
       },
-      "status": "sent_for_approval"
+      "status": "redo_requested"
     }
   }
 }
