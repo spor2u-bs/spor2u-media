@@ -45,6 +45,11 @@
   .list-row-label { flex: 1; font-size: 26px; font-weight: 600; color: var(--text); }
   .list-row-value { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: var(--blue-dark); white-space: nowrap; }
 
+  /* "warning" variant -- for stats that are bad to lead (e.g. turnovers),
+  not an achievement, so they shouldn't read as a positive blue highlight. */
+  .list-rows.warning .list-row { background: var(--danger-bg); }
+  .list-rows.warning .list-row-value { color: var(--danger-fg); }
+
   .upset-badge {
     display: inline-block; background: var(--danger-bg); color: var(--danger-fg);
     font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px;
@@ -91,7 +96,7 @@
         {% if kind == "list" %}
           <h1 class="slide-title">{{ title }}</h1>
           {% if subtitle %}<p class="list-subtitle">{{ subtitle }}</p>{% endif %}
-          <div class="list-rows">
+          <div class="list-rows {{ variant }}">
             {% for row in rows %}
             <div class="list-row">
               {% if row.rank %}<span class="list-row-rank">{{ row.rank }}</span>{% endif %}

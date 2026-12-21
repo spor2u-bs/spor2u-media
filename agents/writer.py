@@ -57,17 +57,19 @@ def _leaders_rows(leaders: list[dict]) -> list[dict]:
 MAX_ROWS_PER_SLIDE = 8
 
 
-def _list_slides(league: str, title: str, rows: list[dict]) -> list[dict]:
+def _list_slides(league: str, title: str, rows: list[dict], variant: str = "") -> list[dict]:
     """Chunk rows across multiple slides rather than truncate or overflow --
     "informative about live results" means showing all of them, even on a
-    day with an unusually full slate."""
+    day with an unusually full slate. variant="warning" renders rows in red
+    rather than the default blue -- for stats that are bad to lead (e.g.
+    turnovers), not an achievement."""
     if not rows:
         return []
     chunks = [rows[i:i + MAX_ROWS_PER_SLIDE] for i in range(0, len(rows), MAX_ROWS_PER_SLIDE)]
     if len(chunks) == 1:
-        return [{"kind": "list", "league": league, "title": title, "rows": chunks[0]}]
+        return [{"kind": "list", "league": league, "title": title, "rows": chunks[0], "variant": variant}]
     return [
-        {"kind": "list", "league": league, "title": f"{title} ({i + 1}/{len(chunks)})", "rows": chunk}
+        {"kind": "list", "league": league, "title": f"{title} ({i + 1}/{len(chunks)})", "rows": chunk, "variant": variant}
         for i, chunk in enumerate(chunks)
     ]
 
@@ -79,13 +81,22 @@ def _nba_leader_category_rows(category: dict) -> list[dict]:
     ]
 
 
+# Turnovers is the one category where leading isn't an achievement, so it
+# gets its own title and a "warning" (red, not blue) slide variant rather
+# than reading like the other 6 positive leaderboards.
+_NBA_NEGATIVE_CATEGORIES = {"Turnovers": "Ball Security Watch"}
+
+
 def _nba_leader_slides(league: str, categories: list[dict]) -> list[dict]:
     """One slide per stat category (Blake's call, 21 Dec 2026) -- confirmed
     a carousel has headroom for this via the API's 20-item limit."""
     slides = []
     for category in categories:
+        negative_title = _NBA_NEGATIVE_CATEGORIES.get(category["stat"])
+        title = negative_title or f"{league} {category['stat']} Leaders"
+        variant = "warning" if negative_title else ""
         slides.extend(
-            _list_slides(league, f"{league} {category['stat']} Leaders", _nba_leader_category_rows(category))
+            _list_slides(league, title, _nba_leader_category_rows(category), variant=variant)
         )
     return slides
 

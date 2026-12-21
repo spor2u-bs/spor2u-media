@@ -104,6 +104,7 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
                     title=slide.get("title", ""),
                     subtitle=slide.get("subtitle", ""),
                     rows=slide.get("rows", []),
+                    variant=slide.get("variant", ""),
                 )
             elif kind == "upset":
                 context.update(
