@@ -726,32 +726,3 @@ def get_news(league: str, max_items: int = 3) -> list[dict]:
     for url in feeds:
         items.extend(_fetch_feed_items(url))
     return items[:max_items]
-
-
-# Media award-race coverage, not betting odds -- Blake's original ask was
-# "based on real betting odds", but The Odds API (the provider that looked
-# most promising) was confirmed, by directly querying every one of its 188
-# markets, to carry zero individual-award futures (only team championship
-# outrights). Reputable outlets' own published award-ladder/tracker
-# coverage serves the same purpose (who's leading each race) without
-# needing odds data or scraping a sportsbook's site.
-AWARD_SEARCH_TERMS = {
-    "MVP": "NBA MVP race",
-    "Defensive Player of the Year": "NBA Defensive Player of the Year race",
-    "Rookie of the Year": "NBA Rookie of the Year race",
-    "Most Improved Player": "NBA Most Improved Player race",
-}
-
-
-def get_award_tracker(league: str) -> list[dict]:
-    """Weekly: one reputable-source headline per major NBA award race, if
-    one is findable. Other leagues don't have an equivalent major-award
-    media cycle, so this is NBA-only for now."""
-    if league != "NBA":
-        return []
-    items = []
-    for award, term in AWARD_SEARCH_TERMS.items():
-        hits = _fallback_google_news(term, max_items=1)
-        if hits:
-            items.append({"award": award, **hits[0]})
-    return items

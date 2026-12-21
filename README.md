@@ -58,8 +58,7 @@ editorial "is this interesting" judgment):
 - **A weekly ladder** (Mondays) or **today's biggest upset** (a lower-
   ranked team beating one ranked `UPSET_RANK_GAP`+ places above it --
   position-based, never odds), whichever applies. NBA has no free ladder
-  source, so its Monday slot is a **weekly awards-race media roundup**
-  instead (MVP/DPOY/ROY/MIP) -- see below.
+  source, so it never gets this slide.
 - A closing CTA that names the specific sport ("Predict NBA → link in
   bio"), not a generic Spor2u plug.
 
@@ -112,20 +111,6 @@ checking football-data.org's `/matches/{id}` endpoint, which on this tier
 returns no `goals`/`bookings` event data at all, only the final score. Only
 season-aggregate stats are available, not a per-match breakdown, so there's
 no way to compute this without a higher-tier plan or a different provider.
-
-**NBA weekly awards-race roundup** (`agents/researcher.get_award_tracker`,
-runs each Monday via `agents/digest._build_extra`): originally planned to
-use betting-odds "outrights" data from [The Odds API](https://the-odds-api.com/)
-as a backend signal. Directly querying every one of its 188 live markets
-confirmed it only carries team championship outrights, not individual
-player awards, so that approach was dropped -- `ODDS_API_KEY` is unused.
-Instead, this pulls one reputable-source headline per award (MVP, DPOY,
-ROY, MIP) via the same Google News reputable-domain fallback used for
-AFL/NRL news. Because it's headline-only (no article bodies), the written
-summary is deliberately general ("ESPN's latest MVP watch covers...")
-rather than naming a specific frontrunner -- the prompt (`prompts/league_digest.md`)
-explicitly forbids naming a "leading" player unless the headline itself
-says so.
 
 ## Local setup
 
