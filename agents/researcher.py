@@ -225,18 +225,20 @@ def _sportapi_box_score_with_teams(game: dict) -> list[dict]:
     ]
 
 
-def get_nba_league_leaders() -> list[dict]:
-    """Top 5 performers in each of 7 box-score categories from TODAY's
-    games specifically, not season averages (Blake's call, 22 Dec 2026) --
-    one slide per category. Aggregates every non-DNP player's box score
-    across all of today's completed NBA games (SportAPI.ai's /leaders
-    endpoint has no date filter, so this hits the per-game box-score
-    endpoint once per game instead -- ~10 calls/day, well within the free
-    tier's 1000 req/day). Returns a list of {"stat", "leaders": [...]}
-    dicts, one per category, each "leaders" entry shaped
-    {"player", "team", "value"}."""
+def get_nba_league_leaders(date_str: str | None = None) -> list[dict]:
+    """Top 5 performers in each of 7 box-score categories from a single
+    day's games, not season averages (Blake's call, 22 Dec 2026) -- one
+    slide per category. Defaults to today (Sydney), but accepts an
+    explicit ISO date for backfills/one-off re-sends of an earlier day.
+    Aggregates every non-DNP player's box score across that day's
+    completed NBA games (SportAPI.ai's /leaders endpoint has no date
+    filter, so this hits the per-game box-score endpoint once per game
+    instead -- ~10 calls/day, well within the free tier's 1000 req/day).
+    Returns a list of {"stat", "leaders": [...]} dicts, one per category,
+    each "leaders" entry shaped {"player", "team", "value"}."""
+    date_str = date_str or now_sydney().date().isoformat()
+
     def fetch():
-        date_str = now_sydney().date().isoformat()
         games = [g for g in _sportapi_games_on_date(date_str) if g.get("status") == "FT"]
 
         all_stats = []
@@ -259,7 +261,7 @@ def get_nba_league_leaders() -> list[dict]:
                 })
         return categories
 
-    return _cached_or("nba_leaders", fetch) or []
+    return _cached_or(f"nba_leaders_{date_str}", fetch) or []
 
 
 # --- EPL (football-data.org) --------------------------------------------
