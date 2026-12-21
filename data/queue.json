@@ -491,21 +491,39 @@
       "league": "NBA",
       "media": {
         "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-21-nba",
+        "control_message_id": 97,
+        "message_ids": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
         "slide_paths": [
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_1.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_2.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_3.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_4.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_5.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_6.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_7.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_8.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_9.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_10.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_11.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_12.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_13.png",
-          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_14.png"
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_1.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_2.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_3.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_4.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_5.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_6.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_7.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_8.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_9.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_10.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_11.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_12.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_13.png",
+          "/Users/blakesimpson/Desktop/spor2u-media/docs/media/2026-12-21/2026-12-21-nba/slide_14.png"
         ],
         "slides": [
           "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-21/2026-12-21-nba/slide_1.png",
@@ -1226,7 +1244,7 @@
           }
         ]
       },
-      "status": "designed"
+      "status": "sent_for_approval"
     }
   }
 }
