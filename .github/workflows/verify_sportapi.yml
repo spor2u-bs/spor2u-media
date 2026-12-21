@@ -1,0 +1,36 @@
+name: verify-sportapi
+on:
+  workflow_dispatch: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Check leaders list sizes + balldontlie season window (read-only)
+        env:
+          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          python -c "
+          from agents.researcher import _sportapi_get, SPORTAPI_STAT_LABELS, _bdl_get, _fd_get
+          import json
+
+          print('=== SportAPI leaders list sizes ===')
+          resp = _sportapi_get('/basketball/leagues/nba/leaders', {'stat': ','.join(SPORTAPI_STAT_LABELS)})
+          data = resp.get('data', {})
+          for k, v in data.items():
+              print(k, '-> count:', len(v))
+          print(json.dumps(data.get('pts', [])[:3], indent=2)[:500])
+
+          print()
+          print('=== balldontlie full season games ===')
+          raw = _bdl_get('/games', {'start_date': '2026-10-01', 'end_date': '2026-12-21', 'per_page': 100})
+          print('page count:', len(raw.get('data', [])))
+          print('meta:', raw.get('meta'))
+          "
