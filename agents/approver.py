@@ -67,23 +67,34 @@ def _approval_keyboard(item_id: str) -> str:
     )
 
 
+#  Telegram's sendMediaGroup caps albums at 10 items (confirmed 22 Dec
+# 2026, after a 12-slide NBA post failed with "too many messages to send
+# as an album") -- separate from and much tighter than Instagram's own
+# 20-item carousel limit. Chunking here only affects the Telegram preview;
+# publisher.py builds the real Instagram carousel independently.
+TELEGRAM_MEDIA_GROUP_MAX = 10
+
+
 def send_for_approval(slot: str, post: dict) -> None:
     item_id = post["item_id"]
     media = post["media"]
     message_ids = []
 
     if post["format"] == "carousel":
-        attach_names = [f"slide{i}" for i in range(len(media["slide_paths"]))]
-        files = {name: open(path, "rb") for name, path in zip(attach_names, media["slide_paths"])}
-        media_group = [{"type": "photo", "media": f"attach://{name}"} for name in attach_names]
-        try:
-            result = _call(
-                "sendMediaGroup", chat_id=_chat_id(), media=json.dumps(media_group), files=files
-            )
-        finally:
-            for f in files.values():
-                f.close()
-        message_ids.extend(m["message_id"] for m in result)
+        slide_paths = media["slide_paths"]
+        for chunk_start in range(0, len(slide_paths), TELEGRAM_MEDIA_GROUP_MAX):
+            chunk = slide_paths[chunk_start:chunk_start + TELEGRAM_MEDIA_GROUP_MAX]
+            attach_names = [f"slide{chunk_start + i}" for i in range(len(chunk))]
+            files = {name: open(path, "rb") for name, path in zip(attach_names, chunk)}
+            media_group = [{"type": "photo", "media": f"attach://{name}"} for name in attach_names]
+            try:
+                result = _call(
+                    "sendMediaGroup", chat_id=_chat_id(), media=json.dumps(media_group), files=files
+                )
+            finally:
+                for f in files.values():
+                    f.close()
+            message_ids.extend(m["message_id"] for m in result)
     else:
         with open(media["video_path"], "rb") as f:
             result = _call("sendVideo", chat_id=_chat_id(), files={"video": f})
