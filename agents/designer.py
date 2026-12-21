@@ -70,9 +70,19 @@ def _render_html_to_image(template_name: str, context: dict, out_path: Path, siz
     tmp_html.unlink()
 
 
-def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[Path]:
+def _display_date(date_str: str) -> str:
+    """'2026-12-22' -> '22 Dec' -- a subtle per-slide label making clear
+    which day's stats a post covers (Blake's call, 22 Dec 2026)."""
+    from datetime import datetime
+
+    dt = datetime.strptime(date_str, "%Y-%m-%d")
+    return f"{dt.day} {dt.strftime('%b')}"
+
+
+def render_carousel(post: dict, out_dir: Path, page, live_comps: dict, date: str | None = None) -> list[Path]:
     slides = post["slides"]
     league = post.get("league")
+    display_date = _display_date(date) if date else ""
     paths = []
     for i, slide in enumerate(slides):
         is_last = i == len(slides) - 1
@@ -98,6 +108,7 @@ def render_carousel(post: dict, out_dir: Path, page, live_comps: dict) -> list[P
                 "league_class": LEAGUE_CLASS.get(league, ""),
                 "slide_num": i + 1,
                 "slide_total": len(slides),
+                "display_date": display_date,
             }
             if kind == "list":
                 context.update(
@@ -215,7 +226,7 @@ def render_item(post: dict, date: str, page, live_comps: dict) -> dict:
     # will fetch from at publish time.
     media_urls = {}
     if post["format"] == "carousel":
-        slide_paths = render_carousel(post, out_dir, page, live_comps)
+        slide_paths = render_carousel(post, out_dir, page, live_comps, date=date)
         media_urls["slide_paths"] = [str(p) for p in slide_paths]
         media_urls["slides"] = [
             f"{MEDIA_BASE_URL}/{date}/{item_id}/{p.name}" for p in slide_paths
