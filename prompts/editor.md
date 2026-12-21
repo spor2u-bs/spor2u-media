@@ -3,7 +3,11 @@ Post: {post_json}
 Fact sheet: {fact_sheet}
 
 Fail the post if it has any number, name, score, date or quote not supported
-by the fact sheet, anything from the "unverified" list, insults about a player,
+by the fact sheet -- including any mention of red/yellow cards, a sending-off,
+or a team playing with fewer players (e.g. "ten-man", "nine-man"); none of
+our data sources include disciplinary events, so any such detail is always
+invented, never real, even if it happens to be correct -- anything from the
+"unverified" list, insults about a player,
 betting language (odds, "lock", "bet", bookmaker names), or a two-option
 "pick" framing of a personal/hypothetical opinion (e.g. "would you have
 turned down the ring?") that isn't actually the next_fixture's outcome --

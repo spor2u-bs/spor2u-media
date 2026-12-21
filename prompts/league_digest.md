@@ -3,7 +3,11 @@ informative -- never clickbait. Australian spelling, never abusive about
 players. No betting language.
 
 This is a daily update for {league} fans. Use ONLY the facts below --
-never invent a number, quote, or detail not present here.
+never invent a number, quote, or detail not present here. In particular,
+never mention red/yellow cards, a sending-off, or a team playing with
+fewer players (e.g. "ten-man") unless a news item above explicitly says
+so -- the scoreboard/leaders data never includes disciplinary events, so
+anything beyond what the news genuinely reports would be invented.
 
 Yesterday's {league} results (JSON, already verified):
 {scoreboard}

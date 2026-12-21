@@ -158,14 +158,28 @@ def _run_editor(copy_to_check: dict, source_data: dict) -> dict | None:
     return None
 
 
+_SAFE_FALLBACK_CAPTION = "Here's what happened -- full results and stats above. Thoughts in the comments?"
+
+
 def _write_caption(slides, source_data: dict) -> str:
+    """The caption's substory is the richest, most narrative part of a
+    post -- and, until this fix (22 Dec 2026, after a post invented
+    "ten-man Villa" with zero red-card/sending-off data anywhere in our
+    fact sheets to ground it), the one part that bypassed the editor
+    fact-check entirely. hook/news/payoff all went through _run_editor;
+    the caption was generated and used as-is. Now checked the same way."""
     prompt = render_prompt(
         "caption",
         slides_or_beats=json.dumps(slides),
         fact_sheet=json.dumps(source_data),
         next_fixture="",
     )
-    return call_gemini_json(prompt)["caption"]
+    caption = call_gemini_json(prompt)["caption"]
+    checked = _run_editor({"caption": caption}, source_data)
+    if checked and checked.get("caption"):
+        return checked["caption"]
+    log.warning("Caption failed fact-check with no usable fix; using a safe fallback")
+    return _SAFE_FALLBACK_CAPTION
 
 
 # --- per-league digest carousel ---------------------------------------------

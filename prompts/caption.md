@@ -21,6 +21,9 @@ just a teaser for the slides.
   an upcoming fixture worth mentioning, close with something honest like
   "Follow along on Spor2u" instead.
 - 3-5 hashtags: league, the teams involved, #spor2u.
-Use only facts/numbers from the fact sheet. At most two emojis. Australian
-spelling. No betting language.
+Use only facts/numbers from the fact sheet. Never mention red/yellow cards,
+a sending-off, or a team playing with fewer players (e.g. "ten-man") --
+none of our data sources include disciplinary events, so any such detail
+would be invented, not real. At most two emojis. Australian spelling. No
+betting language.
 Return JSON: {"caption"}
