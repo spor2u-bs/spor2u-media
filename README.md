@@ -50,7 +50,9 @@ editorial "is this interesting" judgment):
   overflows a single slide).
 - **Real news**, when available, from reputable sources -- never a
   clickbait tease.
-- **Stat leaders**, where the league has a free data source for them.
+- **Stat leaders**, where the league has a free data source for them -- for
+  EPL also **assist leaders** and **clean sheets**; for either, a notable
+  active **streak** (win/unbeaten for EPL) if one meets `MIN_STREAK_LENGTH`.
 - **A weekly ladder** (Mondays) or **today's biggest upset** (a lower-
   ranked team beating one ranked `UPSET_RANK_GAP`+ places above it --
   position-based, never odds), whichever applies. NBA has no free ladder
@@ -59,15 +61,40 @@ editorial "is this interesting" judgment):
 - A closing CTA that names the specific sport ("Predict NBA → link in
   bio"), not a generic Spor2u plug.
 
-Data coverage is uneven across leagues (confirmed 13 Dec 2026, re-check if
+Data coverage is uneven across leagues (confirmed 21 Dec 2026, re-check if
 providers change their free tiers):
 
 | League | Scores | Stat leaders | Ladder | News |
 |---|---|---|---|---|
-| EPL | yes | yes (`/scorers`) | yes | yes, real summaries (BBC Sport + ESPN Soccer RSS) |
-| NBA | yes | no (balldontlie's `/stats` and `/season_averages` are paid-tier only) | no (no free standings endpoint) | yes, real summaries (ESPN NBA RSS) |
+| EPL | yes | yes, goals + assists (`/scorers`) | yes | yes, real summaries (BBC Sport + ESPN Soccer RSS) |
+| NBA | yes | yes, box-score leaders (SportAPI.ai -- see below) | no (no free standings endpoint) | yes, real summaries (ESPN NBA RSS) |
 | AFL | yes | no (Squiggle's `pav` endpoint returned empty in every test) | yes | headline + source only (no outlet has a good direct AFL feed; falls back to reputable-domain-filtered Google News) |
 | NRL | no (no free API at all) | no | only via `data/nrl_ladder.csv`, if Blake keeps it updated | headline + source only, same fallback as AFL |
+
+**NBA box-score leaders** (`agents/researcher.get_nba_league_leaders`): the
+current league leader in each of points/rebounds/assists/steals/blocks/
+turnovers/3-pointers-made, one slide. balldontlie's `/stats` and
+`/season_averages` are still 401 on the free key (re-confirmed live, 21 Dec
+2026, despite their marketing copy suggesting the free tier covers player
+stats) -- [SportAPI.ai](https://sportapi.ai) has a purpose-built leaders
+endpoint on its free tier (1000 req/day, no card) instead. Needs
+`SPORTAPI_KEY` (same `gh secret set` flow as the other keys).
+
+Scraping ESPN's own `/nba/dailyleaders` page for this (Blake's original
+suggestion) was ruled out: ESPN's `robots.txt` explicitly disallows the
+`anthropic-ai` user-agent site-wide, a clear signal not to pull content from
+there programmatically, regardless of whether the general `User-agent: *`
+rules would technically allow that specific path.
+
+**EPL assist leaders / clean sheets / streaks**
+(`agents/researcher.get_assist_leaders` / `get_clean_sheets` /
+`detect_streak`): all computed from data already being fetched for the
+existing goals/scores -- `/scorers` already returns `assists` (just
+re-sorted; a player with assists but no goals wouldn't appear, since
+there's no separate assists-only endpoint), clean sheets come from today's
+match scores (opponent scored 0), and streaks come from one extra daily
+call for the season's full set of finished matches (159 so far this
+season, well within the free tier's 10 req/min).
 
 **NBA weekly awards-race roundup** (`agents/researcher.get_award_tracker`,
 runs each Monday via `agents/digest._build_extra`): originally planned to
