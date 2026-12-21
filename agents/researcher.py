@@ -111,6 +111,27 @@ def _slim_bdl_games_response(resp: dict | None) -> dict:
     return {"data": [_slim_bdl_game(g) for g in (resp or {}).get("data", [])]}
 
 
+def _bdl_get_all_games(params: dict) -> list[dict]:
+    """Paginated /games fetch -- a 10-day window has more than one page's
+    worth of games (the default page size is 25), and without pagination
+    the earliest dates alone fill the page, silently cutting off every game
+    from "today" onward. Confirmed as the root cause of nba_in_season()
+    wrongly reporting NBA as not in season on 21 Dec 2026, with zero games
+    in the "upcoming" bucket despite 9 completed games that same day."""
+    all_games = []
+    cursor = None
+    for _ in range(10):  # safety cap
+        page_params = {**params, "per_page": 100}
+        if cursor:
+            page_params["cursor"] = cursor
+        raw = _bdl_get("/games", page_params) or {}
+        all_games.extend(raw.get("data", []))
+        cursor = (raw.get("meta") or {}).get("next_cursor")
+        if not cursor:
+            break
+    return all_games
+
+
 def fetch_nba() -> dict:
     """Today's and yesterday's games, plus upcoming games in the next 7 days.
 
@@ -126,8 +147,7 @@ def fetch_nba() -> dict:
     window_end = today + timedelta(days=7)
 
     def fetch():
-        raw = _bdl_get("/games", {"start_date": str(window_start), "end_date": str(window_end)}) or {}
-        games = raw.get("data", [])
+        games = _bdl_get_all_games({"start_date": str(window_start), "end_date": str(window_end)})
 
         yesterday_games, today_games, upcoming_games = [], [], []
         for g in games:
@@ -529,22 +549,12 @@ def _team_game_outcomes(matches: list[tuple[str, str, int, int]]) -> dict[str, l
 
 def _fetch_nba_season_games() -> list[dict]:
     """All of this season's balldontlie games so far (scores only, free
-    tier) -- paginated, since the season already exceeds one page (100) by
-    December. Cached once/day like everything else in this module."""
+    tier) -- paginated (see _bdl_get_all_games), since the season already
+    exceeds one page by December. Cached once/day like everything else in
+    this module."""
     season_start = "2026-10-01"  # NBA 2026-27 regular season start
     today = now_sydney().date()
-    all_games = []
-    cursor = None
-    for _ in range(10):  # safety cap, well above what a partial season needs
-        params = {"start_date": season_start, "end_date": str(today), "per_page": 100}
-        if cursor:
-            params["cursor"] = cursor
-        raw = _bdl_get("/games", params) or {}
-        all_games.extend(raw.get("data", []))
-        cursor = (raw.get("meta") or {}).get("next_cursor")
-        if not cursor:
-            break
-    return all_games
+    return _bdl_get_all_games({"start_date": season_start, "end_date": str(today)})
 
 
 def get_win_streaks(league: str, min_length: int = MIN_WIN_STREAK_LENGTH, top_n: int = 5) -> list[dict]:
