@@ -43,7 +43,13 @@
     color: var(--muted); width: 36px; text-align: center; flex-shrink: 0;
   }
   .list-row-label { flex: 1; font-size: 26px; font-weight: 600; color: var(--text); }
-  .list-row-value { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: var(--blue-dark); white-space: nowrap; }
+  .list-row-value {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: var(--blue-dark);
+    white-space: nowrap; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    min-width: 128px; box-sizing: border-box;
+    background: var(--card); border-radius: 999px; padding: 8px 20px;
+  }
 
   /* "warning" variant -- for stats that are bad to lead (e.g. turnovers),
   not an achievement, so they shouldn't read as a positive blue highlight. */
