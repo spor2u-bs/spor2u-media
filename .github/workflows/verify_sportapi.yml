@@ -1,0 +1,17 @@
+name: verify-sportapi
+
+# One-off, read-only check that SPORTAPI_KEY works -- delete once verified.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check NBA leaders endpoint (read-only)
+        env:
+          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
+        run: |
+          curl -s -G "https://sportapi.ai/api/basketball/leagues/nba/leaders" \
+            -H "X-Api-Key: ${SPORTAPI_KEY}" \
+            --data-urlencode "stat=points,rebounds,assists,steals,blocks,turnovers,3pm"
