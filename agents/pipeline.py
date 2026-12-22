@@ -77,6 +77,42 @@ def run(until: str = "approve") -> None:
     print("Sent. Run `python -m agents.approver --read` (or wait for tick.yml) to pick up button taps.")
 
 
+def _generate_one(league: str, date: str) -> dict | None:
+    """Generate, render, and send a single league's post. Returns the post
+    on success, None on failure (logged + Telegram-notified). Isolating
+    this per league means one failure (e.g. a Gemini outage) can't abort
+    the whole tick and block approvals/publishing for every other league
+    until the next scheduled window, hours later -- confirmed as the exact
+    cause of a missed NBA post on 22 Dec 2026, where a single Gemini 503
+    while generating NBA crashed run_tick() before approver.read_updates(),
+    process_redos(), or publisher.run() ever got a chance to execute, and
+    the date rolled over before the next successful tick."""
+    try:
+        posts = digest.assemble_for_leagues([league])
+    except Exception as e:
+        log.error("Failed to assemble %s: %s", league, e)
+        _notify_failure(league, e)
+        return None
+    post = posts.get(league)
+    if not post:
+        return None
+    try:
+        _design({league: post}, date)
+        approver.send_all_for_approval({league: post})
+    except Exception as e:
+        log.error("Failed to design/send %s: %s", league, e)
+        _notify_failure(league, e)
+        return None
+    return post
+
+
+def _notify_failure(league: str, e: Exception) -> None:
+    try:
+        publisher._notify(f"⚠️ Failed to generate today's {league} post: {e}\nWill retry next tick.")
+    except Exception:
+        log.error("Could not send failure notification for %s", league)
+
+
 def run_tick() -> None:
     date = today_str()
     queue_data = load_json(QUEUE_PATH, None)
@@ -88,21 +124,27 @@ def run_tick() -> None:
 
     if due:
         log.info("Generating today's post for: %s", due)
-        new_posts = digest.assemble_for_leagues(due)
-        _design(new_posts, date)
-        approver.send_all_for_approval(new_posts)
-
-        queue_data.setdefault("posts", {}).update(new_posts)
+        posts = queue_data.setdefault("posts", {})
         for league in due:
-            generated.add(league)
+            post = _generate_one(league, date)
+            if post:
+                posts[league] = post
+                generated.add(league)
         queue_data["generated"] = sorted(generated)
         save_json(QUEUE_PATH, queue_data)
     else:
         log.info("No leagues due for generation right now")
 
-    approver.read_updates()
-    approver.process_redos()
-    publisher.run()
+    try:
+        approver.read_updates()
+        approver.process_redos()
+    except Exception as e:
+        log.error("Approval processing failed: %s", e)
+
+    try:
+        publisher.run()
+    except Exception as e:
+        log.error("Publishing failed: %s", e)
 
 
 if __name__ == "__main__":
