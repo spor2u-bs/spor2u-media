@@ -615,7 +615,7 @@
           }
         ]
       },
-      "status": "sent_for_approval"
+      "status": "approved"
     }
   }
 }
