@@ -25,6 +25,14 @@ SYDNEY_TZ = ZoneInfo("Australia/Sydney")
 
 DRY_RUN = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+# Used automatically (no manual GEMINI_MODEL switch needed) if GEMINI_MODEL's
+# free-tier daily quota is exhausted (confirmed to happen -- 20 req/day on
+# gemini-3.8-flash, hit in full on 21-22 Dec 2026). A different model has its
+# own separate quota bucket. Once switched, stays switched for the rest of
+# this process's lifetime (each tick.yml run is a fresh process, so the
+# primary model gets retried fresh on the very next run).
+GEMINI_FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
+_active_gemini_model = GEMINI_MODEL
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 # Free-tier requests-per-minute caps vary a lot by model; this is 0 (no
 # pacing) by default and only needed if you point GEMINI_MODEL at a model
@@ -138,13 +146,23 @@ class GeminiJSONError(RuntimeError):
     pass
 
 
+def _is_quota_exhausted(e: Exception) -> bool:
+    msg = str(e)
+    return "RESOURCE_EXHAUSTED" in msg or "429" in msg.split(" ", 1)[0]
+
+
 def call_gemini_json(prompt_text: str, retry: bool = True):
     """Call Gemini with response_mime_type=application/json.
 
     Retries on two distinct failure modes: a transient server error (e.g. a
     503 "high demand" response, which Gemini's free tier hits often enough to
-    matter) and an invalid-JSON response from the model itself.
+    matter) and an invalid-JSON response from the model itself. A daily
+    free-tier quota exhaustion (a 429 ClientError, a third and distinct
+    failure mode -- confirmed live 21-22 Dec 2026) switches to
+    GEMINI_FALLBACK_MODEL automatically and retries immediately, rather than
+    needing someone to notice and flip the GEMINI_MODEL repo variable by hand.
     """
+    global _active_gemini_model
     from google import genai
     from google.genai import errors as genai_errors
 
@@ -162,10 +180,19 @@ def call_gemini_json(prompt_text: str, retry: bool = True):
             time.sleep(GEMINI_CALL_DELAY_SECONDS)
         try:
             response = client.models.generate_content(
-                model=GEMINI_MODEL,
+                model=_active_gemini_model,
                 contents=prompt_text,
                 config={"response_mime_type": "application/json"},
             )
+        except genai_errors.ClientError as e:
+            if _is_quota_exhausted(e) and _active_gemini_model != GEMINI_FALLBACK_MODEL:
+                log.warning(
+                    "Gemini quota exhausted on %s; switching to fallback %s",
+                    _active_gemini_model, GEMINI_FALLBACK_MODEL,
+                )
+                _active_gemini_model = GEMINI_FALLBACK_MODEL
+                return call_gemini_json(prompt_text, retry=retry)
+            raise
         except genai_errors.ServerError as e:
             last_error = e
             log.warning("Gemini server error (attempt %d/%d): %s", attempt + 1, attempts, e)

@@ -107,13 +107,29 @@ def _generate_one(league: str, date: str) -> dict | None:
 
 
 def _notify_failure(league: str, e: Exception) -> None:
+    _notify_error(f"⚠️ Failed to generate today's {league} post: {e}\nWill retry next tick.")
+
+
+def _notify_error(text: str) -> None:
+    """Best-effort Telegram alert for any pipeline failure -- so a problem
+    surfaces within 20 minutes on your phone instead of being discovered
+    hours later by noticing a post never arrived."""
     try:
-        publisher._notify(f"⚠️ Failed to generate today's {league} post: {e}\nWill retry next tick.")
+        publisher._notify(text)
     except Exception:
-        log.error("Could not send failure notification for %s", league)
+        log.error("Could not send failure notification (original text: %s)", text)
 
 
 def run_tick() -> None:
+    try:
+        _run_tick_body()
+    except Exception as e:
+        log.error("run_tick crashed: %s", e)
+        _notify_error(f"🔥 Pipeline crashed this tick: {e}\nCheck GitHub Actions logs.")
+        raise  # still fail the GitHub Actions run so it's visible there too
+
+
+def _run_tick_body() -> None:
     date = today_str()
     queue_data = load_json(QUEUE_PATH, None)
     if not queue_data or queue_data.get("date") != date:
@@ -140,11 +156,13 @@ def run_tick() -> None:
         approver.process_redos()
     except Exception as e:
         log.error("Approval processing failed: %s", e)
+        _notify_error(f"⚠️ Approval processing failed this tick: {e}\nWill retry next tick.")
 
     try:
         publisher.run()
     except Exception as e:
         log.error("Publishing failed: %s", e)
+        _notify_error(f"⚠️ Publishing failed this tick: {e}\nWill retry next tick.")
 
 
 if __name__ == "__main__":

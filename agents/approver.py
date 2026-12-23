@@ -16,6 +16,7 @@ from agents.common import (
     DATA_DIR,
     get_logger,
     load_json,
+    now_sydney,
     require_env,
     save_json,
 )
@@ -24,6 +25,7 @@ log = get_logger("approver")
 
 QUEUE_PATH = DATA_DIR / "queue.json"
 OFFSET_PATH = DATA_DIR / "tg_offset.json"
+TAP_LOG_PATH = DATA_DIR / "telegram_taps.jsonl"
 
 ACTION_TO_STATUS = {"approve": "approved", "redo": "redo_requested", "drop": "dropped"}
 
@@ -201,6 +203,17 @@ def process_redos() -> None:
     save_json(QUEUE_PATH, queue_data)
 
 
+def _log_tap(entry: dict) -> None:
+    """Append-only record of every Telegram update seen, matched or not --
+    so a recurring double-tap/no-toast issue (observed repeatedly this
+    week) can be diagnosed later. Telegram's own getUpdates can't be used
+    for this retroactively: once the offset advances past an update, it's
+    gone from their side for good."""
+    entry = {"logged_at": now_sydney().isoformat(), **entry}
+    with open(TAP_LOG_PATH, "a") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
 def read_updates() -> None:
     chat_id = str(_chat_id())
     offset_data = load_json(OFFSET_PATH, {"offset": 0})
@@ -222,6 +235,11 @@ def read_updates() -> None:
                 continue
             action, item_id = cq["data"].split(":", 1)
             slot, post = _find_post_by_item_id(posts, item_id)
+            matched = post is not None and action in ACTION_TO_STATUS
+            _log_tap({
+                "type": "callback_query", "update_id": update["update_id"],
+                "data": cq["data"], "action": action, "item_id": item_id, "matched": matched,
+            })
             if post and action in ACTION_TO_STATUS:
                 post["status"] = ACTION_TO_STATUS[action]
                 changed = True
@@ -240,6 +258,10 @@ def read_updates() -> None:
                 continue
             reply_to = msg.get("reply_to_message", {}).get("message_id")
             text = msg.get("text")
+            _log_tap({
+                "type": "message", "update_id": update["update_id"],
+                "reply_to": reply_to, "has_text": bool(text),
+            })
             if reply_to and text:
                 slot, post = _find_post_by_message_id(posts, reply_to)
                 if post:
