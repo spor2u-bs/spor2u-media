@@ -1,6 +1,6 @@
 # spor2u-media
 
-Automated, faceless Instagram media page for @spor2u (NBA, NRL, AFL, EPL),
+Automated, faceless Instagram media page for @spor2u_ (NBA, NRL, AFL, EPL),
 driving traffic to the [Spor2u app](https://spor2u.app).
 
 See [SPOR2U_MEDIA_HANDOVER.md](./SPOR2U_MEDIA_HANDOVER.md) for the original

@@ -20,7 +20,7 @@ just a teaser for the slides.
   is genuinely about the next_fixture's outcome. Otherwise, if there's still
   an upcoming fixture worth mentioning, close with something honest like
   "Follow along on Spor2u" instead.
-- 3-5 hashtags: league, the teams involved, #spor2u.
+- 3-5 hashtags: league, the teams involved, #spor2u_.
 Use only facts/numbers from the fact sheet. Never mention red/yellow cards,
 a sending-off, or a team playing with fewer players (e.g. "ten-man") --
 none of our data sources include disciplinary events, so any such detail
