@@ -13,15 +13,38 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime, timedelta
 
 from agents import approver, designer, digest, publisher
-from agents.common import DATA_DIR, get_logger, load_json, save_json, today_str
+from agents.common import DATA_DIR, get_logger, load_json, now_sydney, save_json, today_str
 
 log = get_logger("pipeline")
 
 QUEUE_PATH = DATA_DIR / "queue.json"
 
 STAGES = ["write", "design", "approve"]
+
+# A backup trigger (cron-job.org, every 15 min) now runs alongside GitHub's
+# own schedule, so tick.yml can fire every ~7 min combined -- confirmed to
+# hammer a failing Gemini call every 15 min during a sustained outage (24 Dec
+# 2026: EPL retried, failed, and Telegram-notified every 15 min for 5+ hours
+# straight). These two cooldowns are independent: attempts are throttled
+# mainly to stop burning Gemini's daily quota on a call that's going to fail
+# anyway; notifications are throttled separately (longer) so retrying more
+# often than you're told about doesn't mean spam.
+GENERATION_RETRY_COOLDOWN = timedelta(minutes=30)
+NOTIFY_COOLDOWN = timedelta(minutes=60)
+
+
+def _cooldown_elapsed(timestamps: dict, key: str, cooldown: timedelta) -> bool:
+    last = timestamps.get(key)
+    if not last:
+        return True
+    return now_sydney() - datetime.fromisoformat(last) >= cooldown
+
+
+def _mark(timestamps: dict, key: str) -> None:
+    timestamps[key] = now_sydney().isoformat()
 
 
 def _design(posts: dict, date: str) -> None:
@@ -77,21 +100,22 @@ def run(until: str = "approve") -> None:
     print("Sent. Run `python -m agents.approver --read` (or wait for tick.yml) to pick up button taps.")
 
 
-def _generate_one(league: str, date: str) -> dict | None:
+def _generate_one(league: str, date: str, last_notified: dict) -> dict | None:
     """Generate, render, and send a single league's post. Returns the post
-    on success, None on failure (logged + Telegram-notified). Isolating
-    this per league means one failure (e.g. a Gemini outage) can't abort
-    the whole tick and block approvals/publishing for every other league
-    until the next scheduled window, hours later -- confirmed as the exact
-    cause of a missed NBA post on 22 Dec 2026, where a single Gemini 503
-    while generating NBA crashed run_tick() before approver.read_updates(),
-    process_redos(), or publisher.run() ever got a chance to execute, and
-    the date rolled over before the next successful tick."""
+    on success, None on failure (logged + Telegram-notified, subject to
+    NOTIFY_COOLDOWN). Isolating this per league means one failure (e.g. a
+    Gemini outage) can't abort the whole tick and block approvals/
+    publishing for every other league until the next scheduled window,
+    hours later -- confirmed as the exact cause of a missed NBA post on
+    22 Dec 2026, where a single Gemini 503 while generating NBA crashed
+    run_tick() before approver.read_updates(), process_redos(), or
+    publisher.run() ever got a chance to execute, and the date rolled over
+    before the next successful tick."""
     try:
         posts = digest.assemble_for_leagues([league])
     except Exception as e:
         log.error("Failed to assemble %s: %s", league, e)
-        _notify_failure(league, e)
+        _notify_failure(league, e, last_notified)
         return None
     post = posts.get(league)
     if not post:
@@ -101,19 +125,28 @@ def _generate_one(league: str, date: str) -> dict | None:
         approver.send_all_for_approval({league: post})
     except Exception as e:
         log.error("Failed to design/send %s: %s", league, e)
-        _notify_failure(league, e)
+        _notify_failure(league, e, last_notified)
         return None
     return post
 
 
-def _notify_failure(league: str, e: Exception) -> None:
-    _notify_error(f"⚠️ Failed to generate today's {league} post: {e}\nWill retry next tick.")
+def _notify_failure(league: str, e: Exception, last_notified: dict) -> None:
+    _notify_error(
+        last_notified, f"generate_{league}",
+        f"⚠️ Failed to generate today's {league} post: {e}\nWill retry (checked every ~30 min while this persists).",
+    )
 
 
-def _notify_error(text: str) -> None:
-    """Best-effort Telegram alert for any pipeline failure -- so a problem
-    surfaces within 20 minutes on your phone instead of being discovered
-    hours later by noticing a post never arrived."""
+def _notify_error(last_notified: dict, key: str, text: str) -> None:
+    """Best-effort Telegram alert for a pipeline failure, throttled to at
+    most once per NOTIFY_COOLDOWN per distinct failure (keyed by `key`) --
+    so a problem surfaces promptly without repeating every single tick for
+    as long as it persists (confirmed as a real problem 24 Dec 2026: EPL's
+    generation failure notified every 15 min for 5+ hours straight once the
+    cron-job.org backup trigger was added)."""
+    if not _cooldown_elapsed(last_notified, key, NOTIFY_COOLDOWN):
+        return
+    _mark(last_notified, key)
     try:
         publisher._notify(text)
     except Exception:
@@ -125,7 +158,13 @@ def run_tick() -> None:
         _run_tick_body()
     except Exception as e:
         log.error("run_tick crashed: %s", e)
-        _notify_error(f"🔥 Pipeline crashed this tick: {e}\nCheck GitHub Actions logs.")
+        # Can't key this on queue_data's own last_notified (it may not have
+        # loaded yet), so a top-level crash always notifies -- expected to
+        # be rare, unlike the per-league failures above.
+        try:
+            publisher._notify(f"🔥 Pipeline crashed this tick: {e}\nCheck GitHub Actions logs.")
+        except Exception:
+            log.error("Could not send crash notification")
         raise  # still fail the GitHub Actions run so it's visible there too
 
 
@@ -133,36 +172,44 @@ def _run_tick_body() -> None:
     date = today_str()
     queue_data = load_json(QUEUE_PATH, None)
     if not queue_data or queue_data.get("date") != date:
-        queue_data = {"date": date, "posts": {}, "generated": []}
+        queue_data = {"date": date, "posts": {}, "generated": [], "last_attempt": {}, "last_notified": {}}
 
     generated = set(queue_data.get("generated", []))
+    last_attempt = queue_data.setdefault("last_attempt", {})
+    last_notified = queue_data.setdefault("last_notified", {})
     due = digest.due_leagues_to_generate(generated)
+    ready = [league for league in due if _cooldown_elapsed(last_attempt, league, GENERATION_RETRY_COOLDOWN)]
 
-    if due:
-        log.info("Generating today's post for: %s", due)
+    if ready:
+        log.info("Generating today's post for: %s", ready)
         posts = queue_data.setdefault("posts", {})
-        for league in due:
-            post = _generate_one(league, date)
+        for league in ready:
+            _mark(last_attempt, league)
+            post = _generate_one(league, date, last_notified)
             if post:
                 posts[league] = post
                 generated.add(league)
         queue_data["generated"] = sorted(generated)
-        save_json(QUEUE_PATH, queue_data)
+    elif due:
+        log.info("Leagues due but within retry cooldown, skipping this tick: %s", due)
     else:
         log.info("No leagues due for generation right now")
+    save_json(QUEUE_PATH, queue_data)
 
     try:
         approver.read_updates()
         approver.process_redos()
     except Exception as e:
         log.error("Approval processing failed: %s", e)
-        _notify_error(f"⚠️ Approval processing failed this tick: {e}\nWill retry next tick.")
+        _notify_error(last_notified, "approval_processing", f"⚠️ Approval processing failed this tick: {e}\nWill retry next tick.")
+        save_json(QUEUE_PATH, queue_data)
 
     try:
         publisher.run()
     except Exception as e:
         log.error("Publishing failed: %s", e)
-        _notify_error(f"⚠️ Publishing failed this tick: {e}\nWill retry next tick.")
+        _notify_error(last_notified, "publishing", f"⚠️ Publishing failed this tick: {e}\nWill retry next tick.")
+        save_json(QUEUE_PATH, queue_data)
 
 
 if __name__ == "__main__":
