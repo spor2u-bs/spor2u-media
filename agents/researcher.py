@@ -15,15 +15,19 @@ Data coverage is uneven across free tiers (confirmed 13 Dec 2026):
   - AFL (Squiggle): scores, ladder (/standings) -- /pav (player value)
     returned empty for every param combination tried, including a
     definitely-completed 2024 round, so treated as unusable for now.
-  - NRL: no free official API at all. Only Blake's manually-updated
-    data/nrl_ladder.csv, when present, so NRL can only ever contribute a
-    ladder -- never scores, leaders or upsets.
+  - NRL (fixturedownload.com, confirmed 25 Dec 2026): the same free,
+    no-key JSON feed the Spor2u app itself uses for NRL fixtures/results
+    (netlify/functions/lib/fixtureDownload.mjs in the app repo). Scores and
+    a computed ladder (no standings endpoint, so built here from the
+    season's results -- 2 competition points per win, 1 each for a draw,
+    sorted by points then points differential then points for). No player
+    stats are in the feed at all, so no NRL leaders/assists/clean
+    sheets/streaks -- those stay empty rather than invented.
 """
 
 from __future__ import annotations
 
 import calendar
-import csv
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -33,7 +37,6 @@ import feedparser
 import requests
 
 from agents.common import (
-    DATA_DIR,
     cache_dir_for_today,
     get_logger,
     load_json,
@@ -53,6 +56,15 @@ BALLDONTLIE_BASE = "https://api.balldontlie.io/v1"
 FOOTBALL_DATA_BASE = "https://api.football-data.org/v4"
 SQUIGGLE_BASE = "https://api.squiggle.com.au/"
 SPORTAPI_BASE = "https://sportapi.ai/api"
+FIXTUREDOWNLOAD_BASE = "https://fixturedownload.com/feed/json"
+
+# The NRL season this pipeline tracks -- fixturedownload.com's "nrl-2027"
+# feed is the 2027 season (round 1 kicks off 28 Feb 2027), same season the
+# app itself syncs (netlify/functions/nrl-sync-scheduled.mjs). Confirmed via
+# robots.txt (25 Dec 2026) that /feed/json/ is allowed for a plain, honestly
+# identified User-Agent -- only /download/ and a named list of AI/training
+# crawlers are disallowed.
+NRL_CURRENT_SEASON = 2027
 
 # An upset is a lower-ranked team beating a team at least this many ladder
 # places above it -- a position-based definition only, deliberately not
@@ -448,27 +460,49 @@ def afl_in_season() -> bool:
     return False
 
 
-# --- NRL (no free official API) ------------------------------------------
+# --- NRL (fixturedownload.com, no key needed) -----------------------------
 
-def read_nrl_ladder() -> list[dict]:
-    path = DATA_DIR / "nrl_ladder.csv"
-    if not path.exists():
-        return []
-    with open(path, newline="") as f:
-        return list(csv.DictReader(f))
+def _fd_date_to_iso(date_utc: str) -> str:
+    """fixturedownload's DateUtc is "YYYY-MM-DD HH:MM:SSZ" (a space, not
+    "T") -- normalize so to_sydney_date/to_sydney_display (which expect
+    real ISO8601) can parse it."""
+    return date_utc.replace(" ", "T", 1) if date_utc else date_utc
 
 
-def nrl_has_data() -> bool:
-    """NRL has no API at all -- the only thing it can ever contribute is
-    Blake's manually-updated ladder CSV, when he's kept it current."""
-    return len(read_nrl_ladder()) > 0
+def fetch_nrl(year: int = NRL_CURRENT_SEASON) -> dict:
+    headers = {"User-Agent": f"spor2u-media (contact: {CONTACT_EMAIL})"}
+
+    def fetch():
+        resp = requests.get(f"{FIXTUREDOWNLOAD_BASE}/nrl-{year}", headers=headers, timeout=REQUEST_TIMEOUT)
+        resp.raise_for_status()
+        return {"matches": resp.json()}
+
+    return _cached_or(f"nrl_{year}", fetch) or {}
+
+
+def _nrl_matches() -> list[dict]:
+    return (fetch_nrl() or {}).get("matches") or []
+
+
+def nrl_in_season() -> bool:
+    """Same "anything in the next 7 days" pattern as afl_in_season --
+    correctly False for most of the year (NRL 2027 doesn't kick off until
+    28 Feb 2027), which is exactly why M5's pre-season series exists as a
+    separate, deliberately out-of-season posting path."""
+    today = now_sydney().date()
+    in_7_days = today + timedelta(days=7)
+    for m in _nrl_matches():
+        g_date = to_sydney_date(_fd_date_to_iso(m.get("DateUtc") or ""))
+        if g_date and today <= g_date <= in_7_days:
+            return True
+    return False
 
 
 IN_SEASON_CHECKS = {
     "NBA": nba_in_season,
     "EPL": epl_in_season,
     "AFL": afl_in_season,
-    "NRL": nrl_has_data,
+    "NRL": nrl_in_season,
 }
 
 
@@ -505,7 +539,21 @@ def get_scoreboard(league: str) -> list[dict]:
             g for g in games
             if str(g.get("date", "")).startswith(today_str_) and g.get("complete") == 100
         ]
-    return []  # NRL: no free API
+    if league == "NRL":
+        today = now_sydney().date()
+        games = []
+        for m in _nrl_matches():
+            if m.get("HomeTeamScore") is None or m.get("AwayTeamScore") is None:
+                continue
+            g_date = to_sydney_date(_fd_date_to_iso(m.get("DateUtc") or ""))
+            if g_date != today:
+                continue
+            games.append({
+                "home_team": m["HomeTeam"], "away_team": m["AwayTeam"],
+                "home_score": m["HomeTeamScore"], "away_score": m["AwayTeamScore"],
+            })
+        return games
+    return []
 
 
 def get_stat_leaders(league: str) -> list[dict]:
@@ -630,13 +678,52 @@ def get_win_streaks(league: str, min_length: int = MIN_WIN_STREAK_LENGTH, top_n:
     return sorted(streaks, key=lambda s: s["length"], reverse=True)[:top_n]
 
 
+def _compute_nrl_ladder(matches: list[dict]) -> list[dict]:
+    """fixturedownload.com has no standings endpoint, so this is computed
+    from the season's played results -- standard NRL competition points
+    (2 for a win, 1 each for a draw, 0 for a loss), ranked by points then
+    points differential then points for."""
+    table: dict[str, dict] = {}
+
+    def row(team: str) -> dict:
+        return table.setdefault(team, {"team": team, "played": 0, "won": 0, "lost": 0, "drawn": 0, "for": 0, "against": 0, "points": 0})
+
+    for m in matches:
+        hs, as_ = m.get("HomeTeamScore"), m.get("AwayTeamScore")
+        if hs is None or as_ is None:
+            continue
+        home, away = row(m["HomeTeam"]), row(m["AwayTeam"])
+        home["played"] += 1; away["played"] += 1
+        home["for"] += hs; home["against"] += as_
+        away["for"] += as_; away["against"] += hs
+        if hs > as_:
+            home["won"] += 1; home["points"] += 2
+            away["lost"] += 1
+        elif as_ > hs:
+            away["won"] += 1; away["points"] += 2
+            home["lost"] += 1
+        else:
+            home["drawn"] += 1; away["drawn"] += 1
+            home["points"] += 1; away["points"] += 1
+
+    ranked = sorted(
+        table.values(),
+        key=lambda r: (r["points"], r["for"] - r["against"], r["for"]),
+        reverse=True,
+    )
+    for i, r in enumerate(ranked):
+        r["rank"] = i + 1
+        r["differential"] = r["for"] - r["against"]
+    return ranked
+
+
 def get_ladder(league: str) -> list[dict]:
     if league == "EPL":
         return fetch_epl().get("standings", [])
     if league == "AFL":
         return fetch_afl().get("standings", [])
     if league == "NRL":
-        return read_nrl_ladder()
+        return _compute_nrl_ladder(_nrl_matches())
     return []  # NBA: no free standings endpoint
 
 
@@ -652,7 +739,7 @@ def detect_upset(league: str) -> dict | None:
     games = get_scoreboard(league)
     best = None
     for g in games:
-        if league == "EPL":
+        if league in ("EPL", "NRL"):
             home, away = g["home_team"], g["away_team"]
             home_score, away_score = g["home_score"], g["away_score"]
         elif league == "AFL":

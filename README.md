@@ -70,7 +70,7 @@ providers change their free tiers):
 | EPL | yes | yes, goals + assists (`/scorers`) | yes | yes, real summaries (BBC Sport + ESPN Soccer RSS) |
 | NBA | yes | yes, box-score leaders (SportAPI.ai -- see below) | no (no free standings endpoint) | yes, real summaries (ESPN NBA RSS) |
 | AFL | yes | no (Squiggle's `pav` endpoint returned empty in every test) | yes | headline + source only (no outlet has a good direct AFL feed; falls back to reputable-domain-filtered Google News) |
-| NRL | no (no free API at all) | no | only via `data/nrl_ladder.csv`, if Blake keeps it updated | headline + source only, same fallback as AFL |
+| NRL | yes (fixturedownload.com, confirmed 25 Dec 2026) | no (feed has scores only, no player stats) | yes, computed from results (no standings endpoint) | headline + source only, same fallback as AFL |
 
 **NBA box-score leaders** (`agents/researcher.get_nba_league_leaders`): top 5
 players in each of points/rebounds/assists/steals/blocks/turnovers/
@@ -170,7 +170,9 @@ publish approved posts for real.
 - **Reputable news sources:** `REPUTABLE_FEEDS` (direct RSS, preferred) and
   `REPUTABLE_DOMAINS` (Google News fallback filter) in `agents/researcher.py`
 - **Prompts:** edit the relevant file in `prompts/` directly -- no code changes needed
-- **NRL ladder:** `data/nrl_ladder.csv` (optional; update weekly by hand, columns
-  are whatever `agents/researcher.py`'s `read_nrl_ladder()` expects)
+- **NRL data:** fixturedownload.com's free `nrl-2027` JSON feed (no key) --
+  scores and a ladder computed from results (`agents/researcher.py`'s
+  `fetch_nrl`/`_compute_nrl_ladder`). `NRL_CURRENT_SEASON` is the year to
+  track; bump it once the 2027 season finishes.
 - **Which competitions get a call-to-action:** `data/live_comps.json`,
   read by `agents/designer.py`

@@ -29,7 +29,7 @@ def _scoreboard_rows(league: str, games: list[dict]) -> list[dict]:
                 "label": f"{g['visitor_team']} @ {g['home_team']}",
                 "value": f"{g['visitor_team_score']}-{g['home_team_score']}",
             })
-        elif league == "EPL":
+        elif league in ("EPL", "NRL"):
             rows.append({
                 "label": f"{g['home_team']} v {g['away_team']}",
                 "value": f"{g['home_score']}-{g['away_score']}",
