@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import date
 
 import requests
 
@@ -140,6 +141,42 @@ def _find_post_by_message_id(posts: dict, message_id: int):
     return None, None
 
 
+def _parse_date(s: str | None):
+    return date.fromisoformat(s) if s else None
+
+
+def _redo_preseason_team_preview(source, item_id, pick, note):
+    return writer.write_preseason_post(
+        source["league"], "team_preview", item_id,
+        team=source["team"], row=source["last_season_row"],
+        last_year=source["last_year"], new_year=source["new_year"],
+        round1_date=_parse_date(source.get("round1_date")),
+    )
+
+
+def _redo_preseason_top8(source, item_id, pick, note):
+    return writer.write_preseason_post(
+        source["league"], "top8", item_id,
+        ladder=source["last_season_ladder"], last_year=source["last_year"],
+        round1_date=_parse_date(source.get("round1_date")),
+    )
+
+
+def _redo_preseason_countdown(source, item_id, pick, note):
+    fixtures = [
+        {**f, "date": _parse_date(f.get("date"))} for f in source["round1_fixtures"]
+    ]
+    return writer.write_preseason_post(
+        source["league"], "countdown", item_id,
+        fixtures=fixtures, round1_date=_parse_date(source.get("round1_date")),
+        new_year=source["new_year"],
+    )
+
+
+# Pre-season posts (M5) have no Gemini call -- every fact is a ladder row or
+# fixture list, nothing for a redo note to adjust -- so a redo here just
+# regenerates the same deterministic content from the frozen source
+# snapshot (useful if the original render/send step itself failed).
 _REDO_DISPATCH = {
     "league_digest": lambda source, item_id, pick, note: writer.write_league_digest(
         source["league"], source["scoreboard"], source["leaders"], source["news"], source["extra"],
@@ -147,6 +184,9 @@ _REDO_DISPATCH = {
         assist_leaders=source.get("assist_leaders"), clean_sheets=source.get("clean_sheets"),
         win_streaks=source.get("win_streaks"), redo_note=note,
     ),
+    "preseason_team_preview": _redo_preseason_team_preview,
+    "preseason_top8": _redo_preseason_top8,
+    "preseason_countdown": _redo_preseason_countdown,
 }
 
 

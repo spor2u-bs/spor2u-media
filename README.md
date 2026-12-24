@@ -120,6 +120,27 @@ returns no `goals`/`bookings` event data at all, only the final score. Only
 season-aggregate stats are available, not a per-match breakdown, so there's
 no way to compute this without a higher-tier plan or a different provider.
 
+**Pre-season series** (`agents/digest.py`'s `assemble_preseason_for_league`,
+M5, added 25 Dec 2026): NRL and AFL are both off-season, so the daily
+digest above never runs for them until their real Round 1. This is a
+separate path that posts 3x/week (Mon/Wed/Fri, each league's own otherwise-
+idle `LEAGUE_POST_TIME` slot) right up to Round 1, cycling through three
+kinds built only from what's already real -- last season's final ladder and
+the new season's already-published Round 1 fixture, no 2027 team news or
+form:
+- **Team preview** (2 out of every 3 posts, cycling the full last-season
+  ladder in finishing order): that team's final record last season.
+- **"Lock in your top 8"**: last season's actual top 8, as a prompt to
+  predict 2027's.
+- **Countdown to Round 1**: days remaining + the real Round 1 fixture list.
+
+No Gemini call for any of these -- every fact is a single ladder row or
+fixture list, so there's nothing for a model to add besides hallucination
+risk and a draw on the tight 20-req/day free-tier quota. Rotation state
+(which team/kind is next) persists in `data/preseason_state.json`. Once a
+league's real season starts, `due_leagues_to_generate` takes over and this
+path goes quiet on its own.
+
 ## Local setup
 
 If this repo lives in an iCloud-synced folder (e.g. `~/Desktop`), create the
@@ -176,3 +197,6 @@ publish approved posts for real.
   track; bump it once the 2027 season finishes.
 - **Which competitions get a call-to-action:** `data/live_comps.json`,
   read by `agents/designer.py`
+- **Pre-season posting days/cadence:** `PRESEASON_POST_WEEKDAYS` in
+  `agents/digest.py`; rotation state lives in `data/preseason_state.json`
+  (delete it to restart the team-preview cycle from the top of the ladder)

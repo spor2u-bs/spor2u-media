@@ -142,6 +142,30 @@ def _generate_one(league: str, date: str, last_notified: dict):
     return post
 
 
+def _generate_preseason_one(league: str, date: str, last_notified: dict):
+    """Pre-season equivalent of _generate_one (M5) -- generates one league's
+    team-preview/top8/countdown post and sends it for approval. Isolated
+    the same way: a failure here can't block the other pre-season league,
+    the in-season leagues above, or approvals/publishing below."""
+    slot = digest._preseason_slot_key(league)
+    try:
+        post = digest.assemble_preseason_for_league(league)
+    except Exception as e:
+        log.error("Failed to assemble preseason post for %s: %s", league, e)
+        _notify_failure(f"{league} pre-season", e, last_notified)
+        return None
+    if not post:
+        return SKIP_NO_CONTENT
+    try:
+        _design({slot: post}, date)
+        approver.send_all_for_approval({slot: post})
+    except Exception as e:
+        log.error("Failed to design/send preseason post for %s: %s", league, e)
+        _notify_failure(f"{league} pre-season", e, last_notified)
+        return None
+    return post
+
+
 def _notify_failure(league: str, e: Exception, last_notified: dict) -> None:
     _notify_error(
         last_notified, f"generate_{league}",
@@ -205,11 +229,35 @@ def _run_tick_body() -> None:
                 generated.add(league)
             # else: a real failure -- left out of `generated` so it's
             # retried after GENERATION_RETRY_COOLDOWN, not forever skipped
-        queue_data["generated"] = sorted(generated)
     elif due:
         log.info("Leagues due but within retry cooldown, skipping this tick: %s", due)
     else:
         log.info("No leagues due for generation right now")
+
+    # M5: NRL/AFL pre-season posts, a separate out-of-season path that
+    # runs alongside the above rather than instead of it (due_leagues_to_
+    # generate is empty for them right now; due_preseason_leagues is not).
+    preseason_due = digest.due_preseason_leagues(generated)
+    preseason_ready = [
+        league for league in preseason_due
+        if _cooldown_elapsed(last_attempt, digest._preseason_slot_key(league), GENERATION_RETRY_COOLDOWN)
+    ]
+    if preseason_ready:
+        log.info("Generating today's pre-season post for: %s", preseason_ready)
+        posts = queue_data.setdefault("posts", {})
+        for league in preseason_ready:
+            slot = digest._preseason_slot_key(league)
+            _mark(last_attempt, slot)
+            post = _generate_preseason_one(league, date, last_notified)
+            if post is SKIP_NO_CONTENT:
+                generated.add(slot)
+            elif post:
+                posts[slot] = post
+                generated.add(slot)
+    elif preseason_due:
+        log.info("Pre-season leagues due but within retry cooldown, skipping this tick: %s", preseason_due)
+
+    queue_data["generated"] = sorted(generated)
     save_json(QUEUE_PATH, queue_data)
 
     try:

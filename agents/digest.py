@@ -12,9 +12,11 @@ leagues together into shared slots.
 from __future__ import annotations
 
 from agents import researcher, writer
-from agents.common import get_logger, now_sydney, today_str
+from agents.common import DATA_DIR, get_logger, load_json, now_sydney, save_json, today_str
 
 log = get_logger("digest")
+
+PRESEASON_STATE_PATH = DATA_DIR / "preseason_state.json"
 
 # Each time is set for when that day's Sydney-dated slate has actually
 # finished -- get_scoreboard only shows *today's* completed games (not
@@ -110,3 +112,98 @@ def assemble_today() -> dict:
     leagues = researcher.in_season_leagues()
     log.info("In-season leagues: %s", leagues)
     return assemble_for_leagues(leagues)
+
+
+# --- Pre-season series (M5) -------------------------------------------------
+# NRL and AFL are off-season right now, so due_leagues_to_generate/
+# assemble_for_leagues above never fire for them -- this is a separate,
+# deliberately out-of-season posting path that cycles through team
+# previews, a "lock in your top 8" post, and a Round 1 countdown, 3x/week,
+# reusing each league's own (otherwise idle) LEAGUE_POST_TIME slot.
+
+PRESEASON_LEAGUES = ["NRL", "AFL"]
+PRESEASON_POST_WEEKDAYS = {0, 2, 4}  # Monday, Wednesday, Friday (Sydney)
+
+
+def _preseason_slot_key(league: str) -> str:
+    return f"{league}_preseason"
+
+
+def preseason_due(league: str, already_generated: set) -> bool:
+    if _preseason_slot_key(league) in already_generated:
+        return False
+    if now_sydney().weekday() not in PRESEASON_POST_WEEKDAYS:
+        return False
+    if researcher.IN_SEASON_CHECKS[league]():
+        # The real season has actually started -- the daily digest takes
+        # over and this path should stay quiet.
+        return False
+    round1 = researcher.get_round1_date(league)
+    if not round1 or now_sydney().date() >= round1:
+        return False
+    return post_time_has_passed(league)
+
+
+def due_preseason_leagues(already_generated: set) -> list[str]:
+    return [league for league in PRESEASON_LEAGUES if preseason_due(league, already_generated)]
+
+
+def _load_preseason_state() -> dict:
+    return load_json(PRESEASON_STATE_PATH, {})
+
+
+def _next_preseason_slot(league: str) -> tuple[str, dict]:
+    """Advances and persists this league's rotation, then returns the kind
+    ("team_preview"/"top8"/"countdown") and context writer.write_preseason_post
+    needs. Pattern repeats every 3 posts: two team previews (cycling the
+    full last-season ladder in finishing order), then one post alternating
+    between "top8" and "countdown"."""
+    state = _load_preseason_state()
+    league_state = state.setdefault(league, {"team_cursor": 0, "special_cursor": 0, "post_count": 0})
+    slot = league_state["post_count"] % 3
+
+    last_year, new_year = researcher.NRL_CURRENT_SEASON - 1, researcher.NRL_CURRENT_SEASON
+    if league == "AFL":
+        last_year, new_year = researcher.AFL_CURRENT_SEASON - 1, researcher.AFL_CURRENT_SEASON
+    round1_date = researcher.get_round1_date(league)
+
+    if slot in (0, 1):
+        ladder = researcher.get_last_season_ladder(league)
+        kind, ctx = None, None
+        if ladder:
+            row = ladder[league_state["team_cursor"] % len(ladder)]
+            league_state["team_cursor"] += 1
+            kind, ctx = "team_preview", {
+                "team": row["team"], "row": row, "last_year": last_year,
+                "new_year": new_year, "round1_date": round1_date,
+            }
+    else:
+        if league_state["special_cursor"] % 2 == 0:
+            kind, ctx = "top8", {
+                "ladder": researcher.get_last_season_ladder(league),
+                "last_year": last_year, "round1_date": round1_date,
+            }
+        else:
+            kind, ctx = "countdown", {
+                "fixtures": researcher.get_round1_fixtures(league),
+                "round1_date": round1_date, "new_year": new_year,
+            }
+        league_state["special_cursor"] += 1
+
+    league_state["post_count"] += 1
+    save_json(PRESEASON_STATE_PATH, state)
+    return kind, ctx
+
+
+def assemble_preseason_for_league(league: str) -> dict | None:
+    kind, ctx = _next_preseason_slot(league)
+    if kind is None:
+        log.warning("No pre-season ladder data for %s yet -- skipping", league)
+        return None
+    item_id = f"{today_str()}-{league.lower()}-preseason-{kind}"
+    post = writer.write_preseason_post(league, kind, item_id, **ctx)
+    if post:
+        hour, minute = LEAGUE_POST_TIME.get(league, (12, 0))
+        post["slot"] = _preseason_slot_key(league)
+        post["post_time"] = f"{hour:02d}:{minute:02d}"
+    return post

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 
-from agents.common import call_gemini_json, get_logger, render_prompt
+from agents.common import call_gemini_json, get_logger, now_sydney, render_prompt
 
 log = get_logger("writer")
 
@@ -285,3 +285,188 @@ def write_league_digest(
             "assist_leaders": assist_leaders, "clean_sheets": clean_sheets, "win_streaks": win_streaks,
         },
     }
+
+
+# --- Pre-season series (M5) -------------------------------------------------
+# NRL and AFL are both off-season, so write_league_digest above never runs
+# for them until Round 1. This covers the gap with content built only from
+# two things that are already real: last season's final ladder, and the new
+# season's already-published Round 1 fixture -- no team news, signings or
+# 2027 form exists anywhere in our data, so none of it is guessed at.
+#
+# Deliberately no Gemini call here: every fact is a single ladder row or a
+# fixture list, there's nothing an LLM would add besides hallucination risk,
+# and it's one less draw on an already-tight 20-req/day free-tier quota that
+# NBA/EPL need for their own daily posts.
+
+def _ordinal(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def _short_date(d) -> str:
+    return f"{d.day} {d.strftime('%b')}"
+
+
+def _preseason_hashtags(league: str) -> str:
+    return f"#{league.lower()} #spor2u_"
+
+
+def _write_team_preview(league: str, team: str, row: dict, last_year: int, new_year: int, round1_date, item_id: str) -> dict:
+    won, lost, drawn = row.get("won", 0), row.get("lost", 0), row.get("drawn", 0)
+    points = row.get("points", 0)
+    diff = row.get("differential")
+    if diff is None and "for" in row and "against" in row:
+        diff = row["for"] - row["against"]
+    rank_text = _ordinal(row["rank"])
+    record = f"{won}-{drawn}-{lost}" if drawn else f"{won}-{lost}"
+    days = (round1_date - now_sydney().date()).days if round1_date else None
+
+    slides = [
+        {
+            "kind": "stat", "title": team, "body": f"Finished {rank_text} in {last_year} -- {record} ({points} pts).",
+            "stat": f"{diff:+d}" if diff is not None else record,
+        },
+        {
+            "kind": "list", "league": league, "title": f"{team} -- {last_year} season",
+            "rows": [
+                {"label": "Played", "value": str(row.get("played", won + lost + drawn))},
+                {"label": "Won", "value": str(won)},
+                {"label": "Lost", "value": str(lost)},
+                {"label": "Drawn", "value": str(drawn)},
+                {"label": "Points", "value": str(points)},
+            ],
+        },
+        {
+            "title": "Where do you have them in 2027?",
+            "body": f"Lock in your top 8 before Round 1 ({_short_date(round1_date)})." if round1_date else "Lock in your top 8 before Round 1.",
+        },
+    ]
+
+    days_text = f"Round 1 is {days} days away ({_short_date(round1_date)})." if days is not None else "Round 1 is coming up."
+    caption = (
+        f"{team} wrapped up {last_year} in {rank_text} spot on the {league} ladder -- {record} "
+        f"({points} pts{f', {diff:+d} differential' if diff is not None else ''}). {days_text} "
+        f"Where do you have {team} finishing in 2027? Lock in your top 8 picks on Spor2u before the season starts.\n\n"
+        f"{_preseason_hashtags(league)}"
+    )
+
+    return {
+        "slides": slides,
+        "alt_text": f"{team}'s {last_year} {league} season, and a 2027 prediction prompt.",
+        "caption": caption,
+        "format": "carousel",
+        "item_id": item_id,
+        "headline": f"{league} pre-season: {team}",
+        "league": league,
+        "has_real_pick": True,
+        "content_type": "preseason_team_preview",
+        "source": {
+            "league": league, "team": team, "last_season_row": row,
+            "last_year": last_year, "new_year": new_year,
+            "round1_date": str(round1_date) if round1_date else None,
+        },
+    }
+
+
+def _write_top8(league: str, ladder: list[dict], last_year: int, round1_date, item_id: str) -> dict:
+    top8 = ladder[:8]
+    rows = [
+        {"rank": r["rank"], "label": r["team"], "value": f"{r['points']} pts"}
+        for r in top8
+    ]
+    days = (round1_date - now_sydney().date()).days if round1_date else None
+
+    slides = [
+        {"kind": "stat", "title": f"{league} 2027: lock in your top 8", "body": f"Here's how {last_year} finished -- who backs it to repeat?"},
+        {"kind": "list", "league": league, "title": f"{last_year} final top 8", "rows": rows},
+        {
+            "title": "Your picks, your bragging rights.",
+            "body": f"Lock in your 2027 top 8 before Round 1 ({_short_date(round1_date)})." if round1_date else "Lock in your 2027 top 8 before Round 1.",
+        },
+    ]
+
+    top8_text = ", ".join(f"{r['rank']}. {r['team']}" for r in top8)
+    days_text = f"Round 1 of 2027 is {days} days away." if days is not None else "Round 1 of 2027 is coming up."
+    caption = (
+        f"A look back at how the {last_year} {league} season finished: {top8_text}. {days_text} "
+        f"Who do you have making the top 8 this time? Lock in your picks on Spor2u before the season starts.\n\n"
+        f"{_preseason_hashtags(league)}"
+    )
+
+    return {
+        "slides": slides,
+        "alt_text": f"The {last_year} {league} final top 8, and a 2027 prediction prompt.",
+        "caption": caption,
+        "format": "carousel",
+        "item_id": item_id,
+        "headline": f"{league} pre-season: lock in your top 8",
+        "league": league,
+        "has_real_pick": True,
+        "content_type": "preseason_top8",
+        "source": {
+            "league": league, "last_season_ladder": ladder, "last_year": last_year,
+            "round1_date": str(round1_date) if round1_date else None,
+        },
+    }
+
+
+def _write_countdown(league: str, fixtures: list[dict], round1_date, new_year: int, item_id: str) -> dict | None:
+    if not round1_date:
+        return None
+    days = (round1_date - now_sydney().date()).days
+    if days < 0:
+        return None
+
+    rows = [
+        {"label": f"{f['home_team']} v {f['away_team']}", "value": _short_date(f["date"]) if f.get("date") else ""}
+        for f in fixtures
+    ]
+    # _list_slides chunks at MAX_ROWS_PER_SLIDE -- a 9-fixture Round 1 (both
+    # NRL and AFL, confirmed 25 Dec 2026) overflows a single card otherwise.
+    slides = [{"kind": "stat", "title": f"{days} days to go", "body": f"{league} {new_year} kicks off {_short_date(round1_date)}."}]
+    slides.extend(_list_slides(league, "Round 1 fixtures", rows))
+    slides.append({"title": "Get your picks in", "body": "Lock in your top 8 before kickoff."})
+
+    fixtures_text = ", ".join(f"{f['home_team']} v {f['away_team']}" for f in fixtures)
+    caption = (
+        f"{days} days until {league} {new_year} kicks off. Round 1: {fixtures_text}. "
+        f"Get your predictions in on Spor2u before the season starts.\n\n"
+        f"{_preseason_hashtags(league)}"
+    )
+
+    return {
+        "slides": slides,
+        "alt_text": f"Countdown to {league} {new_year}'s Round 1.",
+        "caption": caption,
+        "format": "carousel",
+        "item_id": item_id,
+        "headline": f"{league} pre-season: countdown to Round 1",
+        "league": league,
+        "has_real_pick": True,
+        "content_type": "preseason_countdown",
+        "source": {
+            "league": league, "new_year": new_year, "round1_date": str(round1_date),
+            "round1_fixtures": [
+                {"home_team": f["home_team"], "away_team": f["away_team"], "date": str(f["date"]) if f.get("date") else None}
+                for f in fixtures
+            ],
+        },
+    }
+
+
+def write_preseason_post(league: str, kind: str, item_id: str, **ctx) -> dict | None:
+    """kind: "team_preview" (ctx: team, row, last_year, new_year, round1_date),
+    "top8" (ctx: ladder, last_year, round1_date), or "countdown" (ctx:
+    fixtures, round1_date, new_year)."""
+    if kind == "team_preview":
+        return _write_team_preview(league, ctx["team"], ctx["row"], ctx["last_year"], ctx["new_year"], ctx["round1_date"], item_id)
+    if kind == "top8":
+        return _write_top8(league, ctx["ladder"], ctx["last_year"], ctx["round1_date"], item_id)
+    if kind == "countdown":
+        return _write_countdown(league, ctx["fixtures"], ctx["round1_date"], ctx["new_year"], item_id)
+    log.warning("Unknown preseason kind %r for %s -- skipping", kind, league)
+    return None

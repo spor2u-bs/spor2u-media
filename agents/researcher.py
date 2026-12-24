@@ -66,6 +66,11 @@ FIXTUREDOWNLOAD_BASE = "https://fixturedownload.com/feed/json"
 # crawlers are disallowed.
 NRL_CURRENT_SEASON = 2027
 
+# Squiggle's own fixtures already cover AFL's 2027 Round 1 (confirmed 25 Dec
+# 2026: kicks off 17 Mar 2027) -- same "track the upcoming season by a fixed
+# year" reasoning as NRL_CURRENT_SEASON above.
+AFL_CURRENT_SEASON = 2027
+
 # An upset is a lower-ranked team beating a team at least this many ladder
 # places above it -- a position-based definition only, deliberately not
 # involving odds/probabilities, per the no-betting-language rule.
@@ -765,6 +770,75 @@ def detect_upset(league: str) -> dict | None:
                 "score": f"{home_score}-{away_score}",
             }
     return best
+
+
+# --- Pre-season (M5): last season's ladder + the new season's Round 1 ----
+# NRL/AFL are both off-season right now, so the daily digest above never
+# fires for them -- these two helpers feed a separate pre-season posting
+# path (agents/digest.py's preseason functions) that can only honestly
+# reference what's already real: last season's final table, and the new
+# season's actual, already-published Round 1 fixture. No 2027 team news,
+# signings or form exists anywhere in our data, so none of that is used.
+
+def fetch_afl_standings_for_year(year: int) -> list[dict]:
+    def fetch():
+        return _slim_sq_standings(_sq_get({"q": "standings", "year": str(year)}))
+
+    return _cached_or(f"afl_standings_{year}", fetch) or []
+
+
+def get_last_season_ladder(league: str) -> list[dict]:
+    """The most recently COMPLETED season's final ladder. Deliberately
+    pinned to CURRENT_SEASON - 1 rather than now_sydney().year - 1, since
+    the pre-season window runs right through the calendar's own year
+    rollover into the new season's year."""
+    if league == "NRL":
+        return _compute_nrl_ladder(fetch_nrl(NRL_CURRENT_SEASON - 1).get("matches") or [])
+    if league == "AFL":
+        return fetch_afl_standings_for_year(AFL_CURRENT_SEASON - 1)
+    return []
+
+
+def get_round1_fixtures(league: str) -> list[dict]:
+    """The new season's actual, already-scheduled Round 1 matches -- real
+    fixture data (teams + kickoff), not a guessed date. Each dict:
+    {"home_team", "away_team", "date"} (a Sydney-local date)."""
+    if league == "NRL":
+        matches = fetch_nrl(NRL_CURRENT_SEASON).get("matches") or []
+        return [
+            {
+                "home_team": m["HomeTeam"], "away_team": m["AwayTeam"],
+                "date": to_sydney_date(_fd_date_to_iso(m.get("DateUtc") or "")),
+            }
+            for m in matches if m.get("RoundNumber") == 1
+        ]
+    if league == "AFL":
+        def fetch():
+            return _sq_get({"q": "games", "year": str(AFL_CURRENT_SEASON)})
+
+        games = (_cached_or(f"afl_games_{AFL_CURRENT_SEASON}", fetch) or {}).get("games") or []
+        fixtures = []
+        for g in games:
+            if g.get("round") != 1:
+                continue
+            # "localtime" is Sydney-equivalent local time; "date" is the
+            # venue's own local time (confirmed different for a WA game) --
+            # localtime is what a countdown/date should be built from.
+            d = (g.get("localtime") or g.get("date") or "")[:10]
+            try:
+                date = datetime.fromisoformat(d).date() if d else None
+            except ValueError:
+                date = None
+            fixtures.append({"home_team": g.get("hteam"), "away_team": g.get("ateam"), "date": date})
+        return fixtures
+    return []
+
+
+def get_round1_date(league: str):
+    """The earliest Round 1 kickoff date, or None if Round 1 isn't in the
+    fixture data yet."""
+    dates = [f["date"] for f in get_round1_fixtures(league) if f.get("date")]
+    return min(dates) if dates else None
 
 
 # --- News (reputable sources only, not clickbait aggregators) ------------
