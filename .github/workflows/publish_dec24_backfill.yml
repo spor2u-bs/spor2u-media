@@ -26,7 +26,7 @@ jobs:
           from pathlib import Path
           from agents import publisher
 
-          with open('/tmp/dec24_queue.json') as f:
+          with open('dec24_queue_backfill.json') as f:
               d = json.load(f)
 
           for slot in ['EPL', 'NBA']:
