@@ -22,10 +22,11 @@ Data coverage is uneven across free tiers (confirmed 13 Dec 2026):
 
 from __future__ import annotations
 
+import calendar
 import csv
 import re
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urlparse
 
 import feedparser
@@ -712,6 +713,23 @@ def _strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", _HTML_TAG_RE.sub(" ", text)).strip()
 
 
+# Beyond this, a headline isn't "news" for today's post, it's a recycled
+# old one -- confirmed as a real bug live on 24 Dec 2026: on a genuine
+# no-games EPL day, BBC's RSS "latest" item was still the Dec 21 Villa-
+# Chelsea match (already covered in an earlier post), and with no recency
+# check it kept counting as fresh content, defeating the "skip when there's
+# truly nothing to report" fix in writer.write_league_digest.
+NEWS_MAX_AGE_HOURS = 36
+
+
+def _is_recent(entry, max_age_hours: int = NEWS_MAX_AGE_HOURS) -> bool:
+    published = entry.get("published_parsed")
+    if not published:
+        return True  # no date info to judge by -- don't drop it on that basis alone
+    published_dt = datetime.fromtimestamp(calendar.timegm(published), tz=timezone.utc)
+    return datetime.now(timezone.utc) - published_dt <= timedelta(hours=max_age_hours)
+
+
 def _fetch_feed_items(url: str) -> list[dict]:
     try:
         feed = feedparser.parse(url, request_headers={"User-Agent": NEWS_USER_AGENT})
@@ -725,6 +743,7 @@ def _fetch_feed_items(url: str) -> list[dict]:
             "link": e.get("link", ""),
         }
         for e in feed.entries
+        if _is_recent(e)
     ]
 
 
@@ -737,6 +756,8 @@ def _fallback_google_news(league: str, max_items: int) -> list[dict]:
         return []
     items = []
     for e in feed.entries:
+        if not _is_recent(e):
+            continue
         source_href = (e.get("source") or {}).get("href", "")
         domain = urlparse(source_href).netloc.replace("www.", "")
         if not any(domain == d or domain.endswith("." + d) for d in REPUTABLE_DOMAINS):
