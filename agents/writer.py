@@ -197,8 +197,17 @@ def write_league_digest(
     win_streaks: list[dict] | None = None,
     redo_note: str = "",
 ) -> dict | None:
-    if not scoreboard and not leaders and not news and not extra:
-        log.warning("Nothing to report for %s -- skipping", league)
+    # Deliberately excludes `leaders`: EPL's is season-long top scorers, so
+    # it's essentially never empty once the season has started, even on a
+    # day with zero matches -- it stayed non-empty on 24 Dec 2026 (confirmed
+    # live: zero EPL matches that day) and let this check wrongly treat an
+    # ordinary no-games day as something to generate a post about, wasting
+    # a Gemini call on a post with nothing new to actually say. `scoreboard`
+    # (today's completed games), `news`, and `extra` (ladder/upset) are all
+    # genuinely day-specific, so those are what decide whether there's
+    # anything fresh to report.
+    if not scoreboard and not news and not extra:
+        log.warning("Nothing to report for %s today -- skipping", league)
         return None
 
     source_data = {"scoreboard": scoreboard, "leaders": leaders, "news": news, "extra": extra}

@@ -100,15 +100,26 @@ def run(until: str = "approve") -> None:
     print("Sent. Run `python -m agents.approver --read` (or wait for tick.yml) to pick up button taps.")
 
 
-def _generate_one(league: str, date: str, last_notified: dict) -> dict | None:
+# Sentinel distinguishing "genuinely nothing to report today" (e.g. a
+# no-games day -- stop checking until tomorrow) from an actual failure
+# (None -- retry after GENERATION_RETRY_COOLDOWN). Before this, a no-games
+# day was indistinguishable from a failure, so it was retried every tick
+# forever, uselessly re-fetching scoreboard/leaders/news each time even
+# after writer.write_league_digest's own nothing-to-report check correctly
+# stopped it from wasting an actual Gemini call.
+SKIP_NO_CONTENT = object()
+
+
+def _generate_one(league: str, date: str, last_notified: dict):
     """Generate, render, and send a single league's post. Returns the post
-    on success, None on failure (logged + Telegram-notified, subject to
-    NOTIFY_COOLDOWN). Isolating this per league means one failure (e.g. a
-    Gemini outage) can't abort the whole tick and block approvals/
-    publishing for every other league until the next scheduled window,
-    hours later -- confirmed as the exact cause of a missed NBA post on
-    22 Dec 2026, where a single Gemini 503 while generating NBA crashed
-    run_tick() before approver.read_updates(), process_redos(), or
+    dict on success, SKIP_NO_CONTENT if there's genuinely nothing to report
+    today, or None on an actual failure (logged + Telegram-notified,
+    subject to NOTIFY_COOLDOWN). Isolating this per league means one
+    failure (e.g. a Gemini outage) can't abort the whole tick and block
+    approvals/publishing for every other league until the next scheduled
+    window, hours later -- confirmed as the exact cause of a missed NBA
+    post on 22 Dec 2026, where a single Gemini 503 while generating NBA
+    crashed run_tick() before approver.read_updates(), process_redos(), or
     publisher.run() ever got a chance to execute, and the date rolled over
     before the next successful tick."""
     try:
@@ -119,7 +130,8 @@ def _generate_one(league: str, date: str, last_notified: dict) -> dict | None:
         return None
     post = posts.get(league)
     if not post:
-        return None
+        log.info("Nothing to report for %s today -- won't check again until tomorrow", league)
+        return SKIP_NO_CONTENT
     try:
         _design({league: post}, date)
         approver.send_all_for_approval({league: post})
@@ -186,9 +198,13 @@ def _run_tick_body() -> None:
         for league in ready:
             _mark(last_attempt, league)
             post = _generate_one(league, date, last_notified)
-            if post:
+            if post is SKIP_NO_CONTENT:
+                generated.add(league)  # nothing to report today; stop re-checking
+            elif post:
                 posts[league] = post
                 generated.add(league)
+            # else: a real failure -- left out of `generated` so it's
+            # retried after GENERATION_RETRY_COOLDOWN, not forever skipped
         queue_data["generated"] = sorted(generated)
     elif due:
         log.info("Leagues due but within retry cooldown, skipping this tick: %s", due)
