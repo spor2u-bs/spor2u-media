@@ -39,14 +39,20 @@ def load_live_comps() -> dict:
     return load_json(LIVE_COMPS_PATH, DEFAULT_LIVE_COMPS)
 
 
-def build_utm_link(item_id: str, medium: str = "bio") -> str:
-    return f"https://spor2u.app/?utm_source=instagram&utm_medium={medium}&utm_campaign={item_id}"
+def build_utm_link(item_id: str, medium: str = "bio", screen: str = "") -> str:
+    fragment = f"#/{screen}" if screen else ""
+    return f"https://spor2u.app/?utm_source=instagram&utm_medium={medium}&utm_campaign={item_id}{fragment}"
 
 
 def _cta_button_text(league: str, live_comps: dict, has_real_pick: bool) -> str:
     """Sport-specific, per Blake's request -- the CTA always names the
     league the post is actually about, not a generic "Spor2u" plug."""
     if not live_comps.get(league, False):
+        if league == "EPL":
+            # The app has a real EPL "remind me when it opens" opt-in
+            # (js/eplSoon.js) -- point there instead of a bare "coming
+            # soon" claim with nothing for the reader to actually do.
+            return "Get notified when EPL opens on Spor2u"
         return f"{league} coming soon to Spor2u"
     if has_real_pick:
         return f"Predict {league} → link in bio"
@@ -240,7 +246,9 @@ def render_item(post: dict, date: str, page, live_comps: dict) -> dict:
         media_urls["video"] = f"{MEDIA_BASE_URL}/{date}/{item_id}/reel.mp4"
         media_urls["cover"] = f"{MEDIA_BASE_URL}/{date}/{item_id}/{cover_path.name}"
 
-    media_urls["bio_link_url"] = build_utm_link(item_id)
+    league = post.get("league")
+    screen = "epl-soon" if league == "EPL" and not live_comps.get("EPL", False) else ""
+    media_urls["bio_link_url"] = build_utm_link(item_id, screen=screen)
     log.info("Rendered %s (%s) -> %s", item_id, post["format"], out_dir)
     return media_urls
 

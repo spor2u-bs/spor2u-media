@@ -1,6 +1,6 @@
 {
   "NBA": true,
-  "NRL": false,
-  "AFL": false,
+  "NRL": true,
+  "AFL": true,
   "EPL": false
 }
