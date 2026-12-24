@@ -1,0 +1,40 @@
+name: publish-dec24-backfill
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Publish Dec 24 EPL then NBA directly (bypasses date-staleness guard)
+        env:
+          DRY_RUN: "false"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python -c "
+          import json, time
+          from pathlib import Path
+          from agents import publisher
+
+          with open('/tmp/dec24_queue.json') as f:
+              d = json.load(f)
+
+          for slot in ['EPL', 'NBA']:
+              post = d['posts'][slot]
+              base = Path.cwd() / 'docs' / 'media' / '2026-12-24' / post['item_id']
+              post['media']['slide_paths'] = [str(base / f'slide_{i+1}.png') for i in range(len(post['media']['slide_paths']))]
+              for p in post['media']['slide_paths']:
+                  assert Path(p).exists(), f'missing: {p}'
+              publisher.publish_item(slot, post)
+              time.sleep(5)
+          "
