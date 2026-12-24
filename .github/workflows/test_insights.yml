@@ -1,0 +1,24 @@
+name: test-insights
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Instagram Insights API against a real published post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          echo "=== Media insights (carousel, 2026-12-21-epl) ==="
+          curl -sS "https://graph.facebook.com/v27.0/17886543984630944/insights?metric=reach,saved,likes,comments,shares,total_interactions&access_token=${IG_ACCESS_TOKEN}"
+          echo
+          echo "=== Media insights with impressions (older metric, may be deprecated) ==="
+          curl -sS "https://graph.facebook.com/v27.0/17886543984630944/insights?metric=impressions&access_token=${IG_ACCESS_TOKEN}"
+          echo
+          echo "=== Media object fields (media_type/media_product_type) ==="
+          curl -sS "https://graph.facebook.com/v27.0/17886543984630944?fields=media_type,media_product_type,timestamp&access_token=${IG_ACCESS_TOKEN}"
+          echo
+          echo "=== Account-level follower count ==="
+          curl -sS "https://graph.facebook.com/v27.0/${IG_USER_ID}?fields=followers_count,username&access_token=${IG_ACCESS_TOKEN}"
+          echo
