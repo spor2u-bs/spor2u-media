@@ -179,6 +179,30 @@ log instead of posting to Instagram -- useful for local testing. The GitHub
 Actions repo variable `DRY_RUN` is `false`, so scheduled `tick.yml` runs
 publish approved posts for real.
 
+## Analytics (M7 / Phase G)
+
+`.github/workflows/nightly.yml` runs `python -m agents.analyst --nightly`
+once a day (23:00 Sydney): refreshes `data/metrics.csv` (per-post reach/
+saves/shares/comments/likes/views, one row per post per night for posts
+from the last 14 days) and `data/followers.csv` (daily follower count),
+then on Mondays sends a Telegram report of the week's best/worst post plus
+three data-derived suggestions (`agents.analyst.build_weekly_report`).
+
+**Blocked as of 25 Dec 2026:** both a media-level and an account-level
+Insights call return `(#10) Application does not have permission for this
+action` from the Graph API, while ordinary publish/media-field calls on
+the same token work fine -- this is a missing `instagram_manage_insights`
+permission on the Meta app, not a bug in this code. Every insights call is
+wrapped to log + skip rather than crash, so the nightly job runs harmlessly
+(0 rows written) and the Monday report says plainly that insights aren't
+available yet, instead of sending empty or fake numbers. **To fix:** in the
+Meta app's dashboard, add `instagram_manage_insights` to the app's
+Permissions and Features (and re-request/regenerate `IG_ACCESS_TOKEN` if
+it was issued before that permission was added) -- the same process
+originally used for `instagram_content_publish`. Nothing else needs to
+change in this repo once that's granted; the next nightly run will start
+populating both CSVs.
+
 ## Changing things
 
 - **League tag colours:** `templates/brand.css` (`--league-nba`, `--league-nrl`, etc.)

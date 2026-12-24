@@ -175,6 +175,7 @@ def publish_item(slot: str, post: dict) -> None:
         "item_id": item_id,
         "topic": post.get("headline", ""),
         "league": post.get("league", ""),
+        "format": post.get("format", "carousel"),
         "ig_media_id": media_id,
         "posted_at": now_sydney().isoformat(),
     })

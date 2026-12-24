@@ -1,0 +1,52 @@
+name: nightly
+
+on:
+  schedule:
+    # 12:00 UTC = 23:00 Sydney (AEDT) -- after each day's posts are done,
+    # well before the next day's EPL post at 09:00.
+    - cron: "0 12 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spor2u-state
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # M7/Phase G: refreshes data/metrics.csv (per-post insights) and
+      # data/followers.csv (daily follower count) for every post from the
+      # last 14 days, then on Mondays sends a Telegram report of the best/
+      # worst post and three data-derived suggestions. See agents/analyst.py
+      # -- every insights call is wrapped to skip+log rather than crash
+      # while the instagram_manage_insights permission is still missing.
+      - name: Collect nightly metrics (+ weekly report on Mondays)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python -m agents.analyst --nightly
+
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "spor2u-media bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/metrics.csv data/followers.csv
+          git diff --staged --quiet || git commit -m "nightly: refresh metrics/followers [skip ci]"
+          git push
