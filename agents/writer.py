@@ -470,3 +470,126 @@ def write_preseason_post(league: str, kind: str, item_id: str, **ctx) -> dict | 
         return _write_countdown(league, ctx["fixtures"], ctx["round1_date"], ctx["new_year"], item_id)
     log.warning("Unknown preseason kind %r for %s -- skipping", kind, league)
     return None
+
+
+# --- Reel format (M6) -------------------------------------------------------
+# Uses the existing render_reel_frames/stitch_reel (agents/designer.py) --
+# this just supplies the one thing those don't: a `beats` list of short
+# strings, each becoming one frame, the last one becoming the CTA frame.
+# Both reel types below reuse real data/copy already built elsewhere (the
+# same day's digest post, or the pre-season countdown's real fixture data)
+# rather than fetching or writing anything new -- no extra Gemini call, and
+# the facts stay identical to whatever the carousel version already said.
+
+REEL_MAX_GAMES_PER_BEAT = 3
+
+
+def _reel_scores_text(league: str, scoreboard: list[dict], max_games: int = REEL_MAX_GAMES_PER_BEAT) -> str:
+    def fmt(g: dict) -> str:
+        if league == "NBA":
+            return f"{g['visitor_team']} {g['visitor_team_score']}-{g['home_team_score']} {g['home_team']}"
+        return f"{g['home_team']} {g['home_score']}-{g['away_score']} {g['away_team']}"
+
+    lines = [fmt(g) for g in scoreboard[:max_games]]
+    text = " | ".join(lines)
+    extra_n = len(scoreboard) - max_games
+    if extra_n > 0:
+        text += f" (+{extra_n} more)"
+    return text
+
+
+def write_overnight_reel(digest_post: dict, item_id: str) -> dict:
+    """"Overnight in 60" (M6): a short recap reel built from the SAME
+    already-generated, already-fact-checked digest post -- not a fresh
+    fetch or a new Gemini call. `digest_post` is write_league_digest's own
+    return value for that day."""
+    league = digest_post["league"]
+    source = digest_post.get("source", {})
+    scoreboard, news, extra = source.get("scoreboard") or [], source.get("news") or [], source.get("extra")
+
+    beats = [f"{league}: overnight in 60"]
+
+    if scoreboard:
+        beats.append(_reel_scores_text(league, scoreboard))
+    elif extra and extra.get("type") == "upset":
+        beats.append(f"UPSET: {extra['winner']} ({extra['winner_rank']}) over {extra['loser']} ({extra['loser_rank']}), {extra['score']}")
+    elif extra and extra.get("type") == "ladder":
+        top3 = extra["ladder"][:3]
+        beats.append("Ladder check: " + ", ".join(f"{r['rank']}. {r['team']}" for r in top3))
+
+    if news:
+        beats.append(news[0].get("title", "")[:90])
+
+    beats.append("Full breakdown in today's carousel post")
+
+    cta_slide = digest_post["slides"][-1]  # the digest's own, already-checked payoff/CTA slide
+    beats.append(cta_slide.get("title") or "What stood out to you?")
+
+    return {
+        "beats": beats,
+        "story_poll": {"question": cta_slide.get("body", "")},
+        "cover_text": f"{league}: overnight in 60",
+        "alt_text": f"{league} overnight recap.",
+        "caption": digest_post.get("caption", ""),
+        "format": "reel",
+        "item_id": item_id,
+        "headline": f"{league} overnight in 60",
+        "league": league,
+        "has_real_pick": digest_post.get("has_real_pick", True),
+        "content_type": "overnight_reel",
+        "source": {"league": league, "digest_item_id": digest_post.get("item_id")},
+    }
+
+
+REEL_FIXTURES_PER_BEAT = 3
+
+
+def write_countdown_reel(league: str, fixtures: list[dict], round1_date, new_year: int, item_id: str) -> dict | None:
+    """Pre-season countdown (M5 data) as a reel instead of a carousel --
+    same real Round 1 fixture list, chunked a few matches per beat (a
+    5-fixture-per-line frame was confirmed too dense to read at ~2.2s/beat;
+    3 reads comfortably) so a typically-9-fixture round stays legible."""
+    if not round1_date:
+        return None
+    days = (round1_date - now_sydney().date()).days
+    if days < 0:
+        return None
+
+    def fmt_group(group: list[dict]) -> str:
+        return " | ".join(f"{f['home_team']} v {f['away_team']}" for f in group)
+
+    groups = [fixtures[i:i + REEL_FIXTURES_PER_BEAT] for i in range(0, len(fixtures), REEL_FIXTURES_PER_BEAT)]
+
+    beats = [f"{days} days to go", f"{league} {new_year} kicks off {_short_date(round1_date)}"]
+    for i, group in enumerate(groups):
+        prefix = "Round 1: " if i == 0 else ""
+        beats.append(prefix + fmt_group(group))
+    beats.append("Lock in your top 8 before kickoff")
+
+    fixtures_text = ", ".join(f"{f['home_team']} v {f['away_team']}" for f in fixtures)
+    caption = (
+        f"{days} days until {league} {new_year} kicks off. Round 1: {fixtures_text}. "
+        f"Get your predictions in on Spor2u before the season starts.\n\n"
+        f"{_preseason_hashtags(league)}"
+    )
+
+    return {
+        "beats": beats,
+        "story_poll": {"question": "Get your picks in."},
+        "cover_text": f"{days} days to go",
+        "alt_text": f"Countdown to {league} {new_year}'s Round 1.",
+        "caption": caption,
+        "format": "reel",
+        "item_id": item_id,
+        "headline": f"{league} pre-season: countdown reel",
+        "league": league,
+        "has_real_pick": True,
+        "content_type": "countdown_reel",
+        "source": {
+            "league": league, "new_year": new_year, "round1_date": str(round1_date),
+            "round1_fixtures": [
+                {"home_team": f["home_team"], "away_team": f["away_team"], "date": str(f["date"]) if f.get("date") else None}
+                for f in fixtures
+            ],
+        },
+    }
