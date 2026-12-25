@@ -2,6 +2,8 @@
   "date": "2026-12-26",
   "generated": [],
   "last_attempt": {},
-  "last_notified": {},
+  "last_notified": {
+    "approval_processing": "2026-12-26T02:31:26.448145+11:00"
+  },
   "posts": {}
 }
