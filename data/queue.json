@@ -3,12 +3,14 @@
   "generated": [
     "AFL_preseason",
     "EPL",
-    "NBA"
+    "NBA",
+    "NRL_preseason"
   ],
   "last_attempt": {
     "AFL_preseason": "2026-12-25T21:01:31.953470+11:00",
     "EPL": "2026-12-25T09:01:40.821428+11:00",
-    "NBA": "2026-12-25T19:01:25.499359+11:00"
+    "NBA": "2026-12-25T19:01:25.499359+11:00",
+    "NRL_preseason": "2026-12-25T21:31:29.040015+11:00"
   },
   "last_notified": {
     "approval_processing": "2026-12-25T02:16:21.386696+11:00"
@@ -1420,6 +1422,97 @@
         ]
       },
       "status": "approved"
+    },
+    "NRL_preseason": {
+      "alt_text": "Panthers's 2026 NRL season, and a 2027 prediction prompt.",
+      "caption": "Panthers wrapped up 2026 in 1st spot on the NRL ladder -- 19-7 (38 pts, +335 differential). Round 1 is 65 days away (28 Feb). Where do you have Panthers finishing in 2027? Lock in your top 8 picks on Spor2u before the season starts.\n\n#nrl #spor2u_",
+      "content_type": "preseason_team_preview",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NRL pre-season: Panthers",
+      "item_id": "2026-12-25-nrl-preseason-team_preview",
+      "league": "NRL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-25-nrl-preseason-team_preview",
+        "control_message_id": 241,
+        "message_ids": [
+          238,
+          239,
+          240,
+          241
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-25/2026-12-25-nrl-preseason-team_preview/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-25/2026-12-25-nrl-preseason-team_preview/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-25/2026-12-25-nrl-preseason-team_preview/slide_3.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-25/2026-12-25-nrl-preseason-team_preview/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-25/2026-12-25-nrl-preseason-team_preview/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-25/2026-12-25-nrl-preseason-team_preview/slide_3.png"
+        ]
+      },
+      "post_time": "21:30",
+      "slides": [
+        {
+          "body": "Finished 1st in 2026 -- 19-7 (38 pts).",
+          "kind": "stat",
+          "stat": "+335",
+          "title": "Panthers"
+        },
+        {
+          "kind": "list",
+          "league": "NRL",
+          "rows": [
+            {
+              "label": "Played",
+              "value": "26"
+            },
+            {
+              "label": "Won",
+              "value": "19"
+            },
+            {
+              "label": "Lost",
+              "value": "7"
+            },
+            {
+              "label": "Drawn",
+              "value": "0"
+            },
+            {
+              "label": "Points",
+              "value": "38"
+            }
+          ],
+          "title": "Panthers -- 2026 season"
+        },
+        {
+          "body": "Lock in your top 8 before Round 1 (28 Feb).",
+          "title": "Where do you have them in 2027?"
+        }
+      ],
+      "slot": "NRL_preseason",
+      "source": {
+        "last_season_row": {
+          "against": 381,
+          "differential": 335,
+          "drawn": 0,
+          "for": 716,
+          "lost": 7,
+          "played": 26,
+          "points": 38,
+          "rank": 1,
+          "team": "Panthers",
+          "won": 19
+        },
+        "last_year": 2026,
+        "league": "NRL",
+        "new_year": 2027,
+        "round1_date": "2027-02-28",
+        "team": "Panthers"
+      },
+      "status": "sent_for_approval"
     }
   }
 }
