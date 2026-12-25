@@ -278,3 +278,11 @@ def cleanup_old_media(posted_ids: set, max_age_days: int = 7, hard_cap_days: int
                 item_dir.rmdir()
         if not any(date_dir.iterdir()):
             date_dir.rmdir()
+
+
+if __name__ == "__main__":
+    # M9 housekeeping: this function existed but was never wired up to run
+    # anywhere (confirmed 25 Dec 2026 -- docs/media/ had no cleanup at all).
+    # Called nightly from nightly.yml, after that night's publishing is done.
+    posted_ids = {p["item_id"] for p in load_json(DATA_DIR / "posted.json", [])}
+    cleanup_old_media(posted_ids)

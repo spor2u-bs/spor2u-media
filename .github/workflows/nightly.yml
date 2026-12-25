@@ -42,11 +42,18 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python -m agents.analyst --nightly
 
+      # M9 housekeeping: deletes docs/media/<date>/<item_id> once it's 7+
+      # days old AND posted (or 30+ days old regardless) -- this existed as
+      # agents/designer.cleanup_old_media but was never called anywhere
+      # until now, so docs/media/ had been growing unbounded.
+      - name: Clean up old media
+        run: python -m agents.designer
+
       - name: Commit state
         if: always()
         run: |
           git config user.name "spor2u-media bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/metrics.csv data/followers.csv
-          git diff --staged --quiet || git commit -m "nightly: refresh metrics/followers [skip ci]"
+          git add data/metrics.csv data/followers.csv docs/media/
+          git diff --staged --quiet || git commit -m "nightly: refresh metrics/followers, clean up old media [skip ci]"
           git push

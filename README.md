@@ -17,6 +17,17 @@ around that date for the exact Meta App Dashboard steps, since the UI moves
 around). `DRY_RUN` is now `false` (repo variable) -- every approved post
 publishes for real.
 
+**Does `IG_ACCESS_TOKEN` expire?** Confirmed against Meta's own docs (25 Dec
+2026, developers.facebook.com/documentation/facebook-login/facebook-login-for-business):
+no. Unified Login issues a Business Integration System User access token,
+which "defaults to never expire for the common offline server-to-server
+communication" -- this setup never passed the optional
+`set_token_expires_in_60_days` parameter, so it's on the never-expiring
+path. It can still stop working if the Instagram/Facebook account owner
+revokes the app's access under Business Manager > Settings > Business
+Settings > Integrations > Connected apps, or if the underlying account's
+permissions change -- but there's no timer to renew.
+
 That first real publish also surfaced two bugs, both fixed:
 - GitHub Pages' default Jekyll processing was silently dropping the entire
   `docs/media/` directory (added `docs/.nojekyll`, but see next point --
