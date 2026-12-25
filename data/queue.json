@@ -1,10 +1,12 @@
 {
   "date": "2026-12-25",
   "generated": [
+    "AFL_preseason",
     "EPL",
     "NBA"
   ],
   "last_attempt": {
+    "AFL_preseason": "2026-12-25T21:01:31.953470+11:00",
     "EPL": "2026-12-25T09:01:40.821428+11:00",
     "NBA": "2026-12-25T19:01:25.499359+11:00"
   },
@@ -12,6 +14,95 @@
     "approval_processing": "2026-12-25T02:16:21.386696+11:00"
   },
   "posts": {
+    "AFL_preseason": {
+      "alt_text": "Fremantle's 2026 AFL season, and a 2027 prediction prompt.",
+      "caption": "Fremantle wrapped up 2026 in 1st spot on the AFL ladder -- 19-4 (76 pts). Round 1 is 82 days away (17 Mar). Where do you have Fremantle finishing in 2027? Lock in your top 8 picks on Spor2u before the season starts.\n\n#afl #spor2u_",
+      "content_type": "preseason_team_preview",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "AFL pre-season: Fremantle",
+      "item_id": "2026-12-25-afl-preseason-team_preview",
+      "league": "AFL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-25-afl-preseason-team_preview",
+        "control_message_id": 236,
+        "message_ids": [
+          233,
+          234,
+          235,
+          236
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-25/2026-12-25-afl-preseason-team_preview/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-25/2026-12-25-afl-preseason-team_preview/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-25/2026-12-25-afl-preseason-team_preview/slide_3.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-25/2026-12-25-afl-preseason-team_preview/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-25/2026-12-25-afl-preseason-team_preview/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-25/2026-12-25-afl-preseason-team_preview/slide_3.png"
+        ]
+      },
+      "post_time": "21:00",
+      "slides": [
+        {
+          "body": "Finished 1st in 2026 -- 19-4 (76 pts).",
+          "kind": "stat",
+          "stat": "19-4",
+          "title": "Fremantle"
+        },
+        {
+          "kind": "list",
+          "league": "AFL",
+          "rows": [
+            {
+              "label": "Played",
+              "value": "23"
+            },
+            {
+              "label": "Won",
+              "value": "19"
+            },
+            {
+              "label": "Lost",
+              "value": "4"
+            },
+            {
+              "label": "Drawn",
+              "value": "0"
+            },
+            {
+              "label": "Points",
+              "value": "76"
+            }
+          ],
+          "title": "Fremantle -- 2026 season"
+        },
+        {
+          "body": "Lock in your top 8 before Round 1 (17 Mar).",
+          "title": "Where do you have them in 2027?"
+        }
+      ],
+      "slot": "AFL_preseason",
+      "source": {
+        "last_season_row": {
+          "drawn": 0,
+          "lost": 4,
+          "percentage": 137.214885954382,
+          "played": 23,
+          "points": 76,
+          "rank": 1,
+          "team": "Fremantle",
+          "won": 19
+        },
+        "last_year": 2026,
+        "league": "AFL",
+        "new_year": 2027,
+        "round1_date": "2027-03-17",
+        "team": "Fremantle"
+      },
+      "status": "sent_for_approval"
+    },
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
       "caption": "Anthony Barry stays with England as Ipswich Town managerial talks collapse.\n\nAnthony Barry will remain as England assistant manager after negotiations to take over as Ipswich Town head coach concluded without a deal. In front-office developments, Real Betis sporting director Manu Fajardo is poised to take up Liverpool’s technical director role following the January transfer window. On the pitch, Erling Haaland continues to lead the Premier League scoring charts with 15 goals in 16 appearances, while Aston Villa are backed by Johan Manzambi's league-leading seven assists.\n\nHow do you see the Premier League table shifting after this weekend's fixtures? ⚽\n\nFollow along on Spor2u.\n\n#PremierLeague #IpswichTown #AstonVilla #spor2u_",
