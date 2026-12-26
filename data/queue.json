@@ -1,11 +1,12 @@
 {
   "date": "2026-12-26",
   "generated": [
-    "EPL"
+    "EPL",
+    "NBA"
   ],
   "last_attempt": {
     "EPL": "2026-12-26T10:16:11.410077+11:00",
-    "NBA": "2026-12-26T19:01:40.013983+11:00"
+    "NBA": "2026-12-26T19:31:40.234947+11:00"
   },
   "last_notified": {
     "approval_processing": "2026-12-26T02:31:26.448145+11:00",
@@ -1330,6 +1331,654 @@
         ]
       },
       "status": "approved"
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Victor Wembanyama drops 41 as the Spurs edge the Knicks.\n\nVictor Wembanyama put on a masterclass at Madison Square Garden, compiling 41 points, 13 rebounds, and two blocks to steer San Antonio to a 93-91 victory over New York. Boston delivered an emphatic statement by blowing out Miami 131-85 behind Jayson Tatum's 30 points, nine assists, and four steals. Out west, Nikola Jokic dished 14 assists alongside 14 rebounds to propel Denver past Golden State 116-108.\n\nWhich performance impressed you most today?\n\nFollow along on Spor2u.\n\n#NBA #Spurs #Celtics #Nuggets #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-26-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-26-nba",
+        "control_message_id": 264,
+        "message_ids": [
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-26/2026-12-26-nba/slide_11.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-26/2026-12-26-nba/slide_11.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "The San Antonio centre added 13 rebounds, while Boston recorded a dominant 131-85 victory over Miami.",
+          "kind": "stat",
+          "title": "Wembanyama Scores 41 as Spurs Edge Knicks 93-91"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "San Antonio Spurs @ New York Knicks",
+              "value": "93-91"
+            },
+            {
+              "label": "Miami Heat @ Boston Celtics",
+              "value": "85-131"
+            },
+            {
+              "label": "Philadelphia 76ers @ Los Angeles Lakers",
+              "value": "126-104"
+            },
+            {
+              "label": "Oklahoma City Thunder @ Minnesota Timberwolves",
+              "value": "114-107"
+            },
+            {
+              "label": "Denver Nuggets @ Golden State Warriors",
+              "value": "116-108"
+            }
+          ],
+          "title": "NBA Results",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 1,
+              "value": "41"
+            },
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 2,
+              "value": "38"
+            },
+            {
+              "label": "Jalen Brunson (NY)",
+              "rank": 3,
+              "value": "32"
+            },
+            {
+              "label": "Jared McCain (OKC)",
+              "rank": 4,
+              "value": "31"
+            },
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 5,
+              "value": "30"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 1,
+              "value": "15"
+            },
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 2,
+              "value": "14"
+            },
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 3,
+              "value": "13"
+            },
+            {
+              "label": "Rudy Gobert (MIN)",
+              "rank": 4,
+              "value": "13"
+            },
+            {
+              "label": "LeBron James (PHI)",
+              "rank": 5,
+              "value": "12"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 1,
+              "value": "14"
+            },
+            {
+              "label": "Dylan Harper (SA)",
+              "rank": 2,
+              "value": "9"
+            },
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 3,
+              "value": "9"
+            },
+            {
+              "label": "Yaxel Lendeborg (GS)",
+              "rank": 4,
+              "value": "8"
+            },
+            {
+              "label": "Stephon Castle (SA)",
+              "rank": 5,
+              "value": "7"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 1,
+              "value": "4"
+            },
+            {
+              "label": "Kris Dunn (DEN)",
+              "rank": 2,
+              "value": "4"
+            },
+            {
+              "label": "Jose Alvarado (NY)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Adem Bona (PHI)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 1,
+              "value": "4"
+            },
+            {
+              "label": "Neemias Queta (BOS)",
+              "rank": 2,
+              "value": "3"
+            },
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Mikal Bridges (NY)",
+              "rank": 4,
+              "value": "2"
+            },
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 5,
+              "value": "2"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Austin Reaves (LAL)",
+              "rank": 1,
+              "value": "6"
+            },
+            {
+              "label": "Rudy Gobert (MIN)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Stephen Curry (GS)",
+              "rank": 3,
+              "value": "6"
+            },
+            {
+              "label": "Stephon Castle (SA)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 1,
+              "value": "5"
+            },
+            {
+              "label": "Jared McCain (OKC)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Jamal Murray (DEN)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "Donte DiVincenzo (MIN)",
+              "rank": 4,
+              "value": "4"
+            },
+            {
+              "label": "Stephen Curry (GS)",
+              "rank": 5,
+              "value": "4"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W12"
+            },
+            {
+              "label": "San Antonio Spurs",
+              "rank": 2,
+              "value": "W4"
+            },
+            {
+              "label": "Dallas Mavericks",
+              "rank": 3,
+              "value": "W3"
+            },
+            {
+              "label": "Cleveland Cavaliers",
+              "rank": 4,
+              "value": "W3"
+            },
+            {
+              "label": "Denver Nuggets",
+              "rank": 5,
+              "value": "W3"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "Share your predictions on how today's winners will fare across the upcoming round.",
+          "title": "Which contending team made the biggest statement?"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": null,
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 41
+              },
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 38
+              },
+              {
+                "player": "Jalen Brunson",
+                "team": "NY",
+                "value": 32
+              },
+              {
+                "player": "Jared McCain",
+                "team": "OKC",
+                "value": 31
+              },
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 30
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 15
+              },
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 14
+              },
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 13
+              },
+              {
+                "player": "Rudy Gobert",
+                "team": "MIN",
+                "value": 13
+              },
+              {
+                "player": "LeBron James",
+                "team": "PHI",
+                "value": 12
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 14
+              },
+              {
+                "player": "Dylan Harper",
+                "team": "SA",
+                "value": 9
+              },
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 9
+              },
+              {
+                "player": "Yaxel Lendeborg",
+                "team": "GS",
+                "value": 8
+              },
+              {
+                "player": "Stephon Castle",
+                "team": "SA",
+                "value": 7
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 4
+              },
+              {
+                "player": "Kris Dunn",
+                "team": "DEN",
+                "value": 4
+              },
+              {
+                "player": "Jose Alvarado",
+                "team": "NY",
+                "value": 3
+              },
+              {
+                "player": "Adem Bona",
+                "team": "PHI",
+                "value": 3
+              },
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 3
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 4
+              },
+              {
+                "player": "Neemias Queta",
+                "team": "BOS",
+                "value": 3
+              },
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 3
+              },
+              {
+                "player": "Mikal Bridges",
+                "team": "NY",
+                "value": 2
+              },
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 2
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Austin Reaves",
+                "team": "LAL",
+                "value": 6
+              },
+              {
+                "player": "Rudy Gobert",
+                "team": "MIN",
+                "value": 6
+              },
+              {
+                "player": "Stephen Curry",
+                "team": "GS",
+                "value": 6
+              },
+              {
+                "player": "Stephon Castle",
+                "team": "SA",
+                "value": 5
+              },
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 5
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 5
+              },
+              {
+                "player": "Jared McCain",
+                "team": "OKC",
+                "value": 5
+              },
+              {
+                "player": "Jamal Murray",
+                "team": "DEN",
+                "value": 5
+              },
+              {
+                "player": "Donte DiVincenzo",
+                "team": "MIN",
+                "value": 4
+              },
+              {
+                "player": "Stephen Curry",
+                "team": "GS",
+                "value": 4
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [],
+        "scoreboard": [
+          {
+            "date_sydney": "4:00 AM AEDT, Sat 26 Dec",
+            "home_team": "New York Knicks",
+            "home_team_score": 91,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "San Antonio Spurs",
+            "visitor_team_score": 93
+          },
+          {
+            "date_sydney": "6:30 AM AEDT, Sat 26 Dec",
+            "home_team": "Boston Celtics",
+            "home_team_score": 131,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Miami Heat",
+            "visitor_team_score": 85
+          },
+          {
+            "date_sydney": "9:00 AM AEDT, Sat 26 Dec",
+            "home_team": "Los Angeles Lakers",
+            "home_team_score": 104,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Philadelphia 76ers",
+            "visitor_team_score": 126
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Sat 26 Dec",
+            "home_team": "Minnesota Timberwolves",
+            "home_team_score": 107,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Oklahoma City Thunder",
+            "visitor_team_score": 114
+          },
+          {
+            "date_sydney": "2:30 PM AEDT, Sat 26 Dec",
+            "home_team": "Golden State Warriors",
+            "home_team_score": 108,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Denver Nuggets",
+            "visitor_team_score": 116
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 12,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 4,
+            "team": "San Antonio Spurs"
+          },
+          {
+            "length": 3,
+            "team": "Dallas Mavericks"
+          },
+          {
+            "length": 3,
+            "team": "Cleveland Cavaliers"
+          },
+          {
+            "length": 3,
+            "team": "Denver Nuggets"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
     }
   }
 }
