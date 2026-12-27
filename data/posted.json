@@ -70,5 +70,37 @@
     "league": "EPL",
     "posted_at": "2026-12-26T10:32:02.852518+11:00",
     "topic": "EPL daily digest"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "18504897748105874",
+    "item_id": "2026-12-25-nrl-preseason-team_preview",
+    "league": "NRL",
+    "posted_at": "2026-12-28T08:58:38.951693+11:00",
+    "topic": "NRL pre-season: Panthers"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "18043661975893351",
+    "item_id": "2026-12-26-nba",
+    "league": "NBA",
+    "posted_at": "2026-12-28T08:59:45.398960+11:00",
+    "topic": "NBA daily digest"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "17920959312506831",
+    "item_id": "2026-12-27-epl",
+    "league": "EPL",
+    "posted_at": "2026-12-28T09:00:31.201595+11:00",
+    "topic": "EPL daily digest"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "18135551002694845",
+    "item_id": "2026-12-27-nba",
+    "league": "NBA",
+    "posted_at": "2026-12-28T09:01:30.223153+11:00",
+    "topic": "NBA daily digest"
   }
 ]
