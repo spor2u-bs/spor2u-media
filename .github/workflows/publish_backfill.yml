@@ -1,0 +1,56 @@
+name: publish-backfill
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Publish missed posts directly (bypasses date-staleness guard)
+        env:
+          DRY_RUN: "false"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python -c "
+          import json, time
+          from pathlib import Path
+          from agents import publisher
+
+          with open('recovered_posts_backfill.json') as f:
+              recovered = json.load(f)
+
+          order = [
+              ('2026-12-25-nrl-preseason-team_preview', '2026-12-25', 'NRL_preseason'),
+              ('2026-12-26-nba', '2026-12-26', 'NBA'),
+              ('2026-12-27-epl', '2026-12-27', 'EPL'),
+              ('2026-12-27-nba', '2026-12-27', 'NBA'),
+          ]
+
+          for item_id, date_folder, slot in order:
+              post = recovered[item_id]
+              base = Path.cwd() / 'docs' / 'media' / date_folder / item_id
+              post['media']['slide_paths'] = [str(base / f'slide_{i+1}.png') for i in range(len(post['media']['slide_paths']))]
+              for p in post['media']['slide_paths']:
+                  assert Path(p).exists(), f'missing: {p}'
+              publisher.publish_item(slot, post)
+              time.sleep(5)
+          "
+
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "spor2u-media bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/posted.json
+          git diff --staged --quiet || git commit -m "backfill: publish 4 missed posts [skip ci]"
+          git push
