@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from datetime import date
 
 import requests
@@ -39,9 +40,32 @@ def _chat_id() -> str:
     return require_env("TELEGRAM_CHAT_ID")
 
 
+TELEGRAM_MAX_RETRIES = 2
+# A media-group upload (multiple carousel slides) from a GitHub Actions
+# runner can legitimately take a while -- 30s was observed to time out
+# sending an 8-slide carousel (27 Dec 2026: "Connection aborted... write
+# operation timed out"), silently losing that day's post with no retry and
+# no notification, since this had no retry logic at all.
+TELEGRAM_TIMEOUT = 60
+
+
 def _call(method: str, files=None, **params):
     url = f"https://api.telegram.org/bot{_token()}/{method}"
-    resp = requests.post(url, data=params, files=files, timeout=30)
+    last_error = None
+    for attempt in range(TELEGRAM_MAX_RETRIES + 1):
+        if attempt > 0 and files:
+            for f in files.values():
+                f.seek(0)
+        try:
+            resp = requests.post(url, data=params, files=files, timeout=TELEGRAM_TIMEOUT)
+        except requests.RequestException as e:
+            last_error = e
+            if attempt < TELEGRAM_MAX_RETRIES:
+                log.warning("Telegram network error on %s (attempt %d/%d): %s", method, attempt + 1, TELEGRAM_MAX_RETRIES + 1, e)
+                time.sleep(3)
+                continue
+            raise
+        break
     # requests.raise_for_status()'s HTTPError includes the full request URL,
     # which would leak the bot token into logs -- read the JSON body (which
     # Telegram returns even on 4xx, with a human-readable "description")
@@ -117,13 +141,22 @@ def send_for_approval(slot: str, post: dict) -> None:
     post["status"] = "sent_for_approval"
 
 
-def send_all_for_approval(posts: dict) -> None:
+def send_all_for_approval(posts: dict) -> list[str]:
+    """Returns the slots that failed to send. Previously a failure here was
+    logged and swallowed with no way for the caller to know -- confirmed
+    27 Dec 2026 as the exact cause of a missed EPL post: a Telegram upload
+    timeout left it stuck at status="designed" forever, silently, with
+    nothing ever reaching Telegram and no retry, since the pipeline still
+    treated generation as having succeeded."""
+    failed = []
     for slot, post in posts.items():
         try:
             send_for_approval(slot, post)
             log.info("Sent %s (%s) for approval", post["item_id"], slot)
         except Exception as e:
             log.error("Failed to send %s for approval: %s", post.get("item_id"), e)
+            failed.append(slot)
+    return failed
 
 
 def _find_post_by_item_id(posts: dict, item_id: str):

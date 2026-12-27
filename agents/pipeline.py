@@ -134,7 +134,9 @@ def _generate_one(league: str, date: str, last_notified: dict):
         return SKIP_NO_CONTENT
     try:
         _design({league: post}, date)
-        approver.send_all_for_approval({league: post})
+        failed = approver.send_all_for_approval({league: post})
+        if failed:
+            raise RuntimeError("Telegram send failed after retries")
     except Exception as e:
         log.error("Failed to design/send %s: %s", league, e)
         _notify_failure(league, e, last_notified)
@@ -158,7 +160,9 @@ def _generate_preseason_one(league: str, date: str, last_notified: dict):
         return SKIP_NO_CONTENT
     try:
         _design({slot: post}, date)
-        approver.send_all_for_approval({slot: post})
+        failed = approver.send_all_for_approval({slot: post})
+        if failed:
+            raise RuntimeError("Telegram send failed after retries")
     except Exception as e:
         log.error("Failed to design/send preseason post for %s: %s", league, e)
         _notify_failure(f"{league} pre-season", e, last_notified)
@@ -204,10 +208,37 @@ def run_tick() -> None:
         raise  # still fail the GitHub Actions run so it's visible there too
 
 
+def _warn_about_orphaned_posts(old_queue_data: dict) -> None:
+    """A post still sitting un-approved when the date rolls over is about to
+    be silently discarded below (queue.json is keyed by a single "today",
+    so yesterday's posts dict is simply replaced) -- confirmed 28 Dec 2026
+    as a real, repeated problem: three posts across three separate days sat
+    at "sent_for_approval" and just vanished with no warning, discovered
+    only days later. This can't un-expire them (the content/media is still
+    recoverable from git history if wanted), but at least surfaces it the
+    same day instead of leaving Blake to notice on his own."""
+    orphaned = [
+        (slot, post) for slot, post in old_queue_data.get("posts", {}).items()
+        if post.get("status") in ("sent_for_approval", "designed", "redo_requested")
+    ]
+    if not orphaned:
+        return
+    lines = [f"⚠️ {len(orphaned)} post(s) from {old_queue_data.get('date')} were never approved and just expired with the new day:"]
+    for slot, post in orphaned:
+        lines.append(f"- {slot}: {post.get('headline', post.get('item_id'))} ({post.get('status')})")
+    lines.append("Still recoverable from git history if you want them posted late -- just ask.")
+    try:
+        publisher._notify("\n".join(lines))
+    except Exception:
+        log.error("Could not send orphaned-post warning")
+
+
 def _run_tick_body() -> None:
     date = today_str()
     queue_data = load_json(QUEUE_PATH, None)
     if not queue_data or queue_data.get("date") != date:
+        if queue_data:
+            _warn_about_orphaned_posts(queue_data)
         queue_data = {"date": date, "posts": {}, "generated": [], "last_attempt": {}, "last_notified": {}}
 
     generated = set(queue_data.get("generated", []))
