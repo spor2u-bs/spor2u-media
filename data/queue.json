@@ -1,7 +1,1643 @@
 {
   "date": "2026-12-28",
-  "generated": [],
-  "last_attempt": {},
+  "generated": [
+    "EPL"
+  ],
+  "last_attempt": {
+    "EPL": "2026-12-28T09:16:28.025581+11:00"
+  },
   "last_notified": {},
-  "posts": {}
+  "posts": {
+    "EPL": {
+      "alt_text": "EPL daily update: results, news and stats.",
+      "caption": "Arsenal drop points at Palace as Marcus Rashford snaps goal drought. ⚽\n\nThe Gunners remain four points clear atop the Premier League on 38 points following a 1-1 draw against Crystal Palace at Selhurst Park. Meanwhile, Manchester United claimed a 2-0 victory over Nottingham Forest at Old Trafford, highlighted by Marcus Rashford ending a 756-day wait for a United goal. Forest manager Oliver Glasner took full blame for the goals conceded in the defeat. Elsewhere, Chelsea earned a 3-1 away win against Coventry City.\n\nHow do you see the top four shaping up after the next matchday?\n\nFollow along on Spor2u.\n\n#EPL #Arsenal #ManUtd #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "EPL daily digest",
+      "item_id": "2026-12-28-epl",
+      "league": "EPL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-28-epl#/epl-soon",
+        "control_message_id": 317,
+        "message_ids": [
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-epl/slide_9.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-epl/slide_9.png"
+        ]
+      },
+      "post_time": "09:00",
+      "slides": [
+        {
+          "body": "The Gunners remain four points clear atop the ladder, whilst Manchester United secured a 2-0 victory.",
+          "kind": "stat",
+          "title": "Arsenal Held 1-1 by Palace While United Beat Forest"
+        },
+        {
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Coventry City FC v Chelsea FC",
+              "value": "1-3"
+            },
+            {
+              "label": "Manchester United FC v Nottingham Forest FC",
+              "value": "2-0"
+            },
+            {
+              "label": "Crystal Palace FC v Arsenal FC",
+              "value": "1-1"
+            }
+          ],
+          "title": "EPL Results",
+          "variant": ""
+        },
+        {
+          "body": "Marcus Rashford ended a 756-day wait for a Manchester United goal during their 2-0 win over Nottingham Forest. Forest manager Oliver Glasner stated he was to blame for United's goals following the defeat at Old Trafford. Meanwhile, league leaders Arsenal were held to a 1-1 draw against Crystal Palace at Selhurst Park.",
+          "kind": "stat",
+          "title": "In the news"
+        },
+        {
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Erling Haaland (Manchester City FC)",
+              "rank": 1,
+              "value": "16 goals, 1 ast"
+            },
+            {
+              "label": "Nicolas Jackson (Aston Villa FC)",
+              "rank": 2,
+              "value": "10 goals, 1 ast"
+            },
+            {
+              "label": "Dominic Calvert-Lewin (Leeds United FC)",
+              "rank": 3,
+              "value": "9 goals, 2 ast"
+            },
+            {
+              "label": "João Pedro (Chelsea FC)",
+              "rank": 4,
+              "value": "8 goals, 3 ast"
+            },
+            {
+              "label": "Harvey Barnes (Newcastle United FC)",
+              "rank": 5,
+              "value": "8 goals, 3 ast"
+            }
+          ],
+          "title": "EPL Top Scorers",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Johan Manzambi (Aston Villa FC)",
+              "rank": 1,
+              "value": "8 ast, 3 goals"
+            },
+            {
+              "label": "Florian Wirtz (Liverpool FC)",
+              "rank": 2,
+              "value": "6 ast, 3 goals"
+            },
+            {
+              "label": "Maxim De Cuyper (Brighton & Hove Albion FC)",
+              "rank": 3,
+              "value": "6 ast, 2 goals"
+            },
+            {
+              "label": "Bruno Fernandes (Manchester United FC)",
+              "rank": 4,
+              "value": "5 ast, 7 goals"
+            },
+            {
+              "label": "Evanilson (AFC Bournemouth)",
+              "rank": 5,
+              "value": "5 ast, 6 goals"
+            }
+          ],
+          "title": "EPL Assist Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Manchester United FC",
+              "value": "2-0 vs Nottingham Forest FC"
+            }
+          ],
+          "title": "Clean Sheets",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Aston Villa FC",
+              "rank": 1,
+              "value": "W3"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "EPL",
+          "rows": [
+            {
+              "label": "Arsenal FC",
+              "rank": 1,
+              "value": "38 pts (11-5-1)"
+            },
+            {
+              "label": "Manchester City FC",
+              "rank": 2,
+              "value": "34 pts (10-4-3)"
+            },
+            {
+              "label": "Brighton & Hove Albion FC",
+              "rank": 3,
+              "value": "33 pts (10-3-4)"
+            },
+            {
+              "label": "Liverpool FC",
+              "rank": 4,
+              "value": "30 pts (8-6-3)"
+            },
+            {
+              "label": "Aston Villa FC",
+              "rank": 5,
+              "value": "28 pts (7-7-3)"
+            },
+            {
+              "label": "Leeds United FC",
+              "rank": 6,
+              "value": "27 pts (7-6-4)"
+            },
+            {
+              "label": "Brentford FC",
+              "rank": 7,
+              "value": "26 pts (6-8-3)"
+            },
+            {
+              "label": "Chelsea FC",
+              "rank": 8,
+              "value": "26 pts (8-2-7)"
+            }
+          ],
+          "title": "EPL Ladder",
+          "variant": ""
+        },
+        {
+          "body": "Predict the upcoming movements across the Premier League ladder in the comments below.",
+          "title": "How will the top four look next matchday?"
+        }
+      ],
+      "slot": "EPL",
+      "source": {
+        "assist_leaders": [
+          {
+            "assists": 8,
+            "goals": 3,
+            "played": 14,
+            "player": "Johan Manzambi",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 6,
+            "goals": 3,
+            "played": 17,
+            "player": "Florian Wirtz",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 6,
+            "goals": 2,
+            "played": 17,
+            "player": "Maxim De Cuyper",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 5,
+            "goals": 7,
+            "played": 17,
+            "player": "Bruno Fernandes",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": 5,
+            "goals": 6,
+            "played": 17,
+            "player": "Evanilson",
+            "team": "AFC Bournemouth"
+          },
+          {
+            "assists": 5,
+            "goals": 3,
+            "played": 17,
+            "player": "Pedro Neto",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 5,
+            "goals": 2,
+            "played": 17,
+            "player": "John McGinn",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 4,
+            "goals": 6,
+            "played": 17,
+            "player": "Pascal Groß",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 4,
+            "goals": 4,
+            "played": 17,
+            "player": "Cole Palmer",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 4,
+            "goals": 4,
+            "played": 17,
+            "player": "Diego Gómez",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 4,
+            "goals": 3,
+            "played": 16,
+            "player": "Morgan Gibbs-White",
+            "team": "Nottingham Forest FC"
+          },
+          {
+            "assists": 4,
+            "goals": 2,
+            "played": 17,
+            "player": "Jaidon Anthony",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 4,
+            "goals": 2,
+            "played": 17,
+            "player": "Jacob Murphy",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 3,
+            "goals": 8,
+            "played": 8,
+            "player": "João Pedro",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 3,
+            "goals": 8,
+            "played": 17,
+            "player": "Harvey Barnes",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 3,
+            "goals": 7,
+            "played": 14,
+            "player": "Oliver McBurnie",
+            "team": "Hull City AFC"
+          },
+          {
+            "assists": 3,
+            "goals": 6,
+            "played": 17,
+            "player": "Morgan Rogers",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 3,
+            "goals": 4,
+            "played": 16,
+            "player": "Mohamed Belloumi",
+            "team": "Hull City AFC"
+          },
+          {
+            "assists": 3,
+            "goals": 4,
+            "played": 17,
+            "player": "Jack Rudoni",
+            "team": "Coventry City FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 11,
+            "player": "Cody Gakpo",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 14,
+            "player": "Justin Kluivert",
+            "team": "AFC Bournemouth"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 14,
+            "player": "Thiago",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 16,
+            "player": "Yeremi Pino",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 17,
+            "player": "Dango Ouattara",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 12,
+            "player": "Antoine Semenyo",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 13,
+            "player": "Jeremy Doku",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 17,
+            "player": "Julio Enciso",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 17,
+            "player": "Brandon Thomas-Asante",
+            "team": "Coventry City FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 13,
+            "player": "Darío Osorio",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": 2,
+            "goals": 9,
+            "played": 17,
+            "player": "Dominic Calvert-Lewin",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": 2,
+            "goals": 7,
+            "played": 17,
+            "player": "Thierno Barry",
+            "team": "Everton FC"
+          },
+          {
+            "assists": 2,
+            "goals": 5,
+            "played": 17,
+            "player": "Martin Ødegaard",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 2,
+            "goals": 5,
+            "played": 16,
+            "player": "Rayan Cherki",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 2,
+            "goals": 5,
+            "played": 17,
+            "player": "Charalampos Kostoulas",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 2,
+            "goals": 3,
+            "played": 15,
+            "player": "Dominik Szoboszlai",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 2,
+            "goals": 3,
+            "played": 15,
+            "player": "Matheus Cunha",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": 2,
+            "goals": 2,
+            "played": 17,
+            "player": "Jack Clarke",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 2,
+            "goals": 2,
+            "played": 13,
+            "player": "João Gomes",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 1,
+            "goals": 16,
+            "played": 17,
+            "player": "Erling Haaland",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 1,
+            "goals": 10,
+            "played": 16,
+            "player": "Nicolas Jackson",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 1,
+            "goals": 7,
+            "played": 17,
+            "player": "Kai Havertz",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 1,
+            "goals": 6,
+            "played": 17,
+            "player": "Marcus Tavernier",
+            "team": "AFC Bournemouth"
+          },
+          {
+            "assists": 1,
+            "goals": 5,
+            "played": 17,
+            "player": "Keane Lewis-Potter",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 1,
+            "goals": 5,
+            "played": 17,
+            "player": "Bryan Mbeumo",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 17,
+            "player": "Kiernan Dewsbury Hall",
+            "team": "Everton FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 17,
+            "player": "Dan Ndoye",
+            "team": "Nottingham Forest FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 16,
+            "player": "Yasin Ayari",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 17,
+            "player": "Rodrigo Muniz",
+            "team": "Fulham FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 16,
+            "player": "Emersonn",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 16,
+            "player": "Víctor Muñoz",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 17,
+            "player": "Leif Davis",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 12,
+            "player": "Enzo Le Fée",
+            "team": "Sunderland AFC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 15,
+            "player": "Jørgen Strand Larsen",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 16,
+            "player": "Enzo Fernández",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Nilson Angulo",
+            "team": "Sunderland AFC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 12,
+            "player": "Anthony Elanga",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 16,
+            "player": "Joe Willock",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 14,
+            "player": "Joshua King",
+            "team": "Fulham FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 13,
+            "player": "Fabio Carvalho",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 12,
+            "player": "Jordan Henderson",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Dominic Solanke",
+            "team": "Tottenham Hotspur FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Gabriel Magalhães",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Youri Tielemans",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Sean Longstaff",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 1,
+            "played": 17,
+            "player": "Michael Kayode",
+            "team": "Brentford FC"
+          }
+        ],
+        "clean_sheets": [
+          {
+            "result": "2-0 vs Nottingham Forest FC",
+            "team": "Manchester United FC"
+          }
+        ],
+        "extra": {
+          "ladder": [
+            {
+              "drawn": 5,
+              "lost": 1,
+              "played": 17,
+              "points": 38,
+              "rank": 1,
+              "team": "Arsenal FC",
+              "won": 11
+            },
+            {
+              "drawn": 4,
+              "lost": 3,
+              "played": 17,
+              "points": 34,
+              "rank": 2,
+              "team": "Manchester City FC",
+              "won": 10
+            },
+            {
+              "drawn": 3,
+              "lost": 4,
+              "played": 17,
+              "points": 33,
+              "rank": 3,
+              "team": "Brighton & Hove Albion FC",
+              "won": 10
+            },
+            {
+              "drawn": 6,
+              "lost": 3,
+              "played": 17,
+              "points": 30,
+              "rank": 4,
+              "team": "Liverpool FC",
+              "won": 8
+            },
+            {
+              "drawn": 7,
+              "lost": 3,
+              "played": 17,
+              "points": 28,
+              "rank": 5,
+              "team": "Aston Villa FC",
+              "won": 7
+            },
+            {
+              "drawn": 6,
+              "lost": 4,
+              "played": 17,
+              "points": 27,
+              "rank": 6,
+              "team": "Leeds United FC",
+              "won": 7
+            },
+            {
+              "drawn": 8,
+              "lost": 3,
+              "played": 17,
+              "points": 26,
+              "rank": 7,
+              "team": "Brentford FC",
+              "won": 6
+            },
+            {
+              "drawn": 2,
+              "lost": 7,
+              "played": 17,
+              "points": 26,
+              "rank": 8,
+              "team": "Chelsea FC",
+              "won": 8
+            },
+            {
+              "drawn": 7,
+              "lost": 4,
+              "played": 17,
+              "points": 25,
+              "rank": 9,
+              "team": "Hull City AFC",
+              "won": 6
+            },
+            {
+              "drawn": 4,
+              "lost": 6,
+              "played": 17,
+              "points": 25,
+              "rank": 10,
+              "team": "Newcastle United FC",
+              "won": 7
+            },
+            {
+              "drawn": 5,
+              "lost": 6,
+              "played": 17,
+              "points": 23,
+              "rank": 11,
+              "team": "Tottenham Hotspur FC",
+              "won": 6
+            },
+            {
+              "drawn": 5,
+              "lost": 6,
+              "played": 17,
+              "points": 23,
+              "rank": 12,
+              "team": "AFC Bournemouth",
+              "won": 6
+            },
+            {
+              "drawn": 6,
+              "lost": 7,
+              "played": 17,
+              "points": 18,
+              "rank": 13,
+              "team": "Nottingham Forest FC",
+              "won": 4
+            },
+            {
+              "drawn": 6,
+              "lost": 7,
+              "played": 17,
+              "points": 18,
+              "rank": 14,
+              "team": "Everton FC",
+              "won": 4
+            },
+            {
+              "drawn": 5,
+              "lost": 8,
+              "played": 17,
+              "points": 17,
+              "rank": 15,
+              "team": "Sunderland AFC",
+              "won": 4
+            },
+            {
+              "drawn": 1,
+              "lost": 11,
+              "played": 17,
+              "points": 16,
+              "rank": 16,
+              "team": "Coventry City FC",
+              "won": 5
+            },
+            {
+              "drawn": 5,
+              "lost": 9,
+              "played": 17,
+              "points": 14,
+              "rank": 17,
+              "team": "Manchester United FC",
+              "won": 3
+            },
+            {
+              "drawn": 7,
+              "lost": 8,
+              "played": 17,
+              "points": 13,
+              "rank": 18,
+              "team": "Fulham FC",
+              "won": 2
+            },
+            {
+              "drawn": 4,
+              "lost": 10,
+              "played": 17,
+              "points": 13,
+              "rank": 19,
+              "team": "Crystal Palace FC",
+              "won": 3
+            },
+            {
+              "drawn": 4,
+              "lost": 10,
+              "played": 17,
+              "points": 13,
+              "rank": 20,
+              "team": "Ipswich Town FC",
+              "won": 3
+            }
+          ],
+          "type": "ladder"
+        },
+        "leaders": [
+          {
+            "assists": 1,
+            "goals": 16,
+            "played": 17,
+            "player": "Erling Haaland",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 1,
+            "goals": 10,
+            "played": 16,
+            "player": "Nicolas Jackson",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 2,
+            "goals": 9,
+            "played": 17,
+            "player": "Dominic Calvert-Lewin",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": 3,
+            "goals": 8,
+            "played": 8,
+            "player": "João Pedro",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 3,
+            "goals": 8,
+            "played": 17,
+            "player": "Harvey Barnes",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": null,
+            "goals": 8,
+            "played": 15,
+            "player": "Alysson",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 1,
+            "goals": 7,
+            "played": 17,
+            "player": "Kai Havertz",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 2,
+            "goals": 7,
+            "played": 17,
+            "player": "Thierno Barry",
+            "team": "Everton FC"
+          },
+          {
+            "assists": null,
+            "goals": 7,
+            "played": 16,
+            "player": "Alexander Isak",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 5,
+            "goals": 7,
+            "played": 17,
+            "player": "Bruno Fernandes",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": 3,
+            "goals": 7,
+            "played": 14,
+            "player": "Oliver McBurnie",
+            "team": "Hull City AFC"
+          },
+          {
+            "assists": 1,
+            "goals": 6,
+            "played": 17,
+            "player": "Marcus Tavernier",
+            "team": "AFC Bournemouth"
+          },
+          {
+            "assists": 3,
+            "goals": 6,
+            "played": 17,
+            "player": "Morgan Rogers",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 4,
+            "goals": 6,
+            "played": 17,
+            "player": "Pascal Groß",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 5,
+            "goals": 6,
+            "played": 17,
+            "player": "Evanilson",
+            "team": "AFC Bournemouth"
+          },
+          {
+            "assists": 2,
+            "goals": 5,
+            "played": 17,
+            "player": "Martin Ødegaard",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 1,
+            "goals": 5,
+            "played": 17,
+            "player": "Keane Lewis-Potter",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": null,
+            "goals": 5,
+            "played": 12,
+            "player": "Jack Hinshelwood",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 2,
+            "goals": 5,
+            "played": 16,
+            "player": "Rayan Cherki",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 1,
+            "goals": 5,
+            "played": 17,
+            "player": "Bryan Mbeumo",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": null,
+            "goals": 5,
+            "played": 15,
+            "player": "Liam Delap",
+            "team": "Nottingham Forest FC"
+          },
+          {
+            "assists": 2,
+            "goals": 5,
+            "played": 17,
+            "player": "Charalampos Kostoulas",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": null,
+            "goals": 5,
+            "played": 14,
+            "player": "James Maddison",
+            "team": "Tottenham Hotspur FC"
+          },
+          {
+            "assists": null,
+            "goals": 5,
+            "played": 8,
+            "player": "Jean-Philippe Mateta",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 17,
+            "player": "Kiernan Dewsbury Hall",
+            "team": "Everton FC"
+          },
+          {
+            "assists": 4,
+            "goals": 4,
+            "played": 17,
+            "player": "Cole Palmer",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 17,
+            "player": "Dan Ndoye",
+            "team": "Nottingham Forest FC"
+          },
+          {
+            "assists": null,
+            "goals": 4,
+            "played": 17,
+            "player": "Kevin Schade",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 3,
+            "goals": 4,
+            "played": 16,
+            "player": "Mohamed Belloumi",
+            "team": "Hull City AFC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 16,
+            "player": "Yasin Ayari",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": null,
+            "goals": 4,
+            "played": 14,
+            "player": "Noah Okafor",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": 3,
+            "goals": 4,
+            "played": 17,
+            "player": "Jack Rudoni",
+            "team": "Coventry City FC"
+          },
+          {
+            "assists": 4,
+            "goals": 4,
+            "played": 17,
+            "player": "Diego Gómez",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 1,
+            "goals": 4,
+            "played": 17,
+            "player": "Rodrigo Muniz",
+            "team": "Fulham FC"
+          },
+          {
+            "assists": null,
+            "goals": 4,
+            "played": 7,
+            "player": "Emanuel Emegha",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 7,
+            "player": "Bukayo Saka",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 16,
+            "player": "Emersonn",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 16,
+            "player": "Vitaly Janelt",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 11,
+            "player": "Cody Gakpo",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 2,
+            "goals": 3,
+            "played": 15,
+            "player": "Dominik Szoboszlai",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 4,
+            "goals": 3,
+            "played": 16,
+            "player": "Morgan Gibbs-White",
+            "team": "Nottingham Forest FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 16,
+            "player": "Víctor Muñoz",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 14,
+            "player": "Wilson Isidor",
+            "team": "Sunderland AFC"
+          },
+          {
+            "assists": 5,
+            "goals": 3,
+            "played": 17,
+            "player": "Pedro Neto",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 17,
+            "player": "Leif Davis",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 12,
+            "player": "Enzo Le Fée",
+            "team": "Sunderland AFC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 15,
+            "player": "Jørgen Strand Larsen",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 14,
+            "player": "Justin Kluivert",
+            "team": "AFC Bournemouth"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 16,
+            "player": "Bruno Guimarães",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 14,
+            "player": "Thiago",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 8,
+            "goals": 3,
+            "played": 14,
+            "player": "Johan Manzambi",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 1,
+            "goals": 3,
+            "played": 16,
+            "player": "Enzo Fernández",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 9,
+            "player": "Brian Brobbey",
+            "team": "Sunderland AFC"
+          },
+          {
+            "assists": 2,
+            "goals": 3,
+            "played": 15,
+            "player": "Matheus Cunha",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 16,
+            "player": "Yeremi Pino",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": 3,
+            "goals": 3,
+            "played": 17,
+            "player": "Dango Ouattara",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 17,
+            "player": "Tatsuhiro Sakamoto",
+            "team": "Coventry City FC"
+          },
+          {
+            "assists": 6,
+            "goals": 3,
+            "played": 17,
+            "player": "Florian Wirtz",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": null,
+            "goals": 3,
+            "played": 11,
+            "player": "Matias Fernandez-Pardo",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Nilson Angulo",
+            "team": "Sunderland AFC"
+          },
+          {
+            "assists": 2,
+            "goals": 2,
+            "played": 17,
+            "player": "Jack Clarke",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 6,
+            "goals": 2,
+            "played": 17,
+            "player": "Maxim De Cuyper",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 12,
+            "player": "Anthony Elanga",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 16,
+            "player": "Joe Willock",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 14,
+            "player": "Joshua King",
+            "team": "Fulham FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 10,
+            "player": "Malick Yalcouyé",
+            "team": "Brighton & Hove Albion FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 16,
+            "player": "Jayden Bogle",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 14,
+            "player": "Tyrick Mitchell",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 15,
+            "player": "Zian Flemming",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 12,
+            "player": "Igor Jesus",
+            "team": "Nottingham Forest FC"
+          },
+          {
+            "assists": 4,
+            "goals": 2,
+            "played": 17,
+            "player": "Jaidon Anthony",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 13,
+            "player": "Fabio Carvalho",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 16,
+            "player": "Jan Paul van Hecke",
+            "team": "Tottenham Hotspur FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 12,
+            "player": "Antoine Semenyo",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 12,
+            "player": "Jordan Henderson",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": 5,
+            "goals": 2,
+            "played": 17,
+            "player": "John McGinn",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 16,
+            "player": "Kristoffer Ajer",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Dominic Solanke",
+            "team": "Tottenham Hotspur FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 13,
+            "player": "Jeremy Doku",
+            "team": "Manchester City FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 17,
+            "player": "Noni Madueke",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 17,
+            "player": "Julio Enciso",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Gabriel Magalhães",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 9,
+            "player": "Taiwo Awoniyi",
+            "team": "Coventry City FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 15,
+            "player": "Florentino",
+            "team": "Ipswich Town FC"
+          },
+          {
+            "assists": 4,
+            "goals": 2,
+            "played": 17,
+            "player": "Jacob Murphy",
+            "team": "Newcastle United FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 16,
+            "player": "Alexis Mac Allister",
+            "team": "Liverpool FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Youri Tielemans",
+            "team": "Manchester United FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 17,
+            "player": "Eberechi Eze",
+            "team": "Arsenal FC"
+          },
+          {
+            "assists": 1,
+            "goals": 2,
+            "played": 17,
+            "player": "Sean Longstaff",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 12,
+            "player": "Callum Wilson",
+            "team": "Brentford FC"
+          },
+          {
+            "assists": 2,
+            "goals": 2,
+            "played": 13,
+            "player": "João Gomes",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 17,
+            "player": "Brandon Thomas-Asante",
+            "team": "Coventry City FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 16,
+            "player": "Levi Colwill",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 17,
+            "player": "Estevao",
+            "team": "Chelsea FC"
+          },
+          {
+            "assists": null,
+            "goals": 2,
+            "played": 11,
+            "player": "Brian Madjo",
+            "team": "Aston Villa FC"
+          },
+          {
+            "assists": 3,
+            "goals": 2,
+            "played": 13,
+            "player": "Darío Osorio",
+            "team": "Crystal Palace FC"
+          },
+          {
+            "assists": null,
+            "goals": 1,
+            "played": 17,
+            "player": "Semi Ajayi",
+            "team": "Hull City AFC"
+          },
+          {
+            "assists": null,
+            "goals": 1,
+            "played": 14,
+            "player": "Nobel Mendy",
+            "team": "Hull City AFC"
+          },
+          {
+            "assists": null,
+            "goals": 1,
+            "played": 15,
+            "player": "Anton Stach",
+            "team": "Leeds United FC"
+          },
+          {
+            "assists": 1,
+            "goals": 1,
+            "played": 17,
+            "player": "Michael Kayode",
+            "team": "Brentford FC"
+          }
+        ],
+        "league": "EPL",
+        "news": [
+          {
+            "link": "https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss",
+            "summary": "Marcus Rashford ends his 756-day wait for a Manchester United goal - but no corners have been turned just yet, writes Simon Stone.",
+            "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet"
+          },
+          {
+            "link": "https://www.bbc.co.uk/sport/football/articles/cr744enppxeeo?at_medium=RSS&at_campaign=rss",
+            "summary": "How Crystal Palace and Arsenal's players rated following their Premier League draw at Selhurst Park.",
+            "title": "Disasi defiant, Tzolis struggles - Palace v Arsenal ratings"
+          },
+          {
+            "link": "https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss",
+            "summary": "Nottingham Forest boss Oliver Glasner says he is to blame for Manchester United's goals in Sunday's 2-0 defeat at Old Trafford.",
+            "title": "'I hate myself today' - Glasner 'upset' at Man Utd goals"
+          }
+        ],
+        "scoreboard": [
+          {
+            "away_score": 3,
+            "away_team": "Chelsea FC",
+            "date_sydney": "1:00 AM AEDT, Mon 28 Dec",
+            "home_score": 1,
+            "home_team": "Coventry City FC",
+            "matchday": 17,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 0,
+            "away_team": "Nottingham Forest FC",
+            "date_sydney": "3:30 AM AEDT, Mon 28 Dec",
+            "home_score": 2,
+            "home_team": "Manchester United FC",
+            "matchday": 17,
+            "status": "FINISHED"
+          },
+          {
+            "away_score": 1,
+            "away_team": "Arsenal FC",
+            "date_sydney": "6:00 AM AEDT, Mon 28 Dec",
+            "home_score": 1,
+            "home_team": "Crystal Palace FC",
+            "matchday": 17,
+            "status": "FINISHED"
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 3,
+            "team": "Aston Villa FC"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    }
+  }
 }
