@@ -157,7 +157,8 @@ def _next_preseason_slot(league: str) -> tuple[str, dict]:
     ("team_preview"/"top8"/"countdown") and context writer.write_preseason_post
     needs. Pattern repeats every 3 posts: two team previews (cycling the
     full last-season ladder in finishing order), then one post alternating
-    between "top8" and "countdown"."""
+    between "top8" and "countdown_reel" ("push reels harder" -- Blake's
+    call, 28 Dec 2026)."""
     state = _load_preseason_state()
     league_state = state.setdefault(league, {"team_cursor": 0, "special_cursor": 0, "post_count": 0})
     slot = league_state["post_count"] % 3
@@ -184,7 +185,7 @@ def _next_preseason_slot(league: str) -> tuple[str, dict]:
                 "last_year": last_year, "round1_date": round1_date,
             }
         else:
-            kind, ctx = "countdown", {
+            kind, ctx = "countdown_reel", {
                 "fixtures": researcher.get_round1_fixtures(league),
                 "round1_date": round1_date, "new_year": new_year,
             }

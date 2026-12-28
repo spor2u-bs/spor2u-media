@@ -223,19 +223,27 @@ def write_league_digest(
         )
     )
     checked = _run_editor(
-        {k: content[k] for k in ("hook_title", "hook_subtitle", "news_summary", "payoff_title", "payoff_subtitle")},
+        {
+            "hook_title": content["hook_title"], "hook_subtitle": content["hook_subtitle"],
+            "hook_stat": content.get("hook_stat", ""), "news_summary": content["news_summary"],
+            "payoff_title": content["payoff_title"], "payoff_subtitle": content["payoff_subtitle"],
+        },
         source_data,
     )
     if not checked:
         checked = {
             "hook_title": f"{league}: yesterday's action",
             "hook_subtitle": "Here's what happened across the league.",
+            "hook_stat": "",
             "news_summary": "",
             "payoff_title": "What stood out to you?",
             "payoff_subtitle": "Tell us in the comments.",
         }
 
-    slides = [{"kind": "stat", "title": checked["hook_title"], "body": checked["hook_subtitle"]}]
+    slides = [{
+        "kind": "stat", "title": checked["hook_title"], "body": checked["hook_subtitle"],
+        "stat": checked.get("hook_stat", ""),
+    }]
 
     slides.extend(_list_slides(league, f"{league} Results", _scoreboard_rows(league, scoreboard)))
 
@@ -460,14 +468,19 @@ def _write_countdown(league: str, fixtures: list[dict], round1_date, new_year: i
 
 def write_preseason_post(league: str, kind: str, item_id: str, **ctx) -> dict | None:
     """kind: "team_preview" (ctx: team, row, last_year, new_year, round1_date),
-    "top8" (ctx: ladder, last_year, round1_date), or "countdown" (ctx:
-    fixtures, round1_date, new_year)."""
+    "top8" (ctx: ladder, last_year, round1_date), "countdown" (ctx: fixtures,
+    round1_date, new_year, carousel), or "countdown_reel" (same ctx, reel --
+    the rotation uses this one by default since 28 Dec 2026, "push reels
+    harder" -- "countdown" is kept for any still-pending redo of an older
+    carousel-format post)."""
     if kind == "team_preview":
         return _write_team_preview(league, ctx["team"], ctx["row"], ctx["last_year"], ctx["new_year"], ctx["round1_date"], item_id)
     if kind == "top8":
         return _write_top8(league, ctx["ladder"], ctx["last_year"], ctx["round1_date"], item_id)
     if kind == "countdown":
         return _write_countdown(league, ctx["fixtures"], ctx["round1_date"], ctx["new_year"], item_id)
+    if kind == "countdown_reel":
+        return write_countdown_reel(league, ctx["fixtures"], ctx["round1_date"], ctx["new_year"], item_id)
     log.warning("Unknown preseason kind %r for %s -- skipping", kind, league)
     return None
 
@@ -507,7 +520,13 @@ def write_overnight_reel(digest_post: dict, item_id: str) -> dict:
     source = digest_post.get("source", {})
     scoreboard, news, extra = source.get("scoreboard") or [], source.get("news") or [], source.get("extra")
 
-    beats = [f"{league}: overnight in 60"]
+    # Opens with the digest's own hook (the same shock-value, already-fact-
+    # checked lead) rather than a generic series intro -- a reel's first
+    # ~2s needs to land immediately, same reasoning as the carousel's hook
+    # slide.
+    hook_slides = digest_post.get("slides") or [{}]
+    hook_text = hook_slides[0].get("title") or f"{league}: overnight in 60"
+    beats = [hook_text]
 
     if scoreboard:
         beats.append(_reel_scores_text(league, scoreboard))
@@ -537,7 +556,15 @@ def write_overnight_reel(digest_post: dict, item_id: str) -> dict:
         "league": league,
         "has_real_pick": digest_post.get("has_real_pick", True),
         "content_type": "overnight_reel",
-        "source": {"league": league, "digest_item_id": digest_post.get("item_id")},
+        # A self-sufficient redo needs the same inputs this function itself
+        # reads from digest_post -- not just a reference id to look it up
+        # (the original digest_post could have since been redone/changed, or
+        # simply not be worth the extra lookup complexity for a redo path).
+        "source": {
+            "league": league, "digest_item_id": digest_post.get("item_id"),
+            "digest_slides": digest_post.get("slides"), "digest_caption": digest_post.get("caption", ""),
+            "digest_source": source, "has_real_pick": digest_post.get("has_real_pick", True),
+        },
     }
 
 

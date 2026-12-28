@@ -15,7 +15,7 @@ import argparse
 import json
 from datetime import datetime, timedelta
 
-from agents import approver, designer, digest, publisher
+from agents import approver, designer, digest, publisher, writer
 from agents.common import DATA_DIR, get_logger, load_json, now_sydney, save_json, today_str
 
 log = get_logger("pipeline")
@@ -170,6 +170,43 @@ def _generate_preseason_one(league: str, date: str, last_notified: dict):
     return post
 
 
+# "Push reels harder" (Blake's call, 28 Dec 2026, after a review of what
+# drives engagement/shareability): NBA and EPL each also get a short
+# "Overnight in 60" recap reel alongside their daily carousel, built from
+# the SAME already-generated, already-fact-checked digest post -- no extra
+# Gemini call, no new fetch, just a second format of the same real content,
+# sent to Telegram as its own independent approval item.
+OVERNIGHT_REEL_LEAGUES = ["NBA", "EPL"]
+
+
+def _overnight_reel_slot(league: str) -> str:
+    return f"{league}_reel"
+
+
+def _generate_overnight_reel(league: str, digest_post: dict, date: str, last_notified: dict):
+    """Isolated the same way as _generate_one/_generate_preseason_one: a
+    failure here can't block the main digest (already generated/sent by the
+    time this runs) or anything else this tick."""
+    slot = _overnight_reel_slot(league)
+    item_id = f"{date}-{league.lower()}-overnight-reel"
+    try:
+        post = writer.write_overnight_reel(digest_post, item_id)
+    except Exception as e:
+        log.error("Failed to build overnight reel for %s: %s", league, e)
+        _notify_failure(f"{league} reel", e, last_notified)
+        return None
+    try:
+        _design({slot: post}, date)
+        failed = approver.send_all_for_approval({slot: post})
+        if failed:
+            raise RuntimeError("Telegram send failed after retries")
+    except Exception as e:
+        log.error("Failed to design/send overnight reel for %s: %s", league, e)
+        _notify_failure(f"{league} reel", e, last_notified)
+        return None
+    return post
+
+
 def _notify_failure(league: str, e: Exception, last_notified: dict) -> None:
     _notify_error(
         last_notified, f"generate_{league}",
@@ -287,6 +324,30 @@ def _run_tick_body() -> None:
                 generated.add(slot)
     elif preseason_due:
         log.info("Pre-season leagues due but within retry cooldown, skipping this tick: %s", preseason_due)
+
+    # "Push reels harder" -- an Overnight-in-60 companion reel for any
+    # league whose main digest post already exists today (this tick or an
+    # earlier one), independent of that digest's own approval status.
+    posts = queue_data.setdefault("posts", {})
+    reel_due = [
+        league for league in OVERNIGHT_REEL_LEAGUES
+        if league in posts and _overnight_reel_slot(league) not in generated
+    ]
+    reel_ready = [
+        league for league in reel_due
+        if _cooldown_elapsed(last_attempt, _overnight_reel_slot(league), GENERATION_RETRY_COOLDOWN)
+    ]
+    if reel_ready:
+        log.info("Generating overnight reel for: %s", reel_ready)
+        for league in reel_ready:
+            slot = _overnight_reel_slot(league)
+            _mark(last_attempt, slot)
+            reel_post = _generate_overnight_reel(league, posts[league], date, last_notified)
+            if reel_post:
+                posts[slot] = reel_post
+                generated.add(slot)
+    elif reel_due:
+        log.info("Overnight reels due but within retry cooldown, skipping this tick: %s", reel_due)
 
     queue_data["generated"] = sorted(generated)
     save_json(QUEUE_PATH, queue_data)

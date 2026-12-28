@@ -206,6 +206,28 @@ def _redo_preseason_countdown(source, item_id, pick, note):
     )
 
 
+def _redo_preseason_countdown_reel(source, item_id, pick, note):
+    fixtures = [
+        {**f, "date": _parse_date(f.get("date"))} for f in source["round1_fixtures"]
+    ]
+    return writer.write_preseason_post(
+        source["league"], "countdown_reel", item_id,
+        fixtures=fixtures, round1_date=_parse_date(source.get("round1_date")),
+        new_year=source["new_year"],
+    )
+
+
+def _redo_overnight_reel(source, item_id, pick, note):
+    fake_digest_post = {
+        "league": source["league"],
+        "slides": source["digest_slides"],
+        "caption": source["digest_caption"],
+        "source": source["digest_source"],
+        "has_real_pick": source.get("has_real_pick", True),
+    }
+    return writer.write_overnight_reel(fake_digest_post, item_id)
+
+
 # Pre-season posts (M5) have no Gemini call -- every fact is a ladder row or
 # fixture list, nothing for a redo note to adjust -- so a redo here just
 # regenerates the same deterministic content from the frozen source
@@ -220,6 +242,8 @@ _REDO_DISPATCH = {
     "preseason_team_preview": _redo_preseason_team_preview,
     "preseason_top8": _redo_preseason_top8,
     "preseason_countdown": _redo_preseason_countdown,
+    "countdown_reel": _redo_preseason_countdown_reel,
+    "overnight_reel": _redo_overnight_reel,
 }
 
 

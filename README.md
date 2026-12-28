@@ -73,6 +73,22 @@ editorial "is this interesting" judgment):
 - A closing CTA that names the specific sport ("Predict NBA → link in
   bio"), not a generic Spor2u plug.
 
+**Engagement pass (28 Dec 2026, Blake's call after a marketing review):**
+- The hook slide now leads with a single oversized number/score
+  (`hook_stat` in `prompts/league_digest.md`) pulled verbatim from the
+  data, not computed -- shock-value-first, context second.
+- The closing comment prompt states a real, specific stance and invites
+  agreement/pushback ("Arsenal still win the title from here -- agree?")
+  instead of a generic "thoughts?" -- still never a literal two-option
+  poll framing of a personal opinion (`prompts/caption.md`,
+  `prompts/league_digest.md`).
+- NBA and EPL now also get a companion **"Overnight in 60"** reel each day
+  (`agents.pipeline.OVERNIGHT_REEL_LEAGUES`), built from the same
+  already-fact-checked digest post -- no extra Gemini call. NRL/AFL's
+  pre-season countdown rotation slot (M5) now posts as a reel instead of a
+  carousel for the same reason -- reels get materially more algorithmic
+  reach than static posts for a small/new account.
+
 Data coverage is uneven across leagues (confirmed 21 Dec 2026, re-check if
 providers change their free tiers):
 
