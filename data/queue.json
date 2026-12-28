@@ -3262,7 +3262,7 @@
         "has_real_pick": true,
         "league": "EPL"
       },
-      "status": "sent_for_approval",
+      "status": "approved",
       "story_poll": {
         "question": "Predict the upcoming movements across the Premier League ladder in the comments below."
       }
