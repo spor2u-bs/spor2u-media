@@ -4016,7 +4016,7 @@
           }
         ]
       },
-      "status": "sent_for_approval"
+      "status": "approved"
     },
     "NBA_reel": {
       "alt_text": "NBA overnight recap.",
@@ -4743,7 +4743,7 @@
         "has_real_pick": true,
         "league": "NBA"
       },
-      "status": "sent_for_approval",
+      "status": "approved",
       "story_poll": {
         "question": "His 40 points and nine assists show he should lead this team. Agree or disagree?"
       }
