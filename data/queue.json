@@ -6,9 +6,12 @@
   ],
   "last_attempt": {
     "EPL": "2026-12-28T09:16:28.025581+11:00",
-    "EPL_reel": "2026-12-28T15:46:28.947169+11:00"
+    "EPL_reel": "2026-12-28T15:46:28.947169+11:00",
+    "NBA": "2026-12-28T19:01:38.880391+11:00"
   },
-  "last_notified": {},
+  "last_notified": {
+    "generate_NBA": "2026-12-28T19:02:30.737248+11:00"
+  },
   "posts": {
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
