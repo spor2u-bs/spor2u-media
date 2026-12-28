@@ -176,12 +176,29 @@ def render_reel_frames(post: dict, out_dir: Path, page, live_comps: dict) -> tup
     return frame_paths, cover_path
 
 
+# The old 1.00->1.08 crawl was barely perceptible (confirmed 28 Dec 2026,
+# "not very eye catching") -- a faster, larger range reads as real motion
+# at 2.5s/beat. Alternates zoom-in/zoom-out by frame index so a multi-beat
+# reel doesn't look like one repetitive crawl.
+ZOOM_END = 1.18
+ZOOM_RATE = 0.0030
+
+
 def _zoompan_filter(input_index: int, label: str) -> str:
     d = int(BEAT_SECONDS * 30)
     w, h = REEL_SIZE
+    # zoompan's x/y default to 0,0 (anchors the crop at the top-left corner)
+    # unless given explicit centering expressions -- the old filter omitted
+    # these, so even its subtle zoom was drifting off-center rather than
+    # holding the card in frame; both are fixed here.
+    center_x, center_y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    if input_index % 2 == 0:
+        z = f"min(zoom+{ZOOM_RATE},{ZOOM_END})"
+    else:
+        z = f"if(eq(on,1),{ZOOM_END},max(zoom-{ZOOM_RATE},1.0))"
     return (
-        f"[{input_index}:v]zoompan=z='min(zoom+0.0008,1.08)':d={d}:"
-        f"s={w}x{h}:fps=30[{label}]"
+        f"[{input_index}:v]zoompan=z='{z}':x='{center_x}':y='{center_y}':"
+        f"d={d}:s={w}x{h}:fps=30[{label}]"
     )
 
 
