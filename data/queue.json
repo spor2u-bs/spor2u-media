@@ -1,12 +1,14 @@
 {
   "date": "2026-12-28",
   "generated": [
+    "AFL_preseason",
     "EPL",
     "EPL_reel",
     "NBA",
     "NBA_reel"
   ],
   "last_attempt": {
+    "AFL_preseason": "2026-12-28T21:01:36.203187+11:00",
     "EPL": "2026-12-28T09:16:28.025581+11:00",
     "EPL_reel": "2026-12-28T15:46:28.947169+11:00",
     "NBA": "2026-12-28T19:46:14.320549+11:00",
@@ -16,6 +18,95 @@
     "generate_NBA": "2026-12-28T19:02:30.737248+11:00"
   },
   "posts": {
+    "AFL_preseason": {
+      "alt_text": "Sydney's 2026 AFL season, and a 2027 prediction prompt.",
+      "caption": "Sydney wrapped up 2026 in 2nd spot on the AFL ladder -- 18-5 (72 pts). Round 1 is 79 days away (17 Mar). Where do you have Sydney finishing in 2027? Lock in your top 8 picks on Spor2u before the season starts.\n\n#afl #spor2u_",
+      "content_type": "preseason_team_preview",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "AFL pre-season: Sydney",
+      "item_id": "2026-12-28-afl-preseason-team_preview",
+      "league": "AFL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-28-afl-preseason-team_preview",
+        "control_message_id": 343,
+        "message_ids": [
+          340,
+          341,
+          342,
+          343
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-afl-preseason-team_preview/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-afl-preseason-team_preview/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-afl-preseason-team_preview/slide_3.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-afl-preseason-team_preview/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-afl-preseason-team_preview/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-afl-preseason-team_preview/slide_3.png"
+        ]
+      },
+      "post_time": "21:00",
+      "slides": [
+        {
+          "body": "Finished 2nd in 2026 -- 18-5 (72 pts).",
+          "kind": "stat",
+          "stat": "18-5",
+          "title": "Sydney"
+        },
+        {
+          "kind": "list",
+          "league": "AFL",
+          "rows": [
+            {
+              "label": "Played",
+              "value": "23"
+            },
+            {
+              "label": "Won",
+              "value": "18"
+            },
+            {
+              "label": "Lost",
+              "value": "5"
+            },
+            {
+              "label": "Drawn",
+              "value": "0"
+            },
+            {
+              "label": "Points",
+              "value": "72"
+            }
+          ],
+          "title": "Sydney -- 2026 season"
+        },
+        {
+          "body": "Lock in your top 8 before Round 1 (17 Mar).",
+          "title": "Where do you have them in 2027?"
+        }
+      ],
+      "slot": "AFL_preseason",
+      "source": {
+        "last_season_row": {
+          "drawn": 0,
+          "lost": 5,
+          "percentage": 136.062065275548,
+          "played": 23,
+          "points": 72,
+          "rank": 2,
+          "team": "Sydney",
+          "won": 18
+        },
+        "last_year": 2026,
+        "league": "AFL",
+        "new_year": 2027,
+        "round1_date": "2027-03-17",
+        "team": "Sydney"
+      },
+      "status": "sent_for_approval"
+    },
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
       "caption": "Arsenal drop points at Palace as Marcus Rashford snaps goal drought. ⚽\n\nThe Gunners remain four points clear atop the Premier League on 38 points following a 1-1 draw against Crystal Palace at Selhurst Park. Meanwhile, Manchester United claimed a 2-0 victory over Nottingham Forest at Old Trafford, highlighted by Marcus Rashford ending a 756-day wait for a United goal. Forest manager Oliver Glasner took full blame for the goals conceded in the defeat. Elsewhere, Chelsea earned a 3-1 away win against Coventry City.\n\nHow do you see the top four shaping up after the next matchday?\n\nFollow along on Spor2u.\n\n#EPL #Arsenal #ManUtd #spor2u_",
