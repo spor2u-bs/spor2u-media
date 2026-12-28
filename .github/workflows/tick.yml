@@ -55,11 +55,28 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python -m agents.pipeline --tick
 
+      # No `git pull` before push here used to mean a lost race between two
+      # overlapping ticks' pushes silently discarded whichever one lost --
+      # confirmed 27 Dec 2026 via a real "! [rejected] ... (fetch first)"
+      # failure. Now retries with a rebase + jittered backoff instead of
+      # just failing the run and dropping that tick's state.
       - name: Commit state
         if: always()
         run: |
           git config user.name "spor2u-media bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/ docs/media/
-          git diff --staged --quiet || git commit -m "tick: generate/approve/publish [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "tick: generate/approve/publish [skip ci]"
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push; then
+                exit 0
+              fi
+              echo "Push attempt $i failed (likely a race with another run) -- retrying"
+              sleep $(( (RANDOM % 10) + 1 ))
+            done
+            echo "::error::Could not push after 5 attempts -- state from this tick was not saved"
+            exit 1
+          fi

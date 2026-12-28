@@ -49,11 +49,28 @@ jobs:
       - name: Clean up old media
         run: python -m agents.designer
 
+      # No `git pull` before push here used to mean a lost race against a
+      # concurrent tick.yml push would silently discard this run's state --
+      # confirmed 27 Dec 2026 as a real failure mode on tick.yml's identical
+      # pattern (both share the spor2u-state concurrency group, but that
+      # only serializes runs of the SAME workflow, not across workflows).
       - name: Commit state
         if: always()
         run: |
           git config user.name "spor2u-media bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/metrics.csv data/followers.csv docs/media/
-          git diff --staged --quiet || git commit -m "nightly: refresh metrics/followers, clean up old media [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "nightly: refresh metrics/followers, clean up old media [skip ci]"
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push; then
+                exit 0
+              fi
+              echo "Push attempt $i failed (likely a race with another run) -- retrying"
+              sleep $(( (RANDOM % 10) + 1 ))
+            done
+            echo "::error::Could not push after 5 attempts -- state from this run was not saved"
+            exit 1
+          fi
