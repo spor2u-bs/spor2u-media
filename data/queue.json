@@ -2,12 +2,15 @@
   "date": "2026-12-28",
   "generated": [
     "EPL",
-    "EPL_reel"
+    "EPL_reel",
+    "NBA",
+    "NBA_reel"
   ],
   "last_attempt": {
     "EPL": "2026-12-28T09:16:28.025581+11:00",
     "EPL_reel": "2026-12-28T15:46:28.947169+11:00",
-    "NBA": "2026-12-28T19:01:38.880391+11:00"
+    "NBA": "2026-12-28T19:46:14.320549+11:00",
+    "NBA_reel": "2026-12-28T19:57:43.972439+11:00"
   },
   "last_notified": {
     "generate_NBA": "2026-12-28T19:02:30.737248+11:00"
@@ -3262,6 +3265,1487 @@
       "status": "sent_for_approval",
       "story_poll": {
         "question": "Predict the upcoming movements across the Premier League ladder in the comments below."
+      }
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Austin Reaves erupted for a round-high 40 points against Memphis.\n\nReaves orchestrated a commanding 110-98 victory for the Lakers over the Grizzlies, pairing his 40 points with nine assists. His masterclass was backed by lockdown defence, with Matisse Thybulle snatching five steals and Walker Kessler swatting four blocks. The outing edged out Tyrese Maxey's 39 points and Jamal Murray's 38 as the most clinical offensive display of the slate.\n\nThe Lakers' offence looks far more fluid when Reaves runs the show as the primary playmaker. Agree or push back?\n\nFollow along on Spor2u 🏀\n\n#NBA #LakeShow #Grizzlies #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-28-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-28-nba",
+        "control_message_id": 334,
+        "message_ids": [
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_11.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba/slide_12.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_11.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba/slide_12.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "Reaves led all scorers as the Lakers defeated the Grizzlies 110-98 in Los Angeles.",
+          "kind": "stat",
+          "stat": "40",
+          "title": "Austin Reaves drops 40 on Memphis"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Oklahoma City Thunder @ Houston Rockets",
+              "value": "119-102"
+            },
+            {
+              "label": "Washington Wizards @ Cleveland Cavaliers",
+              "value": "104-123"
+            },
+            {
+              "label": "Charlotte Hornets @ Miami Heat",
+              "value": "129-123"
+            },
+            {
+              "label": "Brooklyn Nets @ New York Knicks",
+              "value": "106-115"
+            },
+            {
+              "label": "Milwaukee Bucks @ Orlando Magic",
+              "value": "92-113"
+            },
+            {
+              "label": "Utah Jazz @ Sacramento Kings",
+              "value": "122-117"
+            },
+            {
+              "label": "Portland Trail Blazers @ Detroit Pistons",
+              "value": "97-104"
+            },
+            {
+              "label": "Atlanta Hawks @ San Antonio Spurs",
+              "value": "96-132"
+            }
+          ],
+          "title": "NBA Results (1/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Indiana Pacers @ Denver Nuggets",
+              "value": "102-125"
+            },
+            {
+              "label": "Minnesota Timberwolves @ Golden State Warriors",
+              "value": "104-105"
+            },
+            {
+              "label": "Philadelphia 76ers @ LA Clippers",
+              "value": "119-117"
+            },
+            {
+              "label": "Memphis Grizzlies @ Los Angeles Lakers",
+              "value": "98-110"
+            }
+          ],
+          "title": "NBA Results (2/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Austin Reaves (LAL)",
+              "rank": 1,
+              "value": "40"
+            },
+            {
+              "label": "Tyrese Maxey (PHI)",
+              "rank": 2,
+              "value": "39"
+            },
+            {
+              "label": "Jamal Murray (DEN)",
+              "rank": 3,
+              "value": "38"
+            },
+            {
+              "label": "Darius Acuff Jr. (SAC)",
+              "rank": 4,
+              "value": "37"
+            },
+            {
+              "label": "Alperen Sengun (HOU)",
+              "rank": 5,
+              "value": "36"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Alperen Sengun (HOU)",
+              "rank": 1,
+              "value": "18"
+            },
+            {
+              "label": "Ausar Thompson (DET)",
+              "rank": 2,
+              "value": "15"
+            },
+            {
+              "label": "Rudy Gobert (MIN)",
+              "rank": 3,
+              "value": "15"
+            },
+            {
+              "label": "Karl-Anthony Towns (NY)",
+              "rank": 4,
+              "value": "13"
+            },
+            {
+              "label": "Domantas Sabonis (SAC)",
+              "rank": 5,
+              "value": "12"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Keyonte George (UTAH)",
+              "rank": 1,
+              "value": "14"
+            },
+            {
+              "label": "Trae Young (WSH)",
+              "rank": 2,
+              "value": "13"
+            },
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 3,
+              "value": "12"
+            },
+            {
+              "label": "Ausar Thompson (DET)",
+              "rank": 4,
+              "value": "9"
+            },
+            {
+              "label": "Austin Reaves (LAL)",
+              "rank": 5,
+              "value": "9"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Kasparas Jakucionis (MIL)",
+              "rank": 1,
+              "value": "5"
+            },
+            {
+              "label": "Matisse Thybulle (LAL)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Isaiah Joe (DET)",
+              "rank": 3,
+              "value": "4"
+            },
+            {
+              "label": "Max Strus (LAC)",
+              "rank": 4,
+              "value": "4"
+            },
+            {
+              "label": "Tari Eason (HOU)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 1,
+              "value": "4"
+            },
+            {
+              "label": "Aday Mara (OKC)",
+              "rank": 2,
+              "value": "3"
+            },
+            {
+              "label": "Alex Sarr (WSH)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "OG Anunoby (NY)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Jaxson Hayes (UTAH)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Deni Avdija (POR)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Alperen Sengun (HOU)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Keyonte George (UTAH)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "Andrew Nembhard (IND)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Joel Embiid (PHI)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Tyrese Maxey (PHI)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Lauri Markkanen (UTAH)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Toumani Camara (POR)",
+              "rank": 3,
+              "value": "6"
+            },
+            {
+              "label": "Brook Lopez (LAC)",
+              "rank": 4,
+              "value": "6"
+            },
+            {
+              "label": "Jared McCain (OKC)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W12"
+            },
+            {
+              "label": "San Antonio Spurs",
+              "rank": 2,
+              "value": "W5"
+            },
+            {
+              "label": "Charlotte Hornets",
+              "rank": 3,
+              "value": "W4"
+            },
+            {
+              "label": "Dallas Mavericks",
+              "rank": 4,
+              "value": "W4"
+            },
+            {
+              "label": "Cleveland Cavaliers",
+              "rank": 5,
+              "value": "W4"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "His 40 points and nine assists show he should lead this team. Agree or disagree?",
+          "title": "The Lakers' offence runs best through Reaves"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": null,
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Austin Reaves",
+                "team": "LAL",
+                "value": 40
+              },
+              {
+                "player": "Tyrese Maxey",
+                "team": "PHI",
+                "value": 39
+              },
+              {
+                "player": "Jamal Murray",
+                "team": "DEN",
+                "value": 38
+              },
+              {
+                "player": "Darius Acuff Jr.",
+                "team": "SAC",
+                "value": 37
+              },
+              {
+                "player": "Alperen Sengun",
+                "team": "HOU",
+                "value": 36
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Alperen Sengun",
+                "team": "HOU",
+                "value": 18
+              },
+              {
+                "player": "Ausar Thompson",
+                "team": "DET",
+                "value": 15
+              },
+              {
+                "player": "Rudy Gobert",
+                "team": "MIN",
+                "value": 15
+              },
+              {
+                "player": "Karl-Anthony Towns",
+                "team": "NY",
+                "value": 13
+              },
+              {
+                "player": "Domantas Sabonis",
+                "team": "SAC",
+                "value": 12
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Keyonte George",
+                "team": "UTAH",
+                "value": 14
+              },
+              {
+                "player": "Trae Young",
+                "team": "WSH",
+                "value": 13
+              },
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 12
+              },
+              {
+                "player": "Ausar Thompson",
+                "team": "DET",
+                "value": 9
+              },
+              {
+                "player": "Austin Reaves",
+                "team": "LAL",
+                "value": 9
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Kasparas Jakucionis",
+                "team": "MIL",
+                "value": 5
+              },
+              {
+                "player": "Matisse Thybulle",
+                "team": "LAL",
+                "value": 5
+              },
+              {
+                "player": "Isaiah Joe",
+                "team": "DET",
+                "value": 4
+              },
+              {
+                "player": "Max Strus",
+                "team": "LAC",
+                "value": 4
+              },
+              {
+                "player": "Tari Eason",
+                "team": "HOU",
+                "value": 3
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 4
+              },
+              {
+                "player": "Aday Mara",
+                "team": "OKC",
+                "value": 3
+              },
+              {
+                "player": "Alex Sarr",
+                "team": "WSH",
+                "value": 3
+              },
+              {
+                "player": "OG Anunoby",
+                "team": "NY",
+                "value": 3
+              },
+              {
+                "player": "Jaxson Hayes",
+                "team": "UTAH",
+                "value": 3
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Deni Avdija",
+                "team": "POR",
+                "value": 7
+              },
+              {
+                "player": "Alperen Sengun",
+                "team": "HOU",
+                "value": 5
+              },
+              {
+                "player": "Keyonte George",
+                "team": "UTAH",
+                "value": 5
+              },
+              {
+                "player": "Andrew Nembhard",
+                "team": "IND",
+                "value": 5
+              },
+              {
+                "player": "Joel Embiid",
+                "team": "PHI",
+                "value": 5
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Tyrese Maxey",
+                "team": "PHI",
+                "value": 7
+              },
+              {
+                "player": "Lauri Markkanen",
+                "team": "UTAH",
+                "value": 6
+              },
+              {
+                "player": "Toumani Camara",
+                "team": "POR",
+                "value": 6
+              },
+              {
+                "player": "Brook Lopez",
+                "team": "LAC",
+                "value": 6
+              },
+              {
+                "player": "Jared McCain",
+                "team": "OKC",
+                "value": 5
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [],
+        "scoreboard": [
+          {
+            "date_sydney": "7:30 AM AEDT, Mon 28 Dec",
+            "home_team": "Houston Rockets",
+            "home_team_score": 102,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Oklahoma City Thunder",
+            "visitor_team_score": 119
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+            "home_team": "Cleveland Cavaliers",
+            "home_team_score": 123,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Washington Wizards",
+            "visitor_team_score": 104
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+            "home_team": "Miami Heat",
+            "home_team_score": 123,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Charlotte Hornets",
+            "visitor_team_score": 129
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+            "home_team": "New York Knicks",
+            "home_team_score": 115,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Brooklyn Nets",
+            "visitor_team_score": 106
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+            "home_team": "Orlando Magic",
+            "home_team_score": 113,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Milwaukee Bucks",
+            "visitor_team_score": 92
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+            "home_team": "Sacramento Kings",
+            "home_team_score": 117,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Utah Jazz",
+            "visitor_team_score": 122
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Mon 28 Dec",
+            "home_team": "Detroit Pistons",
+            "home_team_score": 104,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Portland Trail Blazers",
+            "visitor_team_score": 97
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Mon 28 Dec",
+            "home_team": "San Antonio Spurs",
+            "home_team_score": 132,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Atlanta Hawks",
+            "visitor_team_score": 96
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Mon 28 Dec",
+            "home_team": "Denver Nuggets",
+            "home_team_score": 125,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Indiana Pacers",
+            "visitor_team_score": 102
+          },
+          {
+            "date_sydney": "12:30 PM AEDT, Mon 28 Dec",
+            "home_team": "Golden State Warriors",
+            "home_team_score": 105,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Minnesota Timberwolves",
+            "visitor_team_score": 104
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Mon 28 Dec",
+            "home_team": "LA Clippers",
+            "home_team_score": 117,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Philadelphia 76ers",
+            "visitor_team_score": 119
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Mon 28 Dec",
+            "home_team": "Los Angeles Lakers",
+            "home_team_score": 110,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Memphis Grizzlies",
+            "visitor_team_score": 98
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 12,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 5,
+            "team": "San Antonio Spurs"
+          },
+          {
+            "length": 4,
+            "team": "Charlotte Hornets"
+          },
+          {
+            "length": 4,
+            "team": "Dallas Mavericks"
+          },
+          {
+            "length": 4,
+            "team": "Cleveland Cavaliers"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    },
+    "NBA_reel": {
+      "alt_text": "NBA overnight recap.",
+      "beats": [
+        "Austin Reaves drops 40 on Memphis",
+        "Oklahoma City Thunder 119-102 Houston Rockets | Washington Wizards 104-123 Cleveland Cavaliers | Charlotte Hornets 129-123 Miami Heat (+9 more)",
+        "Full breakdown in today's carousel post",
+        "The Lakers' offence runs best through Reaves"
+      ],
+      "caption": "Austin Reaves erupted for a round-high 40 points against Memphis.\n\nReaves orchestrated a commanding 110-98 victory for the Lakers over the Grizzlies, pairing his 40 points with nine assists. His masterclass was backed by lockdown defence, with Matisse Thybulle snatching five steals and Walker Kessler swatting four blocks. The outing edged out Tyrese Maxey's 39 points and Jamal Murray's 38 as the most clinical offensive display of the slate.\n\nThe Lakers' offence looks far more fluid when Reaves runs the show as the primary playmaker. Agree or push back?\n\nFollow along on Spor2u 🏀\n\n#NBA #LakeShow #Grizzlies #spor2u_",
+      "content_type": "overnight_reel",
+      "cover_text": "NBA: overnight in 60",
+      "format": "reel",
+      "has_real_pick": true,
+      "headline": "NBA overnight in 60",
+      "item_id": "2026-12-28-nba-overnight-reel",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-28-nba-overnight-reel",
+        "control_message_id": 336,
+        "cover": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba-overnight-reel/cover.jpg",
+        "cover_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba-overnight-reel/cover.jpg",
+        "message_ids": [
+          335,
+          336
+        ],
+        "video": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-28/2026-12-28-nba-overnight-reel/reel.mp4",
+        "video_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-28/2026-12-28-nba-overnight-reel/reel.mp4"
+      },
+      "source": {
+        "digest_caption": "Austin Reaves erupted for a round-high 40 points against Memphis.\n\nReaves orchestrated a commanding 110-98 victory for the Lakers over the Grizzlies, pairing his 40 points with nine assists. His masterclass was backed by lockdown defence, with Matisse Thybulle snatching five steals and Walker Kessler swatting four blocks. The outing edged out Tyrese Maxey's 39 points and Jamal Murray's 38 as the most clinical offensive display of the slate.\n\nThe Lakers' offence looks far more fluid when Reaves runs the show as the primary playmaker. Agree or push back?\n\nFollow along on Spor2u 🏀\n\n#NBA #LakeShow #Grizzlies #spor2u_",
+        "digest_item_id": "2026-12-28-nba",
+        "digest_slides": [
+          {
+            "body": "Reaves led all scorers as the Lakers defeated the Grizzlies 110-98 in Los Angeles.",
+            "kind": "stat",
+            "stat": "40",
+            "title": "Austin Reaves drops 40 on Memphis"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Oklahoma City Thunder @ Houston Rockets",
+                "value": "119-102"
+              },
+              {
+                "label": "Washington Wizards @ Cleveland Cavaliers",
+                "value": "104-123"
+              },
+              {
+                "label": "Charlotte Hornets @ Miami Heat",
+                "value": "129-123"
+              },
+              {
+                "label": "Brooklyn Nets @ New York Knicks",
+                "value": "106-115"
+              },
+              {
+                "label": "Milwaukee Bucks @ Orlando Magic",
+                "value": "92-113"
+              },
+              {
+                "label": "Utah Jazz @ Sacramento Kings",
+                "value": "122-117"
+              },
+              {
+                "label": "Portland Trail Blazers @ Detroit Pistons",
+                "value": "97-104"
+              },
+              {
+                "label": "Atlanta Hawks @ San Antonio Spurs",
+                "value": "96-132"
+              }
+            ],
+            "title": "NBA Results (1/2)",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Indiana Pacers @ Denver Nuggets",
+                "value": "102-125"
+              },
+              {
+                "label": "Minnesota Timberwolves @ Golden State Warriors",
+                "value": "104-105"
+              },
+              {
+                "label": "Philadelphia 76ers @ LA Clippers",
+                "value": "119-117"
+              },
+              {
+                "label": "Memphis Grizzlies @ Los Angeles Lakers",
+                "value": "98-110"
+              }
+            ],
+            "title": "NBA Results (2/2)",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Austin Reaves (LAL)",
+                "rank": 1,
+                "value": "40"
+              },
+              {
+                "label": "Tyrese Maxey (PHI)",
+                "rank": 2,
+                "value": "39"
+              },
+              {
+                "label": "Jamal Murray (DEN)",
+                "rank": 3,
+                "value": "38"
+              },
+              {
+                "label": "Darius Acuff Jr. (SAC)",
+                "rank": 4,
+                "value": "37"
+              },
+              {
+                "label": "Alperen Sengun (HOU)",
+                "rank": 5,
+                "value": "36"
+              }
+            ],
+            "title": "NBA Points Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Alperen Sengun (HOU)",
+                "rank": 1,
+                "value": "18"
+              },
+              {
+                "label": "Ausar Thompson (DET)",
+                "rank": 2,
+                "value": "15"
+              },
+              {
+                "label": "Rudy Gobert (MIN)",
+                "rank": 3,
+                "value": "15"
+              },
+              {
+                "label": "Karl-Anthony Towns (NY)",
+                "rank": 4,
+                "value": "13"
+              },
+              {
+                "label": "Domantas Sabonis (SAC)",
+                "rank": 5,
+                "value": "12"
+              }
+            ],
+            "title": "NBA Rebounds Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Keyonte George (UTAH)",
+                "rank": 1,
+                "value": "14"
+              },
+              {
+                "label": "Trae Young (WSH)",
+                "rank": 2,
+                "value": "13"
+              },
+              {
+                "label": "Nikola Jokic (DEN)",
+                "rank": 3,
+                "value": "12"
+              },
+              {
+                "label": "Ausar Thompson (DET)",
+                "rank": 4,
+                "value": "9"
+              },
+              {
+                "label": "Austin Reaves (LAL)",
+                "rank": 5,
+                "value": "9"
+              }
+            ],
+            "title": "NBA Assists Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Kasparas Jakucionis (MIL)",
+                "rank": 1,
+                "value": "5"
+              },
+              {
+                "label": "Matisse Thybulle (LAL)",
+                "rank": 2,
+                "value": "5"
+              },
+              {
+                "label": "Isaiah Joe (DET)",
+                "rank": 3,
+                "value": "4"
+              },
+              {
+                "label": "Max Strus (LAC)",
+                "rank": 4,
+                "value": "4"
+              },
+              {
+                "label": "Tari Eason (HOU)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Steals Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Walker Kessler (LAL)",
+                "rank": 1,
+                "value": "4"
+              },
+              {
+                "label": "Aday Mara (OKC)",
+                "rank": 2,
+                "value": "3"
+              },
+              {
+                "label": "Alex Sarr (WSH)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "OG Anunoby (NY)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Jaxson Hayes (UTAH)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Blocks Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Deni Avdija (POR)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Alperen Sengun (HOU)",
+                "rank": 2,
+                "value": "5"
+              },
+              {
+                "label": "Keyonte George (UTAH)",
+                "rank": 3,
+                "value": "5"
+              },
+              {
+                "label": "Andrew Nembhard (IND)",
+                "rank": 4,
+                "value": "5"
+              },
+              {
+                "label": "Joel Embiid (PHI)",
+                "rank": 5,
+                "value": "5"
+              }
+            ],
+            "title": "Ball Security Watch",
+            "variant": "warning"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Tyrese Maxey (PHI)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Lauri Markkanen (UTAH)",
+                "rank": 2,
+                "value": "6"
+              },
+              {
+                "label": "Toumani Camara (POR)",
+                "rank": 3,
+                "value": "6"
+              },
+              {
+                "label": "Brook Lopez (LAC)",
+                "rank": 4,
+                "value": "6"
+              },
+              {
+                "label": "Jared McCain (OKC)",
+                "rank": 5,
+                "value": "5"
+              }
+            ],
+            "title": "NBA 3-Pointers Made Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Boston Celtics",
+                "rank": 1,
+                "value": "W12"
+              },
+              {
+                "label": "San Antonio Spurs",
+                "rank": 2,
+                "value": "W5"
+              },
+              {
+                "label": "Charlotte Hornets",
+                "rank": 3,
+                "value": "W4"
+              },
+              {
+                "label": "Dallas Mavericks",
+                "rank": 4,
+                "value": "W4"
+              },
+              {
+                "label": "Cleveland Cavaliers",
+                "rank": 5,
+                "value": "W4"
+              }
+            ],
+            "title": "Win Streaks",
+            "variant": ""
+          },
+          {
+            "body": "His 40 points and nine assists show he should lead this team. Agree or disagree?",
+            "title": "The Lakers' offence runs best through Reaves"
+          }
+        ],
+        "digest_source": {
+          "assist_leaders": [],
+          "clean_sheets": [],
+          "extra": null,
+          "leaders": [
+            {
+              "leaders": [
+                {
+                  "player": "Austin Reaves",
+                  "team": "LAL",
+                  "value": 40
+                },
+                {
+                  "player": "Tyrese Maxey",
+                  "team": "PHI",
+                  "value": 39
+                },
+                {
+                  "player": "Jamal Murray",
+                  "team": "DEN",
+                  "value": 38
+                },
+                {
+                  "player": "Darius Acuff Jr.",
+                  "team": "SAC",
+                  "value": 37
+                },
+                {
+                  "player": "Alperen Sengun",
+                  "team": "HOU",
+                  "value": 36
+                }
+              ],
+              "stat": "Points"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Alperen Sengun",
+                  "team": "HOU",
+                  "value": 18
+                },
+                {
+                  "player": "Ausar Thompson",
+                  "team": "DET",
+                  "value": 15
+                },
+                {
+                  "player": "Rudy Gobert",
+                  "team": "MIN",
+                  "value": 15
+                },
+                {
+                  "player": "Karl-Anthony Towns",
+                  "team": "NY",
+                  "value": 13
+                },
+                {
+                  "player": "Domantas Sabonis",
+                  "team": "SAC",
+                  "value": 12
+                }
+              ],
+              "stat": "Rebounds"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Keyonte George",
+                  "team": "UTAH",
+                  "value": 14
+                },
+                {
+                  "player": "Trae Young",
+                  "team": "WSH",
+                  "value": 13
+                },
+                {
+                  "player": "Nikola Jokic",
+                  "team": "DEN",
+                  "value": 12
+                },
+                {
+                  "player": "Ausar Thompson",
+                  "team": "DET",
+                  "value": 9
+                },
+                {
+                  "player": "Austin Reaves",
+                  "team": "LAL",
+                  "value": 9
+                }
+              ],
+              "stat": "Assists"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Kasparas Jakucionis",
+                  "team": "MIL",
+                  "value": 5
+                },
+                {
+                  "player": "Matisse Thybulle",
+                  "team": "LAL",
+                  "value": 5
+                },
+                {
+                  "player": "Isaiah Joe",
+                  "team": "DET",
+                  "value": 4
+                },
+                {
+                  "player": "Max Strus",
+                  "team": "LAC",
+                  "value": 4
+                },
+                {
+                  "player": "Tari Eason",
+                  "team": "HOU",
+                  "value": 3
+                }
+              ],
+              "stat": "Steals"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Walker Kessler",
+                  "team": "LAL",
+                  "value": 4
+                },
+                {
+                  "player": "Aday Mara",
+                  "team": "OKC",
+                  "value": 3
+                },
+                {
+                  "player": "Alex Sarr",
+                  "team": "WSH",
+                  "value": 3
+                },
+                {
+                  "player": "OG Anunoby",
+                  "team": "NY",
+                  "value": 3
+                },
+                {
+                  "player": "Jaxson Hayes",
+                  "team": "UTAH",
+                  "value": 3
+                }
+              ],
+              "stat": "Blocks"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Deni Avdija",
+                  "team": "POR",
+                  "value": 7
+                },
+                {
+                  "player": "Alperen Sengun",
+                  "team": "HOU",
+                  "value": 5
+                },
+                {
+                  "player": "Keyonte George",
+                  "team": "UTAH",
+                  "value": 5
+                },
+                {
+                  "player": "Andrew Nembhard",
+                  "team": "IND",
+                  "value": 5
+                },
+                {
+                  "player": "Joel Embiid",
+                  "team": "PHI",
+                  "value": 5
+                }
+              ],
+              "stat": "Turnovers"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Tyrese Maxey",
+                  "team": "PHI",
+                  "value": 7
+                },
+                {
+                  "player": "Lauri Markkanen",
+                  "team": "UTAH",
+                  "value": 6
+                },
+                {
+                  "player": "Toumani Camara",
+                  "team": "POR",
+                  "value": 6
+                },
+                {
+                  "player": "Brook Lopez",
+                  "team": "LAC",
+                  "value": 6
+                },
+                {
+                  "player": "Jared McCain",
+                  "team": "OKC",
+                  "value": 5
+                }
+              ],
+              "stat": "3-Pointers Made"
+            }
+          ],
+          "league": "NBA",
+          "news": [],
+          "scoreboard": [
+            {
+              "date_sydney": "7:30 AM AEDT, Mon 28 Dec",
+              "home_team": "Houston Rockets",
+              "home_team_score": 102,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Oklahoma City Thunder",
+              "visitor_team_score": 119
+            },
+            {
+              "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+              "home_team": "Cleveland Cavaliers",
+              "home_team_score": 123,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Washington Wizards",
+              "visitor_team_score": 104
+            },
+            {
+              "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+              "home_team": "Miami Heat",
+              "home_team_score": 123,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Charlotte Hornets",
+              "visitor_team_score": 129
+            },
+            {
+              "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+              "home_team": "New York Knicks",
+              "home_team_score": 115,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Brooklyn Nets",
+              "visitor_team_score": 106
+            },
+            {
+              "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+              "home_team": "Orlando Magic",
+              "home_team_score": 113,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Milwaukee Bucks",
+              "visitor_team_score": 92
+            },
+            {
+              "date_sydney": "10:00 AM AEDT, Mon 28 Dec",
+              "home_team": "Sacramento Kings",
+              "home_team_score": 117,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Utah Jazz",
+              "visitor_team_score": 122
+            },
+            {
+              "date_sydney": "11:00 AM AEDT, Mon 28 Dec",
+              "home_team": "Detroit Pistons",
+              "home_team_score": 104,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Portland Trail Blazers",
+              "visitor_team_score": 97
+            },
+            {
+              "date_sydney": "11:00 AM AEDT, Mon 28 Dec",
+              "home_team": "San Antonio Spurs",
+              "home_team_score": 132,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Atlanta Hawks",
+              "visitor_team_score": 96
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Mon 28 Dec",
+              "home_team": "Denver Nuggets",
+              "home_team_score": 125,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Indiana Pacers",
+              "visitor_team_score": 102
+            },
+            {
+              "date_sydney": "12:30 PM AEDT, Mon 28 Dec",
+              "home_team": "Golden State Warriors",
+              "home_team_score": 105,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Minnesota Timberwolves",
+              "visitor_team_score": 104
+            },
+            {
+              "date_sydney": "1:00 PM AEDT, Mon 28 Dec",
+              "home_team": "LA Clippers",
+              "home_team_score": 117,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Philadelphia 76ers",
+              "visitor_team_score": 119
+            },
+            {
+              "date_sydney": "1:00 PM AEDT, Mon 28 Dec",
+              "home_team": "Los Angeles Lakers",
+              "home_team_score": 110,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Memphis Grizzlies",
+              "visitor_team_score": 98
+            }
+          ],
+          "win_streaks": [
+            {
+              "length": 12,
+              "team": "Boston Celtics"
+            },
+            {
+              "length": 5,
+              "team": "San Antonio Spurs"
+            },
+            {
+              "length": 4,
+              "team": "Charlotte Hornets"
+            },
+            {
+              "length": 4,
+              "team": "Dallas Mavericks"
+            },
+            {
+              "length": 4,
+              "team": "Cleveland Cavaliers"
+            }
+          ]
+        },
+        "has_real_pick": true,
+        "league": "NBA"
+      },
+      "status": "sent_for_approval",
+      "story_poll": {
+        "question": "His 40 points and nine assists show he should lead this team. Agree or disagree?"
       }
     }
   }
