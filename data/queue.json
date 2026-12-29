@@ -2,12 +2,15 @@
   "date": "2026-12-29",
   "generated": [
     "EPL",
-    "EPL_reel"
+    "EPL_reel",
+    "NBA",
+    "NBA_reel"
   ],
   "last_attempt": {
     "EPL": "2026-12-29T09:01:36.029215+11:00",
     "EPL_reel": "2026-12-29T09:07:47.052168+11:00",
-    "NBA": "2026-12-29T19:01:28.130278+11:00"
+    "NBA": "2026-12-29T19:32:04.714289+11:00",
+    "NBA_reel": "2026-12-29T19:41:44.238189+11:00"
   },
   "last_notified": {
     "generate_NBA": "2026-12-29T19:02:17.826052+11:00"
@@ -2660,6 +2663,1306 @@
       "status": "sent_for_approval",
       "story_poll": {
         "question": "Sitting six goals clear of his nearest rival, no forward will catch him from here."
+      }
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Rudy Gobert pulled down 20 rebounds to dismantle Denver 113-101.\n\nMinnesota's interior dominance powered a convincing road victory over the Nuggets, neutralising Nikola Jokic's 32-point display. Elsewhere, the Boston Celtics earned a 134-120 win over Cleveland, fuelled by Payton Pritchard sinking seven three-pointers. Phoenix also held off Golden State 110-107 behind Devin Booker's 32 points, overcoming Brandon Williams' game-high 34.\n\nMinnesota's defence makes them a genuine championship favourite over Denver: agree or disagree?\n\nFollow along on Spor2u.\n\n#NBA #Timberwolves #Celtics #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-29-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-29-nba",
+        "control_message_id": 371,
+        "message_ids": [
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_11.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba/slide_12.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_11.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba/slide_12.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "Minnesota dominated the glass to seal a 113-101 road win over the Nuggets.",
+          "kind": "stat",
+          "stat": "20",
+          "title": "Rudy Gobert grabs 20 rebounds in Denver"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "New Orleans Pelicans @ Toronto Raptors",
+              "value": "95-108"
+            },
+            {
+              "label": "Cleveland Cavaliers @ Boston Celtics",
+              "value": "120-134"
+            },
+            {
+              "label": "Golden State Warriors @ Phoenix Suns",
+              "value": "107-110"
+            },
+            {
+              "label": "Minnesota Timberwolves @ Denver Nuggets",
+              "value": "113-101"
+            }
+          ],
+          "title": "NBA Results",
+          "variant": ""
+        },
+        {
+          "body": "Stephen Curry is day-to-day with a right knee bone bruise after an MRI revealed no structural damage. Minnesota forward Jonathan Kuminga is expected to miss three to four weeks with a shoulder sprain, while the Nuggets have released veteran wing DeMar DeRozan.",
+          "kind": "stat",
+          "title": "In the news"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Brandon Williams (GS)",
+              "rank": 1,
+              "value": "34"
+            },
+            {
+              "label": "Devin Booker (PHX)",
+              "rank": 2,
+              "value": "32"
+            },
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 3,
+              "value": "32"
+            },
+            {
+              "label": "Payton Pritchard (BOS)",
+              "rank": 4,
+              "value": "28"
+            },
+            {
+              "label": "RJ Barrett (TOR)",
+              "rank": 5,
+              "value": "27"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Rudy Gobert (MIN)",
+              "rank": 1,
+              "value": "20"
+            },
+            {
+              "label": "Collin Murray-Boyles (TOR)",
+              "rank": 2,
+              "value": "13"
+            },
+            {
+              "label": "Charles Bassey (GS)",
+              "rank": 3,
+              "value": "13"
+            },
+            {
+              "label": "Jakob Poeltl (TOR)",
+              "rank": 4,
+              "value": "9"
+            },
+            {
+              "label": "Derik Queen (NO)",
+              "rank": 5,
+              "value": "9"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Immanuel Quickley (TOR)",
+              "rank": 1,
+              "value": "11"
+            },
+            {
+              "label": "Jamal Murray (DEN)",
+              "rank": 2,
+              "value": "9"
+            },
+            {
+              "label": "Gui Santos (GS)",
+              "rank": 3,
+              "value": "8"
+            },
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 4,
+              "value": "7"
+            },
+            {
+              "label": "Derrick White (BOS)",
+              "rank": 5,
+              "value": "7"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Herbert Jones (NO)",
+              "rank": 1,
+              "value": "5"
+            },
+            {
+              "label": "Paul George (BOS)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Dejounte Murray (PHX)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Jordan Goodwin (PHX)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Kris Dunn (DEN)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Herbert Jones (NO)",
+              "rank": 1,
+              "value": "3"
+            },
+            {
+              "label": "Marvin Bagley III (DEN)",
+              "rank": 2,
+              "value": "3"
+            },
+            {
+              "label": "Ayo Dosunmu (MIN)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Derik Queen (NO)",
+              "rank": 4,
+              "value": "2"
+            },
+            {
+              "label": "Jordan Goodwin (PHX)",
+              "rank": 5,
+              "value": "2"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "RJ Barrett (TOR)",
+              "rank": 1,
+              "value": "6"
+            },
+            {
+              "label": "Yaxel Lendeborg (GS)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Jeremiah Fears (NO)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Zion Williamson (NO)",
+              "rank": 5,
+              "value": "4"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Payton Pritchard (BOS)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Sam Merrill (CLE)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Devin Booker (PHX)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "Paul George (BOS)",
+              "rank": 4,
+              "value": "4"
+            },
+            {
+              "label": "Nikola Jokic (DEN)",
+              "rank": 5,
+              "value": "4"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W13"
+            },
+            {
+              "label": "San Antonio Spurs",
+              "rank": 2,
+              "value": "W5"
+            },
+            {
+              "label": "Charlotte Hornets",
+              "rank": 3,
+              "value": "W4"
+            },
+            {
+              "label": "Dallas Mavericks",
+              "rank": 4,
+              "value": "W4"
+            },
+            {
+              "label": "Oklahoma City Thunder",
+              "rank": 5,
+              "value": "W3"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "A convincing 113-101 win in Denver shows their defence can dismantle the league's best teams.",
+          "title": "Minnesota are genuine title contenders: agree or disagree?"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": null,
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Brandon Williams",
+                "team": "GS",
+                "value": 34
+              },
+              {
+                "player": "Devin Booker",
+                "team": "PHX",
+                "value": 32
+              },
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 32
+              },
+              {
+                "player": "Payton Pritchard",
+                "team": "BOS",
+                "value": 28
+              },
+              {
+                "player": "RJ Barrett",
+                "team": "TOR",
+                "value": 27
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Rudy Gobert",
+                "team": "MIN",
+                "value": 20
+              },
+              {
+                "player": "Collin Murray-Boyles",
+                "team": "TOR",
+                "value": 13
+              },
+              {
+                "player": "Charles Bassey",
+                "team": "GS",
+                "value": 13
+              },
+              {
+                "player": "Jakob Poeltl",
+                "team": "TOR",
+                "value": 9
+              },
+              {
+                "player": "Derik Queen",
+                "team": "NO",
+                "value": 9
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Immanuel Quickley",
+                "team": "TOR",
+                "value": 11
+              },
+              {
+                "player": "Jamal Murray",
+                "team": "DEN",
+                "value": 9
+              },
+              {
+                "player": "Gui Santos",
+                "team": "GS",
+                "value": 8
+              },
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 7
+              },
+              {
+                "player": "Derrick White",
+                "team": "BOS",
+                "value": 7
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Herbert Jones",
+                "team": "NO",
+                "value": 5
+              },
+              {
+                "player": "Paul George",
+                "team": "BOS",
+                "value": 5
+              },
+              {
+                "player": "Dejounte Murray",
+                "team": "PHX",
+                "value": 3
+              },
+              {
+                "player": "Jordan Goodwin",
+                "team": "PHX",
+                "value": 3
+              },
+              {
+                "player": "Kris Dunn",
+                "team": "DEN",
+                "value": 3
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Herbert Jones",
+                "team": "NO",
+                "value": 3
+              },
+              {
+                "player": "Marvin Bagley III",
+                "team": "DEN",
+                "value": 3
+              },
+              {
+                "player": "Ayo Dosunmu",
+                "team": "MIN",
+                "value": 3
+              },
+              {
+                "player": "Derik Queen",
+                "team": "NO",
+                "value": 2
+              },
+              {
+                "player": "Jordan Goodwin",
+                "team": "PHX",
+                "value": 2
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "RJ Barrett",
+                "team": "TOR",
+                "value": 6
+              },
+              {
+                "player": "Yaxel Lendeborg",
+                "team": "GS",
+                "value": 6
+              },
+              {
+                "player": "Jeremiah Fears",
+                "team": "NO",
+                "value": 5
+              },
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 5
+              },
+              {
+                "player": "Zion Williamson",
+                "team": "NO",
+                "value": 4
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Payton Pritchard",
+                "team": "BOS",
+                "value": 7
+              },
+              {
+                "player": "Sam Merrill",
+                "team": "CLE",
+                "value": 5
+              },
+              {
+                "player": "Devin Booker",
+                "team": "PHX",
+                "value": 5
+              },
+              {
+                "player": "Paul George",
+                "team": "BOS",
+                "value": 4
+              },
+              {
+                "player": "Nikola Jokic",
+                "team": "DEN",
+                "value": 4
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [
+          {
+            "link": "https://www.espn.com/nba/story/_/id/50905088/warriors-stephen-curry-day-day-right-knee-bone-bruise",
+            "summary": "The Warriors say Stephen Curry will be listed as day-to-day because of a right knee bone bruise after an MRI on Monday revealed no structural damage.",
+            "title": "Warriors get good news, say Curry day-to-day with right knee bone bruise"
+          },
+          {
+            "link": "https://www.espn.com/soccer/story/_/id/50903491/timberwolves-kuminga-weeks-shoulder-sprain",
+            "summary": "Minnesota Timberwolves forward Jonathan Kuminga is expected to miss three to four weeks with an AC joint sprain in his right shoulder, league sources told ESPN's Shams Charania.",
+            "title": "Sources: Wolves expect Kuminga to miss 3 to 4 weeks with shoulder sprain"
+          },
+          {
+            "link": "https://www.espn.com/nba/story/_/id/50902680/sources-nuggets-granting-veteran-demar-derozan-release",
+            "summary": "The Nuggets granted veteran wing DeMar DeRozan his release on Monday, ending the partnership less than halfway through DeRozan's lone season in Denver.",
+            "title": "Nuggets release veteran DeRozan amid reduced role"
+          }
+        ],
+        "scoreboard": [
+          {
+            "date_sydney": "11:30 AM AEDT, Tue 29 Dec",
+            "home_team": "Toronto Raptors",
+            "home_team_score": 108,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "New Orleans Pelicans",
+            "visitor_team_score": 95
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Tue 29 Dec",
+            "home_team": "Boston Celtics",
+            "home_team_score": 134,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Cleveland Cavaliers",
+            "visitor_team_score": 120
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Tue 29 Dec",
+            "home_team": "Phoenix Suns",
+            "home_team_score": 110,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Golden State Warriors",
+            "visitor_team_score": 107
+          },
+          {
+            "date_sydney": "2:30 PM AEDT, Tue 29 Dec",
+            "home_team": "Denver Nuggets",
+            "home_team_score": 101,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Minnesota Timberwolves",
+            "visitor_team_score": 113
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 13,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 5,
+            "team": "San Antonio Spurs"
+          },
+          {
+            "length": 4,
+            "team": "Charlotte Hornets"
+          },
+          {
+            "length": 4,
+            "team": "Dallas Mavericks"
+          },
+          {
+            "length": 3,
+            "team": "Oklahoma City Thunder"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    },
+    "NBA_reel": {
+      "alt_text": "NBA overnight recap.",
+      "beats": [
+        "Rudy Gobert grabs 20 rebounds in Denver",
+        "New Orleans Pelicans 95-108 Toronto Raptors | Cleveland Cavaliers 120-134 Boston Celtics | Golden State Warriors 107-110 Phoenix Suns (+1 more)",
+        "Warriors get good news, say Curry day-to-day with right knee bone bruise",
+        "Full breakdown in today's carousel post",
+        "Minnesota are genuine title contenders: agree or disagree?"
+      ],
+      "caption": "Rudy Gobert pulled down 20 rebounds to dismantle Denver 113-101.\n\nMinnesota's interior dominance powered a convincing road victory over the Nuggets, neutralising Nikola Jokic's 32-point display. Elsewhere, the Boston Celtics earned a 134-120 win over Cleveland, fuelled by Payton Pritchard sinking seven three-pointers. Phoenix also held off Golden State 110-107 behind Devin Booker's 32 points, overcoming Brandon Williams' game-high 34.\n\nMinnesota's defence makes them a genuine championship favourite over Denver: agree or disagree?\n\nFollow along on Spor2u.\n\n#NBA #Timberwolves #Celtics #spor2u_",
+      "content_type": "overnight_reel",
+      "cover_text": "NBA: overnight in 60",
+      "format": "reel",
+      "has_real_pick": true,
+      "headline": "NBA overnight in 60",
+      "item_id": "2026-12-29-nba-overnight-reel",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-29-nba-overnight-reel",
+        "control_message_id": 373,
+        "cover": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba-overnight-reel/cover.jpg",
+        "cover_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba-overnight-reel/cover.jpg",
+        "message_ids": [
+          372,
+          373
+        ],
+        "video": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-29/2026-12-29-nba-overnight-reel/reel.mp4",
+        "video_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-29/2026-12-29-nba-overnight-reel/reel.mp4"
+      },
+      "source": {
+        "digest_caption": "Rudy Gobert pulled down 20 rebounds to dismantle Denver 113-101.\n\nMinnesota's interior dominance powered a convincing road victory over the Nuggets, neutralising Nikola Jokic's 32-point display. Elsewhere, the Boston Celtics earned a 134-120 win over Cleveland, fuelled by Payton Pritchard sinking seven three-pointers. Phoenix also held off Golden State 110-107 behind Devin Booker's 32 points, overcoming Brandon Williams' game-high 34.\n\nMinnesota's defence makes them a genuine championship favourite over Denver: agree or disagree?\n\nFollow along on Spor2u.\n\n#NBA #Timberwolves #Celtics #spor2u_",
+        "digest_item_id": "2026-12-29-nba",
+        "digest_slides": [
+          {
+            "body": "Minnesota dominated the glass to seal a 113-101 road win over the Nuggets.",
+            "kind": "stat",
+            "stat": "20",
+            "title": "Rudy Gobert grabs 20 rebounds in Denver"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "New Orleans Pelicans @ Toronto Raptors",
+                "value": "95-108"
+              },
+              {
+                "label": "Cleveland Cavaliers @ Boston Celtics",
+                "value": "120-134"
+              },
+              {
+                "label": "Golden State Warriors @ Phoenix Suns",
+                "value": "107-110"
+              },
+              {
+                "label": "Minnesota Timberwolves @ Denver Nuggets",
+                "value": "113-101"
+              }
+            ],
+            "title": "NBA Results",
+            "variant": ""
+          },
+          {
+            "body": "Stephen Curry is day-to-day with a right knee bone bruise after an MRI revealed no structural damage. Minnesota forward Jonathan Kuminga is expected to miss three to four weeks with a shoulder sprain, while the Nuggets have released veteran wing DeMar DeRozan.",
+            "kind": "stat",
+            "title": "In the news"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Brandon Williams (GS)",
+                "rank": 1,
+                "value": "34"
+              },
+              {
+                "label": "Devin Booker (PHX)",
+                "rank": 2,
+                "value": "32"
+              },
+              {
+                "label": "Nikola Jokic (DEN)",
+                "rank": 3,
+                "value": "32"
+              },
+              {
+                "label": "Payton Pritchard (BOS)",
+                "rank": 4,
+                "value": "28"
+              },
+              {
+                "label": "RJ Barrett (TOR)",
+                "rank": 5,
+                "value": "27"
+              }
+            ],
+            "title": "NBA Points Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Rudy Gobert (MIN)",
+                "rank": 1,
+                "value": "20"
+              },
+              {
+                "label": "Collin Murray-Boyles (TOR)",
+                "rank": 2,
+                "value": "13"
+              },
+              {
+                "label": "Charles Bassey (GS)",
+                "rank": 3,
+                "value": "13"
+              },
+              {
+                "label": "Jakob Poeltl (TOR)",
+                "rank": 4,
+                "value": "9"
+              },
+              {
+                "label": "Derik Queen (NO)",
+                "rank": 5,
+                "value": "9"
+              }
+            ],
+            "title": "NBA Rebounds Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Immanuel Quickley (TOR)",
+                "rank": 1,
+                "value": "11"
+              },
+              {
+                "label": "Jamal Murray (DEN)",
+                "rank": 2,
+                "value": "9"
+              },
+              {
+                "label": "Gui Santos (GS)",
+                "rank": 3,
+                "value": "8"
+              },
+              {
+                "label": "Jayson Tatum (BOS)",
+                "rank": 4,
+                "value": "7"
+              },
+              {
+                "label": "Derrick White (BOS)",
+                "rank": 5,
+                "value": "7"
+              }
+            ],
+            "title": "NBA Assists Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Herbert Jones (NO)",
+                "rank": 1,
+                "value": "5"
+              },
+              {
+                "label": "Paul George (BOS)",
+                "rank": 2,
+                "value": "5"
+              },
+              {
+                "label": "Dejounte Murray (PHX)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "Jordan Goodwin (PHX)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Kris Dunn (DEN)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Steals Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Herbert Jones (NO)",
+                "rank": 1,
+                "value": "3"
+              },
+              {
+                "label": "Marvin Bagley III (DEN)",
+                "rank": 2,
+                "value": "3"
+              },
+              {
+                "label": "Ayo Dosunmu (MIN)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "Derik Queen (NO)",
+                "rank": 4,
+                "value": "2"
+              },
+              {
+                "label": "Jordan Goodwin (PHX)",
+                "rank": 5,
+                "value": "2"
+              }
+            ],
+            "title": "NBA Blocks Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "RJ Barrett (TOR)",
+                "rank": 1,
+                "value": "6"
+              },
+              {
+                "label": "Yaxel Lendeborg (GS)",
+                "rank": 2,
+                "value": "6"
+              },
+              {
+                "label": "Jeremiah Fears (NO)",
+                "rank": 3,
+                "value": "5"
+              },
+              {
+                "label": "Jayson Tatum (BOS)",
+                "rank": 4,
+                "value": "5"
+              },
+              {
+                "label": "Zion Williamson (NO)",
+                "rank": 5,
+                "value": "4"
+              }
+            ],
+            "title": "Ball Security Watch",
+            "variant": "warning"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Payton Pritchard (BOS)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Sam Merrill (CLE)",
+                "rank": 2,
+                "value": "5"
+              },
+              {
+                "label": "Devin Booker (PHX)",
+                "rank": 3,
+                "value": "5"
+              },
+              {
+                "label": "Paul George (BOS)",
+                "rank": 4,
+                "value": "4"
+              },
+              {
+                "label": "Nikola Jokic (DEN)",
+                "rank": 5,
+                "value": "4"
+              }
+            ],
+            "title": "NBA 3-Pointers Made Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Boston Celtics",
+                "rank": 1,
+                "value": "W13"
+              },
+              {
+                "label": "San Antonio Spurs",
+                "rank": 2,
+                "value": "W5"
+              },
+              {
+                "label": "Charlotte Hornets",
+                "rank": 3,
+                "value": "W4"
+              },
+              {
+                "label": "Dallas Mavericks",
+                "rank": 4,
+                "value": "W4"
+              },
+              {
+                "label": "Oklahoma City Thunder",
+                "rank": 5,
+                "value": "W3"
+              }
+            ],
+            "title": "Win Streaks",
+            "variant": ""
+          },
+          {
+            "body": "A convincing 113-101 win in Denver shows their defence can dismantle the league's best teams.",
+            "title": "Minnesota are genuine title contenders: agree or disagree?"
+          }
+        ],
+        "digest_source": {
+          "assist_leaders": [],
+          "clean_sheets": [],
+          "extra": null,
+          "leaders": [
+            {
+              "leaders": [
+                {
+                  "player": "Brandon Williams",
+                  "team": "GS",
+                  "value": 34
+                },
+                {
+                  "player": "Devin Booker",
+                  "team": "PHX",
+                  "value": 32
+                },
+                {
+                  "player": "Nikola Jokic",
+                  "team": "DEN",
+                  "value": 32
+                },
+                {
+                  "player": "Payton Pritchard",
+                  "team": "BOS",
+                  "value": 28
+                },
+                {
+                  "player": "RJ Barrett",
+                  "team": "TOR",
+                  "value": 27
+                }
+              ],
+              "stat": "Points"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Rudy Gobert",
+                  "team": "MIN",
+                  "value": 20
+                },
+                {
+                  "player": "Collin Murray-Boyles",
+                  "team": "TOR",
+                  "value": 13
+                },
+                {
+                  "player": "Charles Bassey",
+                  "team": "GS",
+                  "value": 13
+                },
+                {
+                  "player": "Jakob Poeltl",
+                  "team": "TOR",
+                  "value": 9
+                },
+                {
+                  "player": "Derik Queen",
+                  "team": "NO",
+                  "value": 9
+                }
+              ],
+              "stat": "Rebounds"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Immanuel Quickley",
+                  "team": "TOR",
+                  "value": 11
+                },
+                {
+                  "player": "Jamal Murray",
+                  "team": "DEN",
+                  "value": 9
+                },
+                {
+                  "player": "Gui Santos",
+                  "team": "GS",
+                  "value": 8
+                },
+                {
+                  "player": "Jayson Tatum",
+                  "team": "BOS",
+                  "value": 7
+                },
+                {
+                  "player": "Derrick White",
+                  "team": "BOS",
+                  "value": 7
+                }
+              ],
+              "stat": "Assists"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Herbert Jones",
+                  "team": "NO",
+                  "value": 5
+                },
+                {
+                  "player": "Paul George",
+                  "team": "BOS",
+                  "value": 5
+                },
+                {
+                  "player": "Dejounte Murray",
+                  "team": "PHX",
+                  "value": 3
+                },
+                {
+                  "player": "Jordan Goodwin",
+                  "team": "PHX",
+                  "value": 3
+                },
+                {
+                  "player": "Kris Dunn",
+                  "team": "DEN",
+                  "value": 3
+                }
+              ],
+              "stat": "Steals"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Herbert Jones",
+                  "team": "NO",
+                  "value": 3
+                },
+                {
+                  "player": "Marvin Bagley III",
+                  "team": "DEN",
+                  "value": 3
+                },
+                {
+                  "player": "Ayo Dosunmu",
+                  "team": "MIN",
+                  "value": 3
+                },
+                {
+                  "player": "Derik Queen",
+                  "team": "NO",
+                  "value": 2
+                },
+                {
+                  "player": "Jordan Goodwin",
+                  "team": "PHX",
+                  "value": 2
+                }
+              ],
+              "stat": "Blocks"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "RJ Barrett",
+                  "team": "TOR",
+                  "value": 6
+                },
+                {
+                  "player": "Yaxel Lendeborg",
+                  "team": "GS",
+                  "value": 6
+                },
+                {
+                  "player": "Jeremiah Fears",
+                  "team": "NO",
+                  "value": 5
+                },
+                {
+                  "player": "Jayson Tatum",
+                  "team": "BOS",
+                  "value": 5
+                },
+                {
+                  "player": "Zion Williamson",
+                  "team": "NO",
+                  "value": 4
+                }
+              ],
+              "stat": "Turnovers"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Payton Pritchard",
+                  "team": "BOS",
+                  "value": 7
+                },
+                {
+                  "player": "Sam Merrill",
+                  "team": "CLE",
+                  "value": 5
+                },
+                {
+                  "player": "Devin Booker",
+                  "team": "PHX",
+                  "value": 5
+                },
+                {
+                  "player": "Paul George",
+                  "team": "BOS",
+                  "value": 4
+                },
+                {
+                  "player": "Nikola Jokic",
+                  "team": "DEN",
+                  "value": 4
+                }
+              ],
+              "stat": "3-Pointers Made"
+            }
+          ],
+          "league": "NBA",
+          "news": [
+            {
+              "link": "https://www.espn.com/nba/story/_/id/50905088/warriors-stephen-curry-day-day-right-knee-bone-bruise",
+              "summary": "The Warriors say Stephen Curry will be listed as day-to-day because of a right knee bone bruise after an MRI on Monday revealed no structural damage.",
+              "title": "Warriors get good news, say Curry day-to-day with right knee bone bruise"
+            },
+            {
+              "link": "https://www.espn.com/soccer/story/_/id/50903491/timberwolves-kuminga-weeks-shoulder-sprain",
+              "summary": "Minnesota Timberwolves forward Jonathan Kuminga is expected to miss three to four weeks with an AC joint sprain in his right shoulder, league sources told ESPN's Shams Charania.",
+              "title": "Sources: Wolves expect Kuminga to miss 3 to 4 weeks with shoulder sprain"
+            },
+            {
+              "link": "https://www.espn.com/nba/story/_/id/50902680/sources-nuggets-granting-veteran-demar-derozan-release",
+              "summary": "The Nuggets granted veteran wing DeMar DeRozan his release on Monday, ending the partnership less than halfway through DeRozan's lone season in Denver.",
+              "title": "Nuggets release veteran DeRozan amid reduced role"
+            }
+          ],
+          "scoreboard": [
+            {
+              "date_sydney": "11:30 AM AEDT, Tue 29 Dec",
+              "home_team": "Toronto Raptors",
+              "home_team_score": 108,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "New Orleans Pelicans",
+              "visitor_team_score": 95
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Tue 29 Dec",
+              "home_team": "Boston Celtics",
+              "home_team_score": 134,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Cleveland Cavaliers",
+              "visitor_team_score": 120
+            },
+            {
+              "date_sydney": "1:00 PM AEDT, Tue 29 Dec",
+              "home_team": "Phoenix Suns",
+              "home_team_score": 110,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Golden State Warriors",
+              "visitor_team_score": 107
+            },
+            {
+              "date_sydney": "2:30 PM AEDT, Tue 29 Dec",
+              "home_team": "Denver Nuggets",
+              "home_team_score": 101,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Minnesota Timberwolves",
+              "visitor_team_score": 113
+            }
+          ],
+          "win_streaks": [
+            {
+              "length": 13,
+              "team": "Boston Celtics"
+            },
+            {
+              "length": 5,
+              "team": "San Antonio Spurs"
+            },
+            {
+              "length": 4,
+              "team": "Charlotte Hornets"
+            },
+            {
+              "length": 4,
+              "team": "Dallas Mavericks"
+            },
+            {
+              "length": 3,
+              "team": "Oklahoma City Thunder"
+            }
+          ]
+        },
+        "has_real_pick": true,
+        "league": "NBA"
+      },
+      "status": "sent_for_approval",
+      "story_poll": {
+        "question": "A convincing 113-101 win in Denver shows their defence can dismantle the league's best teams."
       }
     }
   }
