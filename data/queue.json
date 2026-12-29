@@ -1,7 +1,11 @@
 {
   "date": "2026-12-30",
   "generated": [],
-  "last_attempt": {},
-  "last_notified": {},
+  "last_attempt": {
+    "EPL": "2026-12-30T09:01:30.053503+11:00"
+  },
+  "last_notified": {
+    "generate_EPL": "2026-12-30T09:01:53.596021+11:00"
+  },
   "posts": {}
 }
