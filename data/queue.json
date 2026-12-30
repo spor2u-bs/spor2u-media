@@ -1,12 +1,14 @@
 {
   "date": "2026-12-30",
   "generated": [
+    "AFL_preseason",
     "EPL",
     "EPL_reel",
     "NBA",
     "NBA_reel"
   ],
   "last_attempt": {
+    "AFL_preseason": "2026-12-30T21:01:31.535561+11:00",
     "EPL": "2026-12-30T09:46:14.522202+11:00",
     "EPL_reel": "2026-12-30T09:50:44.142892+11:00",
     "NBA": "2026-12-30T20:16:21.091423+11:00",
@@ -17,6 +19,284 @@
     "generate_NBA": "2026-12-30T19:02:28.346056+11:00"
   },
   "posts": {
+    "AFL_preseason": {
+      "alt_text": "The 2026 AFL final top 8, and a 2027 prediction prompt.",
+      "caption": "A look back at how the 2026 AFL season finished: 1. Fremantle, 2. Sydney, 3. Brisbane Lions, 4. Hawthorn, 5. Geelong, 6. Adelaide, 7. Melbourne, 8. Western Bulldogs. Round 1 of 2027 is 77 days away. Who do you have making the top 8 this time? Lock in your picks on Spor2u before the season starts.\n\n#afl #spor2u_",
+      "content_type": "preseason_top8",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "AFL pre-season: lock in your top 8",
+      "item_id": "2026-12-30-afl-preseason-top8",
+      "league": "AFL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-30-afl-preseason-top8",
+        "control_message_id": 424,
+        "message_ids": [
+          421,
+          422,
+          423,
+          424
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-afl-preseason-top8/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-afl-preseason-top8/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-afl-preseason-top8/slide_3.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-afl-preseason-top8/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-afl-preseason-top8/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-afl-preseason-top8/slide_3.png"
+        ]
+      },
+      "post_time": "21:00",
+      "slides": [
+        {
+          "body": "Here's how 2026 finished -- who backs it to repeat?",
+          "kind": "stat",
+          "title": "AFL 2027: lock in your top 8"
+        },
+        {
+          "kind": "list",
+          "league": "AFL",
+          "rows": [
+            {
+              "label": "Fremantle",
+              "rank": 1,
+              "value": "76 pts"
+            },
+            {
+              "label": "Sydney",
+              "rank": 2,
+              "value": "72 pts"
+            },
+            {
+              "label": "Brisbane Lions",
+              "rank": 3,
+              "value": "64 pts"
+            },
+            {
+              "label": "Hawthorn",
+              "rank": 4,
+              "value": "64 pts"
+            },
+            {
+              "label": "Geelong",
+              "rank": 5,
+              "value": "60 pts"
+            },
+            {
+              "label": "Adelaide",
+              "rank": 6,
+              "value": "60 pts"
+            },
+            {
+              "label": "Melbourne",
+              "rank": 7,
+              "value": "60 pts"
+            },
+            {
+              "label": "Western Bulldogs",
+              "rank": 8,
+              "value": "54 pts"
+            }
+          ],
+          "title": "2026 final top 8"
+        },
+        {
+          "body": "Lock in your 2027 top 8 before Round 1 (17 Mar).",
+          "title": "Your picks, your bragging rights."
+        }
+      ],
+      "slot": "AFL_preseason",
+      "source": {
+        "last_season_ladder": [
+          {
+            "drawn": 0,
+            "lost": 4,
+            "percentage": 137.214885954382,
+            "played": 23,
+            "points": 76,
+            "rank": 1,
+            "team": "Fremantle",
+            "won": 19
+          },
+          {
+            "drawn": 0,
+            "lost": 5,
+            "percentage": 136.062065275548,
+            "played": 23,
+            "points": 72,
+            "rank": 2,
+            "team": "Sydney",
+            "won": 18
+          },
+          {
+            "drawn": 0,
+            "lost": 7,
+            "percentage": 121.665043816943,
+            "played": 23,
+            "points": 64,
+            "rank": 3,
+            "team": "Brisbane Lions",
+            "won": 16
+          },
+          {
+            "drawn": 2,
+            "lost": 6,
+            "percentage": 120.148856990962,
+            "played": 23,
+            "points": 64,
+            "rank": 4,
+            "team": "Hawthorn",
+            "won": 15
+          },
+          {
+            "drawn": 0,
+            "lost": 8,
+            "percentage": 122.337662337662,
+            "played": 23,
+            "points": 60,
+            "rank": 5,
+            "team": "Geelong",
+            "won": 15
+          },
+          {
+            "drawn": 0,
+            "lost": 8,
+            "percentage": 117.306652244456,
+            "played": 23,
+            "points": 60,
+            "rank": 6,
+            "team": "Adelaide",
+            "won": 15
+          },
+          {
+            "drawn": 0,
+            "lost": 8,
+            "percentage": 109.623630300143,
+            "played": 23,
+            "points": 60,
+            "rank": 7,
+            "team": "Melbourne",
+            "won": 15
+          },
+          {
+            "drawn": 1,
+            "lost": 9,
+            "percentage": 95.4317269076305,
+            "played": 23,
+            "points": 54,
+            "rank": 8,
+            "team": "Western Bulldogs",
+            "won": 13
+          },
+          {
+            "drawn": 2,
+            "lost": 9,
+            "percentage": 102.380952380952,
+            "played": 23,
+            "points": 52,
+            "rank": 9,
+            "team": "Collingwood",
+            "won": 12
+          },
+          {
+            "drawn": 1,
+            "lost": 10,
+            "percentage": 101.466127401416,
+            "played": 23,
+            "points": 50,
+            "rank": 10,
+            "team": "Carlton",
+            "won": 12
+          },
+          {
+            "drawn": 0,
+            "lost": 13,
+            "percentage": 102.836879432624,
+            "played": 23,
+            "points": 40,
+            "rank": 11,
+            "team": "St Kilda",
+            "won": 10
+          },
+          {
+            "drawn": 0,
+            "lost": 13,
+            "percentage": 98.9498806682578,
+            "played": 23,
+            "points": 40,
+            "rank": 12,
+            "team": "Greater Western Sydney",
+            "won": 10
+          },
+          {
+            "drawn": 0,
+            "lost": 14,
+            "percentage": 94.5018796992481,
+            "played": 23,
+            "points": 36,
+            "rank": 13,
+            "team": "Gold Coast",
+            "won": 9
+          },
+          {
+            "drawn": 0,
+            "lost": 14,
+            "percentage": 88.8275862068966,
+            "played": 23,
+            "points": 36,
+            "rank": 14,
+            "team": "North Melbourne",
+            "won": 9
+          },
+          {
+            "drawn": 0,
+            "lost": 16,
+            "percentage": 88.0859375,
+            "played": 23,
+            "points": 28,
+            "rank": 15,
+            "team": "Port Adelaide",
+            "won": 7
+          },
+          {
+            "drawn": 0,
+            "lost": 19,
+            "percentage": 69.224174882126,
+            "played": 23,
+            "points": 16,
+            "rank": 16,
+            "team": "West Coast",
+            "won": 4
+          },
+          {
+            "drawn": 0,
+            "lost": 20,
+            "percentage": 62.4947324062368,
+            "played": 23,
+            "points": 12,
+            "rank": 17,
+            "team": "Richmond",
+            "won": 3
+          },
+          {
+            "drawn": 0,
+            "lost": 21,
+            "percentage": 64.6085552865214,
+            "played": 23,
+            "points": 8,
+            "rank": 18,
+            "team": "Essendon",
+            "won": 2
+          }
+        ],
+        "last_year": 2026,
+        "league": "AFL",
+        "round1_date": "2027-03-17"
+      },
+      "status": "sent_for_approval"
+    },
     "EPL": {
       "alt_text": "EPL daily update: results, news and stats.",
       "caption": "Leeds United crushed Hull City 5-0 away from home.\n\nDominic Calvert-Lewin sits on 10 goals for the campaign, joint-second behind Erling Haaland in the Golden Boot race. Meanwhile, Manchester City stalled in a scoreless draw against Everton, where James Garner shone and Rayan Cherki struggled to make an impact. Elsewhere, Tottenham were held to a 1-1 draw with Brighton to complete a dramatic round of fixtures.\n\nArsenal trusting teenager Max Dowman proves they have the edge to retain the title while City slip up — agree or disagree?\n\nFollow along on Spor2u.\n\n#PremierLeague #LUFC #ManCity #Everton #spor2u_",
