@@ -5,14 +5,16 @@
     "EPL",
     "EPL_reel",
     "NBA",
-    "NBA_reel"
+    "NBA_reel",
+    "NRL_preseason"
   ],
   "last_attempt": {
     "AFL_preseason": "2026-12-30T21:01:31.535561+11:00",
     "EPL": "2026-12-30T09:46:14.522202+11:00",
     "EPL_reel": "2026-12-30T09:50:44.142892+11:00",
     "NBA": "2026-12-30T20:16:21.091423+11:00",
-    "NBA_reel": "2026-12-30T20:32:27.484264+11:00"
+    "NBA_reel": "2026-12-30T20:32:27.484264+11:00",
+    "NRL_preseason": "2026-12-30T21:31:29.171461+11:00"
   },
   "last_notified": {
     "generate_EPL": "2026-12-30T09:01:53.596021+11:00",
@@ -4517,6 +4519,308 @@
       "story_poll": {
         "question": "Restricting Sacramento to 85 points shows genuine title quality -- agree or push back?"
       }
+    },
+    "NRL_preseason": {
+      "alt_text": "The 2026 NRL final top 8, and a 2027 prediction prompt.",
+      "caption": "A look back at how the 2026 NRL season finished: 1. Panthers, 2. Roosters, 3. Warriors, 4. Dolphins, 5. Knights, 6. Sharks, 7. Rabbitohs, 8. Cowboys. Round 1 of 2027 is 60 days away. Who do you have making the top 8 this time? Lock in your picks on Spor2u before the season starts.\n\n#nrl #spor2u_",
+      "content_type": "preseason_top8",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NRL pre-season: lock in your top 8",
+      "item_id": "2026-12-30-nrl-preseason-top8",
+      "league": "NRL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-30-nrl-preseason-top8",
+        "control_message_id": 428,
+        "message_ids": [
+          425,
+          426,
+          427,
+          428
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nrl-preseason-top8/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nrl-preseason-top8/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nrl-preseason-top8/slide_3.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nrl-preseason-top8/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nrl-preseason-top8/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nrl-preseason-top8/slide_3.png"
+        ]
+      },
+      "post_time": "21:30",
+      "slides": [
+        {
+          "body": "Here's how 2026 finished -- who backs it to repeat?",
+          "kind": "stat",
+          "title": "NRL 2027: lock in your top 8"
+        },
+        {
+          "kind": "list",
+          "league": "NRL",
+          "rows": [
+            {
+              "label": "Panthers",
+              "rank": 1,
+              "value": "38 pts"
+            },
+            {
+              "label": "Roosters",
+              "rank": 2,
+              "value": "38 pts"
+            },
+            {
+              "label": "Warriors",
+              "rank": 3,
+              "value": "36 pts"
+            },
+            {
+              "label": "Dolphins",
+              "rank": 4,
+              "value": "36 pts"
+            },
+            {
+              "label": "Knights",
+              "rank": 5,
+              "value": "34 pts"
+            },
+            {
+              "label": "Sharks",
+              "rank": 6,
+              "value": "30 pts"
+            },
+            {
+              "label": "Rabbitohs",
+              "rank": 7,
+              "value": "28 pts"
+            },
+            {
+              "label": "Cowboys",
+              "rank": 8,
+              "value": "26 pts"
+            }
+          ],
+          "title": "2026 final top 8"
+        },
+        {
+          "body": "Lock in your 2027 top 8 before Round 1 (28 Feb).",
+          "title": "Your picks, your bragging rights."
+        }
+      ],
+      "slot": "NRL_preseason",
+      "source": {
+        "last_season_ladder": [
+          {
+            "against": 381,
+            "differential": 335,
+            "drawn": 0,
+            "for": 716,
+            "lost": 7,
+            "played": 26,
+            "points": 38,
+            "rank": 1,
+            "team": "Panthers",
+            "won": 19
+          },
+          {
+            "against": 568,
+            "differential": 164,
+            "drawn": 0,
+            "for": 732,
+            "lost": 9,
+            "played": 28,
+            "points": 38,
+            "rank": 2,
+            "team": "Roosters",
+            "won": 19
+          },
+          {
+            "against": 456,
+            "differential": 298,
+            "drawn": 0,
+            "for": 754,
+            "lost": 8,
+            "played": 26,
+            "points": 36,
+            "rank": 3,
+            "team": "Warriors",
+            "won": 18
+          },
+          {
+            "against": 558,
+            "differential": 150,
+            "drawn": 0,
+            "for": 708,
+            "lost": 8,
+            "played": 26,
+            "points": 36,
+            "rank": 4,
+            "team": "Dolphins",
+            "won": 18
+          },
+          {
+            "against": 644,
+            "differential": 61,
+            "drawn": 0,
+            "for": 705,
+            "lost": 11,
+            "played": 28,
+            "points": 34,
+            "rank": 5,
+            "team": "Knights",
+            "won": 17
+          },
+          {
+            "against": 584,
+            "differential": 124,
+            "drawn": 0,
+            "for": 708,
+            "lost": 11,
+            "played": 26,
+            "points": 30,
+            "rank": 6,
+            "team": "Sharks",
+            "won": 15
+          },
+          {
+            "against": 601,
+            "differential": 103,
+            "drawn": 0,
+            "for": 704,
+            "lost": 11,
+            "played": 25,
+            "points": 28,
+            "rank": 7,
+            "team": "Rabbitohs",
+            "won": 14
+          },
+          {
+            "against": 678,
+            "differential": -94,
+            "drawn": 0,
+            "for": 584,
+            "lost": 12,
+            "played": 25,
+            "points": 26,
+            "rank": 8,
+            "team": "Cowboys",
+            "won": 13
+          },
+          {
+            "against": 524,
+            "differential": 99,
+            "drawn": 0,
+            "for": 623,
+            "lost": 13,
+            "played": 24,
+            "points": 22,
+            "rank": 9,
+            "team": "Sea Eagles",
+            "won": 11
+          },
+          {
+            "against": 576,
+            "differential": 17,
+            "drawn": 0,
+            "for": 593,
+            "lost": 13,
+            "played": 24,
+            "points": 22,
+            "rank": 10,
+            "team": "Storm",
+            "won": 11
+          },
+          {
+            "against": 626,
+            "differential": -45,
+            "drawn": 0,
+            "for": 581,
+            "lost": 13,
+            "played": 24,
+            "points": 22,
+            "rank": 11,
+            "team": "Raiders",
+            "won": 11
+          },
+          {
+            "against": 536,
+            "differential": -60,
+            "drawn": 0,
+            "for": 476,
+            "lost": 13,
+            "played": 24,
+            "points": 22,
+            "rank": 12,
+            "team": "Bulldogs",
+            "won": 11
+          },
+          {
+            "against": 678,
+            "differential": -181,
+            "drawn": 0,
+            "for": 497,
+            "lost": 15,
+            "played": 24,
+            "points": 18,
+            "rank": 13,
+            "team": "Eels",
+            "won": 9
+          },
+          {
+            "against": 677,
+            "differential": -206,
+            "drawn": 0,
+            "for": 471,
+            "lost": 16,
+            "played": 24,
+            "points": 16,
+            "rank": 14,
+            "team": "Broncos",
+            "won": 8
+          },
+          {
+            "against": 699,
+            "differential": -254,
+            "drawn": 0,
+            "for": 445,
+            "lost": 16,
+            "played": 24,
+            "points": 16,
+            "rank": 15,
+            "team": "Wests Tigers",
+            "won": 8
+          },
+          {
+            "against": 663,
+            "differential": -186,
+            "drawn": 0,
+            "for": 477,
+            "lost": 18,
+            "played": 24,
+            "points": 12,
+            "rank": 16,
+            "team": "Titans",
+            "won": 6
+          },
+          {
+            "against": 717,
+            "differential": -325,
+            "drawn": 0,
+            "for": 392,
+            "lost": 19,
+            "played": 24,
+            "points": 10,
+            "rank": 17,
+            "team": "Dragons",
+            "won": 5
+          }
+        ],
+        "last_year": 2026,
+        "league": "NRL",
+        "round1_date": "2027-02-28"
+      },
+      "status": "sent_for_approval"
     }
   }
 }
