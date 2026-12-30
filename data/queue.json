@@ -2,12 +2,15 @@
   "date": "2026-12-30",
   "generated": [
     "EPL",
-    "EPL_reel"
+    "EPL_reel",
+    "NBA",
+    "NBA_reel"
   ],
   "last_attempt": {
     "EPL": "2026-12-30T09:46:14.522202+11:00",
     "EPL_reel": "2026-12-30T09:50:44.142892+11:00",
-    "NBA": "2026-12-30T19:39:25.337065+11:00"
+    "NBA": "2026-12-30T20:16:21.091423+11:00",
+    "NBA_reel": "2026-12-30T20:32:27.484264+11:00"
   },
   "last_notified": {
     "generate_EPL": "2026-12-30T09:01:53.596021+11:00",
@@ -2830,6 +2833,1409 @@
       "status": "sent_for_approval",
       "story_poll": {
         "question": "Arteta trusting special young talent like Max Dowman keeps the Gunners ahead of the chasing pack."
+      }
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Philadelphia held Sacramento to 85 points in a 43-point road demolition.\n\nThe 76ers cruised to a 128-85 win behind LeBron James's 11 assists and Adem Bona pulling down 13 rebounds. Elsewhere, Cooper Flagg put up a monster 39-point, 10-assist, three-block stat line in Dallas's 115-99 win over Miami, while Shai Gilgeous-Alexander and Luka Doncic each poured in 40 points. Victor Wembanyama also made his presence felt at the rim with seven blocks to lead San Antonio past Memphis 123-104.\n\nRestricting any team to 85 points proves Philadelphia's defence is the league's genuine championship benchmark -- agree or push back?\n\nFollow along on Spor2u.\n\n#NBA #Sixers #SacramentoKings #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-30-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-30-nba",
+        "control_message_id": 402,
+        "message_ids": [
+          390,
+          391,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_11.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba/slide_12.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_11.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba/slide_12.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "The 76ers dominated on the road, keeping the Kings to just 85 points.",
+          "kind": "stat",
+          "stat": "85",
+          "title": "Philadelphia crush Sacramento 128 to 85"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Chicago Bulls @ Atlanta Hawks",
+              "value": "111-112"
+            },
+            {
+              "label": "Orlando Magic @ Charlotte Hornets",
+              "value": "79-102"
+            },
+            {
+              "label": "LA Clippers @ Indiana Pacers",
+              "value": "118-120"
+            },
+            {
+              "label": "Miami Heat @ Dallas Mavericks",
+              "value": "99-115"
+            },
+            {
+              "label": "San Antonio Spurs @ Memphis Grizzlies",
+              "value": "123-104"
+            },
+            {
+              "label": "Milwaukee Bucks @ Oklahoma City Thunder",
+              "value": "104-116"
+            },
+            {
+              "label": "Brooklyn Nets @ Portland Trail Blazers",
+              "value": "118-132"
+            },
+            {
+              "label": "Philadelphia 76ers @ Sacramento Kings",
+              "value": "128-85"
+            }
+          ],
+          "title": "NBA Results (1/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Houston Rockets @ Los Angeles Lakers",
+              "value": "113-131"
+            }
+          ],
+          "title": "NBA Results (2/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 1,
+              "value": "40"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 2,
+              "value": "40"
+            },
+            {
+              "label": "Cooper Flagg (DAL)",
+              "rank": 3,
+              "value": "39"
+            },
+            {
+              "label": "Deni Avdija (POR)",
+              "rank": 4,
+              "value": "34"
+            },
+            {
+              "label": "Alperen Sengun (HOU)",
+              "rank": 5,
+              "value": "30"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Donovan Clingan (POR)",
+              "rank": 1,
+              "value": "16"
+            },
+            {
+              "label": "Dyson Daniels (ATL)",
+              "rank": 2,
+              "value": "15"
+            },
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 3,
+              "value": "14"
+            },
+            {
+              "label": "Adem Bona (PHI)",
+              "rank": 4,
+              "value": "13"
+            },
+            {
+              "label": "Josh Giddey (CHI)",
+              "rank": 5,
+              "value": "11"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Josh Giddey (CHI)",
+              "rank": 1,
+              "value": "12"
+            },
+            {
+              "label": "LeBron James (PHI)",
+              "rank": 2,
+              "value": "11"
+            },
+            {
+              "label": "Cooper Flagg (DAL)",
+              "rank": 3,
+              "value": "10"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 4,
+              "value": "10"
+            },
+            {
+              "label": "Andrew Nembhard (IND)",
+              "rank": 5,
+              "value": "9"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Dyson Daniels (ATL)",
+              "rank": 1,
+              "value": "5"
+            },
+            {
+              "label": "Kingston Flemings (ATL)",
+              "rank": 2,
+              "value": "4"
+            },
+            {
+              "label": "Jock Landale (ATL)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Jalen Suggs (ORL)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Aaron Nesmith (IND)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Naz Reid (CHA)",
+              "rank": 2,
+              "value": "3"
+            },
+            {
+              "label": "Cooper Flagg (DAL)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Klay Thompson (MIA)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Walker Kessler (LAL)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Josh Giddey (CHI)",
+              "rank": 1,
+              "value": "8"
+            },
+            {
+              "label": "Alperen Sengun (HOU)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Giannis Antetokounmpo (MIA)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "CJ McCollum (ATL)",
+              "rank": 4,
+              "value": "4"
+            },
+            {
+              "label": "Bam Adebayo (MIA)",
+              "rank": 5,
+              "value": "4"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Quentin Grimes (LAL)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Reed Sheppard (HOU)",
+              "rank": 2,
+              "value": "7"
+            },
+            {
+              "label": "Nickeil Alexander-Walker (ATL)",
+              "rank": 3,
+              "value": "6"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 4,
+              "value": "6"
+            },
+            {
+              "label": "Cooper Flagg (DAL)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W13"
+            },
+            {
+              "label": "San Antonio Spurs",
+              "rank": 2,
+              "value": "W6"
+            },
+            {
+              "label": "Charlotte Hornets",
+              "rank": 3,
+              "value": "W5"
+            },
+            {
+              "label": "Dallas Mavericks",
+              "rank": 4,
+              "value": "W5"
+            },
+            {
+              "label": "Oklahoma City Thunder",
+              "rank": 5,
+              "value": "W4"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "Restricting Sacramento to 85 points shows genuine title quality -- agree or push back?",
+          "title": "Philadelphia's defence is the league's absolute benchmark"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": null,
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 40
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 40
+              },
+              {
+                "player": "Cooper Flagg",
+                "team": "DAL",
+                "value": 39
+              },
+              {
+                "player": "Deni Avdija",
+                "team": "POR",
+                "value": 34
+              },
+              {
+                "player": "Alperen Sengun",
+                "team": "HOU",
+                "value": 30
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Donovan Clingan",
+                "team": "POR",
+                "value": 16
+              },
+              {
+                "player": "Dyson Daniels",
+                "team": "ATL",
+                "value": 15
+              },
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 14
+              },
+              {
+                "player": "Adem Bona",
+                "team": "PHI",
+                "value": 13
+              },
+              {
+                "player": "Josh Giddey",
+                "team": "CHI",
+                "value": 11
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Josh Giddey",
+                "team": "CHI",
+                "value": 12
+              },
+              {
+                "player": "LeBron James",
+                "team": "PHI",
+                "value": 11
+              },
+              {
+                "player": "Cooper Flagg",
+                "team": "DAL",
+                "value": 10
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 10
+              },
+              {
+                "player": "Andrew Nembhard",
+                "team": "IND",
+                "value": 9
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Dyson Daniels",
+                "team": "ATL",
+                "value": 5
+              },
+              {
+                "player": "Kingston Flemings",
+                "team": "ATL",
+                "value": 4
+              },
+              {
+                "player": "Jock Landale",
+                "team": "ATL",
+                "value": 3
+              },
+              {
+                "player": "Jalen Suggs",
+                "team": "ORL",
+                "value": 3
+              },
+              {
+                "player": "Aaron Nesmith",
+                "team": "IND",
+                "value": 3
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 7
+              },
+              {
+                "player": "Naz Reid",
+                "team": "CHA",
+                "value": 3
+              },
+              {
+                "player": "Cooper Flagg",
+                "team": "DAL",
+                "value": 3
+              },
+              {
+                "player": "Klay Thompson",
+                "team": "MIA",
+                "value": 3
+              },
+              {
+                "player": "Walker Kessler",
+                "team": "LAL",
+                "value": 3
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Josh Giddey",
+                "team": "CHI",
+                "value": 8
+              },
+              {
+                "player": "Alperen Sengun",
+                "team": "HOU",
+                "value": 6
+              },
+              {
+                "player": "Giannis Antetokounmpo",
+                "team": "MIA",
+                "value": 5
+              },
+              {
+                "player": "CJ McCollum",
+                "team": "ATL",
+                "value": 4
+              },
+              {
+                "player": "Bam Adebayo",
+                "team": "MIA",
+                "value": 4
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Quentin Grimes",
+                "team": "LAL",
+                "value": 7
+              },
+              {
+                "player": "Reed Sheppard",
+                "team": "HOU",
+                "value": 7
+              },
+              {
+                "player": "Nickeil Alexander-Walker",
+                "team": "ATL",
+                "value": 6
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 6
+              },
+              {
+                "player": "Cooper Flagg",
+                "team": "DAL",
+                "value": 5
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [],
+        "scoreboard": [
+          {
+            "date_sydney": "11:00 AM AEDT, Wed 30 Dec",
+            "home_team": "Atlanta Hawks",
+            "home_team_score": 112,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Chicago Bulls",
+            "visitor_team_score": 111
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Wed 30 Dec",
+            "home_team": "Charlotte Hornets",
+            "home_team_score": 102,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Orlando Magic",
+            "visitor_team_score": 79
+          },
+          {
+            "date_sydney": "11:00 AM AEDT, Wed 30 Dec",
+            "home_team": "Indiana Pacers",
+            "home_team_score": 120,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "LA Clippers",
+            "visitor_team_score": 118
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Wed 30 Dec",
+            "home_team": "Dallas Mavericks",
+            "home_team_score": 115,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Miami Heat",
+            "visitor_team_score": 99
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Wed 30 Dec",
+            "home_team": "Memphis Grizzlies",
+            "home_team_score": 104,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "San Antonio Spurs",
+            "visitor_team_score": 123
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Wed 30 Dec",
+            "home_team": "Oklahoma City Thunder",
+            "home_team_score": 116,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Milwaukee Bucks",
+            "visitor_team_score": 104
+          },
+          {
+            "date_sydney": "2:00 PM AEDT, Wed 30 Dec",
+            "home_team": "Portland Trail Blazers",
+            "home_team_score": 132,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Brooklyn Nets",
+            "visitor_team_score": 118
+          },
+          {
+            "date_sydney": "2:00 PM AEDT, Wed 30 Dec",
+            "home_team": "Sacramento Kings",
+            "home_team_score": 85,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Philadelphia 76ers",
+            "visitor_team_score": 128
+          },
+          {
+            "date_sydney": "2:30 PM AEDT, Wed 30 Dec",
+            "home_team": "Los Angeles Lakers",
+            "home_team_score": 131,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Houston Rockets",
+            "visitor_team_score": 113
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 13,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 6,
+            "team": "San Antonio Spurs"
+          },
+          {
+            "length": 5,
+            "team": "Charlotte Hornets"
+          },
+          {
+            "length": 5,
+            "team": "Dallas Mavericks"
+          },
+          {
+            "length": 4,
+            "team": "Oklahoma City Thunder"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    },
+    "NBA_reel": {
+      "alt_text": "NBA overnight recap.",
+      "beats": [
+        "Philadelphia crush Sacramento 128 to 85",
+        "Chicago Bulls 111-112 Atlanta Hawks | Orlando Magic 79-102 Charlotte Hornets | LA Clippers 118-120 Indiana Pacers (+6 more)",
+        "Full breakdown in today's carousel post",
+        "Philadelphia's defence is the league's absolute benchmark"
+      ],
+      "caption": "Philadelphia held Sacramento to 85 points in a 43-point road demolition.\n\nThe 76ers cruised to a 128-85 win behind LeBron James's 11 assists and Adem Bona pulling down 13 rebounds. Elsewhere, Cooper Flagg put up a monster 39-point, 10-assist, three-block stat line in Dallas's 115-99 win over Miami, while Shai Gilgeous-Alexander and Luka Doncic each poured in 40 points. Victor Wembanyama also made his presence felt at the rim with seven blocks to lead San Antonio past Memphis 123-104.\n\nRestricting any team to 85 points proves Philadelphia's defence is the league's genuine championship benchmark -- agree or push back?\n\nFollow along on Spor2u.\n\n#NBA #Sixers #SacramentoKings #spor2u_",
+      "content_type": "overnight_reel",
+      "cover_text": "NBA: overnight in 60",
+      "format": "reel",
+      "has_real_pick": true,
+      "headline": "NBA overnight in 60",
+      "item_id": "2026-12-30-nba-overnight-reel",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-30-nba-overnight-reel",
+        "control_message_id": 404,
+        "cover": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba-overnight-reel/cover.jpg",
+        "cover_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba-overnight-reel/cover.jpg",
+        "message_ids": [
+          403,
+          404
+        ],
+        "video": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-30/2026-12-30-nba-overnight-reel/reel.mp4",
+        "video_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-30/2026-12-30-nba-overnight-reel/reel.mp4"
+      },
+      "source": {
+        "digest_caption": "Philadelphia held Sacramento to 85 points in a 43-point road demolition.\n\nThe 76ers cruised to a 128-85 win behind LeBron James's 11 assists and Adem Bona pulling down 13 rebounds. Elsewhere, Cooper Flagg put up a monster 39-point, 10-assist, three-block stat line in Dallas's 115-99 win over Miami, while Shai Gilgeous-Alexander and Luka Doncic each poured in 40 points. Victor Wembanyama also made his presence felt at the rim with seven blocks to lead San Antonio past Memphis 123-104.\n\nRestricting any team to 85 points proves Philadelphia's defence is the league's genuine championship benchmark -- agree or push back?\n\nFollow along on Spor2u.\n\n#NBA #Sixers #SacramentoKings #spor2u_",
+        "digest_item_id": "2026-12-30-nba",
+        "digest_slides": [
+          {
+            "body": "The 76ers dominated on the road, keeping the Kings to just 85 points.",
+            "kind": "stat",
+            "stat": "85",
+            "title": "Philadelphia crush Sacramento 128 to 85"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Chicago Bulls @ Atlanta Hawks",
+                "value": "111-112"
+              },
+              {
+                "label": "Orlando Magic @ Charlotte Hornets",
+                "value": "79-102"
+              },
+              {
+                "label": "LA Clippers @ Indiana Pacers",
+                "value": "118-120"
+              },
+              {
+                "label": "Miami Heat @ Dallas Mavericks",
+                "value": "99-115"
+              },
+              {
+                "label": "San Antonio Spurs @ Memphis Grizzlies",
+                "value": "123-104"
+              },
+              {
+                "label": "Milwaukee Bucks @ Oklahoma City Thunder",
+                "value": "104-116"
+              },
+              {
+                "label": "Brooklyn Nets @ Portland Trail Blazers",
+                "value": "118-132"
+              },
+              {
+                "label": "Philadelphia 76ers @ Sacramento Kings",
+                "value": "128-85"
+              }
+            ],
+            "title": "NBA Results (1/2)",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Houston Rockets @ Los Angeles Lakers",
+                "value": "113-131"
+              }
+            ],
+            "title": "NBA Results (2/2)",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Shai Gilgeous-Alexander (OKC)",
+                "rank": 1,
+                "value": "40"
+              },
+              {
+                "label": "Luka Doncic (LAL)",
+                "rank": 2,
+                "value": "40"
+              },
+              {
+                "label": "Cooper Flagg (DAL)",
+                "rank": 3,
+                "value": "39"
+              },
+              {
+                "label": "Deni Avdija (POR)",
+                "rank": 4,
+                "value": "34"
+              },
+              {
+                "label": "Alperen Sengun (HOU)",
+                "rank": 5,
+                "value": "30"
+              }
+            ],
+            "title": "NBA Points Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Donovan Clingan (POR)",
+                "rank": 1,
+                "value": "16"
+              },
+              {
+                "label": "Dyson Daniels (ATL)",
+                "rank": 2,
+                "value": "15"
+              },
+              {
+                "label": "Walker Kessler (LAL)",
+                "rank": 3,
+                "value": "14"
+              },
+              {
+                "label": "Adem Bona (PHI)",
+                "rank": 4,
+                "value": "13"
+              },
+              {
+                "label": "Josh Giddey (CHI)",
+                "rank": 5,
+                "value": "11"
+              }
+            ],
+            "title": "NBA Rebounds Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Josh Giddey (CHI)",
+                "rank": 1,
+                "value": "12"
+              },
+              {
+                "label": "LeBron James (PHI)",
+                "rank": 2,
+                "value": "11"
+              },
+              {
+                "label": "Cooper Flagg (DAL)",
+                "rank": 3,
+                "value": "10"
+              },
+              {
+                "label": "Luka Doncic (LAL)",
+                "rank": 4,
+                "value": "10"
+              },
+              {
+                "label": "Andrew Nembhard (IND)",
+                "rank": 5,
+                "value": "9"
+              }
+            ],
+            "title": "NBA Assists Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Dyson Daniels (ATL)",
+                "rank": 1,
+                "value": "5"
+              },
+              {
+                "label": "Kingston Flemings (ATL)",
+                "rank": 2,
+                "value": "4"
+              },
+              {
+                "label": "Jock Landale (ATL)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "Jalen Suggs (ORL)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Aaron Nesmith (IND)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Steals Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Victor Wembanyama (SA)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Naz Reid (CHA)",
+                "rank": 2,
+                "value": "3"
+              },
+              {
+                "label": "Cooper Flagg (DAL)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "Klay Thompson (MIA)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Walker Kessler (LAL)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Blocks Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Josh Giddey (CHI)",
+                "rank": 1,
+                "value": "8"
+              },
+              {
+                "label": "Alperen Sengun (HOU)",
+                "rank": 2,
+                "value": "6"
+              },
+              {
+                "label": "Giannis Antetokounmpo (MIA)",
+                "rank": 3,
+                "value": "5"
+              },
+              {
+                "label": "CJ McCollum (ATL)",
+                "rank": 4,
+                "value": "4"
+              },
+              {
+                "label": "Bam Adebayo (MIA)",
+                "rank": 5,
+                "value": "4"
+              }
+            ],
+            "title": "Ball Security Watch",
+            "variant": "warning"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Quentin Grimes (LAL)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Reed Sheppard (HOU)",
+                "rank": 2,
+                "value": "7"
+              },
+              {
+                "label": "Nickeil Alexander-Walker (ATL)",
+                "rank": 3,
+                "value": "6"
+              },
+              {
+                "label": "Luka Doncic (LAL)",
+                "rank": 4,
+                "value": "6"
+              },
+              {
+                "label": "Cooper Flagg (DAL)",
+                "rank": 5,
+                "value": "5"
+              }
+            ],
+            "title": "NBA 3-Pointers Made Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Boston Celtics",
+                "rank": 1,
+                "value": "W13"
+              },
+              {
+                "label": "San Antonio Spurs",
+                "rank": 2,
+                "value": "W6"
+              },
+              {
+                "label": "Charlotte Hornets",
+                "rank": 3,
+                "value": "W5"
+              },
+              {
+                "label": "Dallas Mavericks",
+                "rank": 4,
+                "value": "W5"
+              },
+              {
+                "label": "Oklahoma City Thunder",
+                "rank": 5,
+                "value": "W4"
+              }
+            ],
+            "title": "Win Streaks",
+            "variant": ""
+          },
+          {
+            "body": "Restricting Sacramento to 85 points shows genuine title quality -- agree or push back?",
+            "title": "Philadelphia's defence is the league's absolute benchmark"
+          }
+        ],
+        "digest_source": {
+          "assist_leaders": [],
+          "clean_sheets": [],
+          "extra": null,
+          "leaders": [
+            {
+              "leaders": [
+                {
+                  "player": "Shai Gilgeous-Alexander",
+                  "team": "OKC",
+                  "value": 40
+                },
+                {
+                  "player": "Luka Doncic",
+                  "team": "LAL",
+                  "value": 40
+                },
+                {
+                  "player": "Cooper Flagg",
+                  "team": "DAL",
+                  "value": 39
+                },
+                {
+                  "player": "Deni Avdija",
+                  "team": "POR",
+                  "value": 34
+                },
+                {
+                  "player": "Alperen Sengun",
+                  "team": "HOU",
+                  "value": 30
+                }
+              ],
+              "stat": "Points"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Donovan Clingan",
+                  "team": "POR",
+                  "value": 16
+                },
+                {
+                  "player": "Dyson Daniels",
+                  "team": "ATL",
+                  "value": 15
+                },
+                {
+                  "player": "Walker Kessler",
+                  "team": "LAL",
+                  "value": 14
+                },
+                {
+                  "player": "Adem Bona",
+                  "team": "PHI",
+                  "value": 13
+                },
+                {
+                  "player": "Josh Giddey",
+                  "team": "CHI",
+                  "value": 11
+                }
+              ],
+              "stat": "Rebounds"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Josh Giddey",
+                  "team": "CHI",
+                  "value": 12
+                },
+                {
+                  "player": "LeBron James",
+                  "team": "PHI",
+                  "value": 11
+                },
+                {
+                  "player": "Cooper Flagg",
+                  "team": "DAL",
+                  "value": 10
+                },
+                {
+                  "player": "Luka Doncic",
+                  "team": "LAL",
+                  "value": 10
+                },
+                {
+                  "player": "Andrew Nembhard",
+                  "team": "IND",
+                  "value": 9
+                }
+              ],
+              "stat": "Assists"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Dyson Daniels",
+                  "team": "ATL",
+                  "value": 5
+                },
+                {
+                  "player": "Kingston Flemings",
+                  "team": "ATL",
+                  "value": 4
+                },
+                {
+                  "player": "Jock Landale",
+                  "team": "ATL",
+                  "value": 3
+                },
+                {
+                  "player": "Jalen Suggs",
+                  "team": "ORL",
+                  "value": 3
+                },
+                {
+                  "player": "Aaron Nesmith",
+                  "team": "IND",
+                  "value": 3
+                }
+              ],
+              "stat": "Steals"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Victor Wembanyama",
+                  "team": "SA",
+                  "value": 7
+                },
+                {
+                  "player": "Naz Reid",
+                  "team": "CHA",
+                  "value": 3
+                },
+                {
+                  "player": "Cooper Flagg",
+                  "team": "DAL",
+                  "value": 3
+                },
+                {
+                  "player": "Klay Thompson",
+                  "team": "MIA",
+                  "value": 3
+                },
+                {
+                  "player": "Walker Kessler",
+                  "team": "LAL",
+                  "value": 3
+                }
+              ],
+              "stat": "Blocks"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Josh Giddey",
+                  "team": "CHI",
+                  "value": 8
+                },
+                {
+                  "player": "Alperen Sengun",
+                  "team": "HOU",
+                  "value": 6
+                },
+                {
+                  "player": "Giannis Antetokounmpo",
+                  "team": "MIA",
+                  "value": 5
+                },
+                {
+                  "player": "CJ McCollum",
+                  "team": "ATL",
+                  "value": 4
+                },
+                {
+                  "player": "Bam Adebayo",
+                  "team": "MIA",
+                  "value": 4
+                }
+              ],
+              "stat": "Turnovers"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Quentin Grimes",
+                  "team": "LAL",
+                  "value": 7
+                },
+                {
+                  "player": "Reed Sheppard",
+                  "team": "HOU",
+                  "value": 7
+                },
+                {
+                  "player": "Nickeil Alexander-Walker",
+                  "team": "ATL",
+                  "value": 6
+                },
+                {
+                  "player": "Luka Doncic",
+                  "team": "LAL",
+                  "value": 6
+                },
+                {
+                  "player": "Cooper Flagg",
+                  "team": "DAL",
+                  "value": 5
+                }
+              ],
+              "stat": "3-Pointers Made"
+            }
+          ],
+          "league": "NBA",
+          "news": [],
+          "scoreboard": [
+            {
+              "date_sydney": "11:00 AM AEDT, Wed 30 Dec",
+              "home_team": "Atlanta Hawks",
+              "home_team_score": 112,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Chicago Bulls",
+              "visitor_team_score": 111
+            },
+            {
+              "date_sydney": "11:00 AM AEDT, Wed 30 Dec",
+              "home_team": "Charlotte Hornets",
+              "home_team_score": 102,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Orlando Magic",
+              "visitor_team_score": 79
+            },
+            {
+              "date_sydney": "11:00 AM AEDT, Wed 30 Dec",
+              "home_team": "Indiana Pacers",
+              "home_team_score": 120,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "LA Clippers",
+              "visitor_team_score": 118
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Wed 30 Dec",
+              "home_team": "Dallas Mavericks",
+              "home_team_score": 115,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Miami Heat",
+              "visitor_team_score": 99
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Wed 30 Dec",
+              "home_team": "Memphis Grizzlies",
+              "home_team_score": 104,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "San Antonio Spurs",
+              "visitor_team_score": 123
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Wed 30 Dec",
+              "home_team": "Oklahoma City Thunder",
+              "home_team_score": 116,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Milwaukee Bucks",
+              "visitor_team_score": 104
+            },
+            {
+              "date_sydney": "2:00 PM AEDT, Wed 30 Dec",
+              "home_team": "Portland Trail Blazers",
+              "home_team_score": 132,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Brooklyn Nets",
+              "visitor_team_score": 118
+            },
+            {
+              "date_sydney": "2:00 PM AEDT, Wed 30 Dec",
+              "home_team": "Sacramento Kings",
+              "home_team_score": 85,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Philadelphia 76ers",
+              "visitor_team_score": 128
+            },
+            {
+              "date_sydney": "2:30 PM AEDT, Wed 30 Dec",
+              "home_team": "Los Angeles Lakers",
+              "home_team_score": 131,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Houston Rockets",
+              "visitor_team_score": 113
+            }
+          ],
+          "win_streaks": [
+            {
+              "length": 13,
+              "team": "Boston Celtics"
+            },
+            {
+              "length": 6,
+              "team": "San Antonio Spurs"
+            },
+            {
+              "length": 5,
+              "team": "Charlotte Hornets"
+            },
+            {
+              "length": 5,
+              "team": "Dallas Mavericks"
+            },
+            {
+              "length": 4,
+              "team": "Oklahoma City Thunder"
+            }
+          ]
+        },
+        "has_real_pick": true,
+        "league": "NBA"
+      },
+      "status": "sent_for_approval",
+      "story_poll": {
+        "question": "Restricting Sacramento to 85 points shows genuine title quality -- agree or push back?"
       }
     }
   }
