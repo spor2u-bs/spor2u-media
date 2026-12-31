@@ -214,5 +214,37 @@
     "league": "NRL",
     "posted_at": "2026-12-31T10:06:16.568645+11:00",
     "topic": "NRL pre-season: lock in your top 8"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "18139337638774362",
+    "item_id": "2026-12-31-epl",
+    "league": "EPL",
+    "posted_at": "2027-01-01T08:02:15.727045+11:00",
+    "topic": "EPL daily digest"
+  },
+  {
+    "format": "reel",
+    "ig_media_id": "18124052468605377",
+    "item_id": "2026-12-31-epl-overnight-reel",
+    "league": "EPL",
+    "posted_at": "2027-01-01T08:03:03.666314+11:00",
+    "topic": "EPL overnight in 60"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "18083567192448640",
+    "item_id": "2026-12-31-nba",
+    "league": "NBA",
+    "posted_at": "2027-01-01T08:03:55.923932+11:00",
+    "topic": "NBA daily digest"
+  },
+  {
+    "format": "reel",
+    "ig_media_id": "18141155059734912",
+    "item_id": "2026-12-31-nba-overnight-reel",
+    "league": "NBA",
+    "posted_at": "2027-01-01T08:05:27.945881+11:00",
+    "topic": "NBA overnight in 60"
   }
 ]
