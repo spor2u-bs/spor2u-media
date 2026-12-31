@@ -1,0 +1,55 @@
+name: publish-backfill3
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Publish Dec 31 approved-but-orphaned posts directly
+        env:
+          DRY_RUN: "false"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python -c "
+          import json, time
+          from agents import publisher
+
+          with open('recovered_dec31.json') as f:
+              recovered = json.load(f)
+
+          order = ['2026-12-31-epl', '2026-12-31-epl-overnight-reel', '2026-12-31-nba', '2026-12-31-nba-overnight-reel']
+          for item_id in order:
+              entry = recovered[item_id]
+              publisher.publish_item(entry['slot'], entry['post'])
+              time.sleep(5)
+          "
+
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "spor2u-media bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/posted.json
+          if git diff --staged --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "backfill: publish 4 orphaned Dec 31 approvals [skip ci]"
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push; then
+                exit 0
+              fi
+              sleep $(( (RANDOM % 10) + 1 ))
+            done
+            exit 1
+          fi
