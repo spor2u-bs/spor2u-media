@@ -21,6 +21,8 @@ from agents.common import DATA_DIR, get_logger, load_json, now_sydney, save_json
 log = get_logger("pipeline")
 
 QUEUE_PATH = DATA_DIR / "queue.json"
+RECENT_EXPIRED_PATH = DATA_DIR / "recent_expired.json"
+RECENT_EXPIRED_RETENTION_DAYS = 2
 
 STAGES = ["write", "design", "approve"]
 
@@ -245,25 +247,41 @@ def run_tick() -> None:
         raise  # still fail the GitHub Actions run so it's visible there too
 
 
+def _archive_orphaned_posts(old_date: str, orphaned: list) -> None:
+    """Persists the about-to-be-discarded posts for RECENT_EXPIRED_RETENTION_DAYS
+    so a late approval tap (confirmed 1 Jan 2027: a real tap, correctly
+    formed, arriving 1-2 minutes after midnight -- right as the queue
+    rolled over to the new day) can still be honoured instead of silently
+    dropped. See approver.read_updates's archive fallback."""
+    archive = load_json(RECENT_EXPIRED_PATH, {})
+    archive[old_date] = {slot: post for slot, post in orphaned}
+    cutoff = (now_sydney().date() - timedelta(days=RECENT_EXPIRED_RETENTION_DAYS)).isoformat()
+    archive = {d: posts for d, posts in archive.items() if d >= cutoff}
+    save_json(RECENT_EXPIRED_PATH, archive)
+
+
 def _warn_about_orphaned_posts(old_queue_data: dict) -> None:
     """A post still sitting un-approved when the date rolls over is about to
-    be silently discarded below (queue.json is keyed by a single "today",
-    so yesterday's posts dict is simply replaced) -- confirmed 28 Dec 2026
-    as a real, repeated problem: three posts across three separate days sat
-    at "sent_for_approval" and just vanished with no warning, discovered
-    only days later. This can't un-expire them (the content/media is still
-    recoverable from git history if wanted), but at least surfaces it the
-    same day instead of leaving Blake to notice on his own."""
+    be replaced below (queue.json is keyed by a single "today", so
+    yesterday's posts dict is simply swapped out) -- confirmed 28 Dec 2026
+    as a real, repeated problem: posts across several separate days sat at
+    "sent_for_approval" and just vanished with no warning, discovered only
+    days later. Archives them (so a tap arriving just after the rollover
+    still works -- confirmed 1 Jan 2027 as exactly what was happening) and
+    notifies Telegram the same day either way, rather than leaving Blake to
+    notice on his own."""
+    old_date = old_queue_data.get("date")
     orphaned = [
         (slot, post) for slot, post in old_queue_data.get("posts", {}).items()
         if post.get("status") in ("sent_for_approval", "designed", "redo_requested")
     ]
     if not orphaned:
         return
-    lines = [f"⚠️ {len(orphaned)} post(s) from {old_queue_data.get('date')} were never approved and just expired with the new day:"]
+    _archive_orphaned_posts(old_date, orphaned)
+    lines = [f"⚠️ {len(orphaned)} post(s) from {old_date} were never approved and just expired with the new day:"]
     for slot, post in orphaned:
         lines.append(f"- {slot}: {post.get('headline', post.get('item_id'))} ({post.get('status')})")
-    lines.append("Still recoverable from git history if you want them posted late -- just ask.")
+    lines.append(f"A late approve/drop tap on these still works for the next {RECENT_EXPIRED_RETENTION_DAYS} days.")
     try:
         publisher._notify("\n".join(lines))
     except Exception:

@@ -28,6 +28,7 @@ log = get_logger("approver")
 QUEUE_PATH = DATA_DIR / "queue.json"
 OFFSET_PATH = DATA_DIR / "tg_offset.json"
 TAP_LOG_PATH = DATA_DIR / "telegram_taps.jsonl"
+RECENT_EXPIRED_PATH = DATA_DIR / "recent_expired.json"
 
 ACTION_TO_STATUS = {"approve": "approved", "redo": "redo_requested", "drop": "dropped"}
 
@@ -172,6 +173,28 @@ def _find_post_by_message_id(posts: dict, message_id: int):
         if message_id in mids:
             return slot, post
     return None, None
+
+
+def _find_in_recent_expired(item_id: str):
+    """A post that expired across a date rollover (see
+    agents.pipeline._archive_orphaned_posts) but whose approve/drop tap
+    still arrives within RECENT_EXPIRED_RETENTION_DAYS -- returns
+    (expired_date, slot, post) or (None, None, None)."""
+    archive = load_json(RECENT_EXPIRED_PATH, {})
+    for expired_date, posts in archive.items():
+        for slot, post in posts.items():
+            if post.get("item_id") == item_id:
+                return expired_date, slot, post
+    return None, None, None
+
+
+def _remove_from_recent_expired(expired_date: str, slot: str) -> None:
+    archive = load_json(RECENT_EXPIRED_PATH, {})
+    if expired_date in archive and slot in archive[expired_date]:
+        del archive[expired_date][slot]
+        if not archive[expired_date]:
+            del archive[expired_date]
+        save_json(RECENT_EXPIRED_PATH, archive)
 
 
 def _parse_date(s: str | None):
@@ -332,10 +355,33 @@ def read_updates() -> None:
                 continue
             action, item_id = cq["data"].split(":", 1)
             slot, post = _find_post_by_item_id(posts, item_id)
-            matched = post is not None and action in ACTION_TO_STATUS
+            from_archive = False
+            if post is None and action in ACTION_TO_STATUS:
+                # The post expired across a date rollover between being sent
+                # and this tap arriving (confirmed 1 Jan 2027: a real tap,
+                # correctly formed, landing 1-2 minutes after midnight) --
+                # agents.pipeline archives orphaned posts for exactly this.
+                expired_date, exp_slot, exp_post = _find_in_recent_expired(item_id)
+                if exp_post is not None:
+                    from_archive = True
+                    if action == "approve":
+                        # Spliced into TODAY's posts under its own slot so
+                        # publisher.run()'s normal approved+due-by-post_time
+                        # check picks it up exactly like any other post --
+                        # no separate publish path to keep in sync.
+                        exp_post["status"] = "approved"
+                        posts[f"late_{exp_slot}_{expired_date}"] = exp_post
+                        changed = True
+                        _remove_from_recent_expired(expired_date, exp_slot)
+                    elif action == "drop":
+                        _remove_from_recent_expired(expired_date, exp_slot)
+                    else:
+                        log.warning("Redo on an expired post (%s) isn't supported -- leaving it archived", item_id)
+            matched = (post is not None or from_archive) and action in ACTION_TO_STATUS
             _log_tap({
                 "type": "callback_query", "update_id": update["update_id"],
                 "data": cq["data"], "action": action, "item_id": item_id, "matched": matched,
+                **({"from_archive": True} if from_archive else {}),
             })
             if post and action in ACTION_TO_STATUS:
                 post["status"] = ACTION_TO_STATUS[action]
