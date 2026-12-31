@@ -2,12 +2,15 @@
   "date": "2026-12-31",
   "generated": [
     "EPL",
-    "EPL_reel"
+    "EPL_reel",
+    "NBA",
+    "NBA_reel"
   ],
   "last_attempt": {
     "EPL": "2026-12-31T09:01:56.627501+11:00",
     "EPL_reel": "2026-12-31T09:10:27.561508+11:00",
-    "NBA": "2026-12-31T19:02:08.529879+11:00"
+    "NBA": "2026-12-31T19:46:26.176561+11:00",
+    "NBA_reel": "2026-12-31T19:51:07.621523+11:00"
   },
   "last_notified": {
     "generate_NBA": "2026-12-31T19:04:05.655081+11:00"
@@ -2893,6 +2896,1312 @@
       "status": "sent_for_approval",
       "story_poll": {
         "question": "De Zerbi's progress will stall without reinforcements up front. Agree or disagree?"
+      }
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Golden State edged Houston 106-105 in a dramatic one-point finish.\n\nBrandin Podziemski sank six triples and Charles Bassey grabbed 11 rebounds as the Warriors survived Houston's late charge. Devin Booker put up 36 points to steer Phoenix past Philadelphia 123-117, while Boston blew past Chicago 115-100. Karl-Anthony Towns also hauled down 14 rebounds to secure New York's 115-111 victory over Utah.\n\nGrinding out clutch wins like this proves Golden State remain genuine contenders in the West — agree or disagree?\n\nFollow along on Spor2u. 🏀\n\n#NBA #DubNation #Rockets #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2026-12-31-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-31-nba",
+        "control_message_id": 463,
+        "message_ids": [
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba/slide_11.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba/slide_11.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "Golden State held on for a one-point victory against Houston.",
+          "kind": "stat",
+          "stat": "",
+          "title": "Warriors pip Rockets 106-105"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "New Orleans Pelicans @ Detroit Pistons",
+              "value": "97-115"
+            },
+            {
+              "label": "Washington Wizards @ Toronto Raptors",
+              "value": "100-113"
+            },
+            {
+              "label": "Boston Celtics @ Chicago Bulls",
+              "value": "115-100"
+            },
+            {
+              "label": "Philadelphia 76ers @ Phoenix Suns",
+              "value": "117-123"
+            },
+            {
+              "label": "New York Knicks @ Utah Jazz",
+              "value": "115-111"
+            },
+            {
+              "label": "Houston Rockets @ Golden State Warriors",
+              "value": "105-106"
+            }
+          ],
+          "title": "NBA Results",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Devin Booker (PHX)",
+              "rank": 1,
+              "value": "36"
+            },
+            {
+              "label": "Jaylen Brown (PHI)",
+              "rank": 2,
+              "value": "36"
+            },
+            {
+              "label": "RJ Barrett (TOR)",
+              "rank": 3,
+              "value": "35"
+            },
+            {
+              "label": "Tyrese Maxey (PHI)",
+              "rank": 4,
+              "value": "34"
+            },
+            {
+              "label": "Miles Bridges (PHX)",
+              "rank": 5,
+              "value": "33"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Karl-Anthony Towns (NY)",
+              "rank": 1,
+              "value": "14"
+            },
+            {
+              "label": "Nic Claxton (CHI)",
+              "rank": 2,
+              "value": "12"
+            },
+            {
+              "label": "Mo Bamba (UTAH)",
+              "rank": 3,
+              "value": "12"
+            },
+            {
+              "label": "Jalen Duren (DET)",
+              "rank": 4,
+              "value": "11"
+            },
+            {
+              "label": "Charles Bassey (GS)",
+              "rank": 5,
+              "value": "11"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Keyonte George (UTAH)",
+              "rank": 1,
+              "value": "11"
+            },
+            {
+              "label": "Jamal Shead (TOR)",
+              "rank": 2,
+              "value": "10"
+            },
+            {
+              "label": "Jayson Tatum (BOS)",
+              "rank": 3,
+              "value": "10"
+            },
+            {
+              "label": "Trae Young (WSH)",
+              "rank": 4,
+              "value": "9"
+            },
+            {
+              "label": "Alperen Sengun (HOU)",
+              "rank": 5,
+              "value": "9"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Isaiah Joe (DET)",
+              "rank": 1,
+              "value": "4"
+            },
+            {
+              "label": "Reed Sheppard (HOU)",
+              "rank": 2,
+              "value": "4"
+            },
+            {
+              "label": "Bryce McGowens (NO)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Derik Queen (NO)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Ja'Kobe Walter (TOR)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Duncan Robinson (DET)",
+              "rank": 1,
+              "value": "3"
+            },
+            {
+              "label": "Ausar Thompson (DET)",
+              "rank": 2,
+              "value": "3"
+            },
+            {
+              "label": "Paul Reed (DET)",
+              "rank": 3,
+              "value": "3"
+            },
+            {
+              "label": "Jabari Smith Jr. (HOU)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Allen Graves (TOR)",
+              "rank": 5,
+              "value": "2"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Devin Booker (PHX)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Zion Williamson (NO)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Keyonte George (UTAH)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "Yaxel Lendeborg (GS)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Derik Queen (NO)",
+              "rank": 5,
+              "value": "4"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Svi Mykhailiuk (UTAH)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Miles Bridges (PHX)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Brandin Podziemski (GS)",
+              "rank": 3,
+              "value": "6"
+            },
+            {
+              "label": "Payton Pritchard (BOS)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Devin Booker (PHX)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W14"
+            },
+            {
+              "label": "San Antonio Spurs",
+              "rank": 2,
+              "value": "W6"
+            },
+            {
+              "label": "Charlotte Hornets",
+              "rank": 3,
+              "value": "W5"
+            },
+            {
+              "label": "Dallas Mavericks",
+              "rank": 4,
+              "value": "W5"
+            },
+            {
+              "label": "Oklahoma City Thunder",
+              "rank": 5,
+              "value": "W4"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "Closing out Houston 106-105 proves Golden State can still win tight games. Agree or disagree?",
+          "title": "Warriors remain genuine contenders in the West"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": null,
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Devin Booker",
+                "team": "PHX",
+                "value": 36
+              },
+              {
+                "player": "Jaylen Brown",
+                "team": "PHI",
+                "value": 36
+              },
+              {
+                "player": "RJ Barrett",
+                "team": "TOR",
+                "value": 35
+              },
+              {
+                "player": "Tyrese Maxey",
+                "team": "PHI",
+                "value": 34
+              },
+              {
+                "player": "Miles Bridges",
+                "team": "PHX",
+                "value": 33
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Karl-Anthony Towns",
+                "team": "NY",
+                "value": 14
+              },
+              {
+                "player": "Nic Claxton",
+                "team": "CHI",
+                "value": 12
+              },
+              {
+                "player": "Mo Bamba",
+                "team": "UTAH",
+                "value": 12
+              },
+              {
+                "player": "Jalen Duren",
+                "team": "DET",
+                "value": 11
+              },
+              {
+                "player": "Charles Bassey",
+                "team": "GS",
+                "value": 11
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Keyonte George",
+                "team": "UTAH",
+                "value": 11
+              },
+              {
+                "player": "Jamal Shead",
+                "team": "TOR",
+                "value": 10
+              },
+              {
+                "player": "Jayson Tatum",
+                "team": "BOS",
+                "value": 10
+              },
+              {
+                "player": "Trae Young",
+                "team": "WSH",
+                "value": 9
+              },
+              {
+                "player": "Alperen Sengun",
+                "team": "HOU",
+                "value": 9
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Isaiah Joe",
+                "team": "DET",
+                "value": 4
+              },
+              {
+                "player": "Reed Sheppard",
+                "team": "HOU",
+                "value": 4
+              },
+              {
+                "player": "Bryce McGowens",
+                "team": "NO",
+                "value": 3
+              },
+              {
+                "player": "Derik Queen",
+                "team": "NO",
+                "value": 3
+              },
+              {
+                "player": "Ja'Kobe Walter",
+                "team": "TOR",
+                "value": 3
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Duncan Robinson",
+                "team": "DET",
+                "value": 3
+              },
+              {
+                "player": "Ausar Thompson",
+                "team": "DET",
+                "value": 3
+              },
+              {
+                "player": "Paul Reed",
+                "team": "DET",
+                "value": 3
+              },
+              {
+                "player": "Jabari Smith Jr.",
+                "team": "HOU",
+                "value": 3
+              },
+              {
+                "player": "Allen Graves",
+                "team": "TOR",
+                "value": 2
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Devin Booker",
+                "team": "PHX",
+                "value": 7
+              },
+              {
+                "player": "Zion Williamson",
+                "team": "NO",
+                "value": 5
+              },
+              {
+                "player": "Keyonte George",
+                "team": "UTAH",
+                "value": 5
+              },
+              {
+                "player": "Yaxel Lendeborg",
+                "team": "GS",
+                "value": 5
+              },
+              {
+                "player": "Derik Queen",
+                "team": "NO",
+                "value": 4
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Svi Mykhailiuk",
+                "team": "UTAH",
+                "value": 7
+              },
+              {
+                "player": "Miles Bridges",
+                "team": "PHX",
+                "value": 6
+              },
+              {
+                "player": "Brandin Podziemski",
+                "team": "GS",
+                "value": 6
+              },
+              {
+                "player": "Payton Pritchard",
+                "team": "BOS",
+                "value": 5
+              },
+              {
+                "player": "Devin Booker",
+                "team": "PHX",
+                "value": 5
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [],
+        "scoreboard": [
+          {
+            "date_sydney": "11:00 AM AEDT, Thu 31 Dec",
+            "home_team": "Detroit Pistons",
+            "home_team_score": 115,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "New Orleans Pelicans",
+            "visitor_team_score": 97
+          },
+          {
+            "date_sydney": "11:30 AM AEDT, Thu 31 Dec",
+            "home_team": "Toronto Raptors",
+            "home_team_score": 113,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Washington Wizards",
+            "visitor_team_score": 100
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Thu 31 Dec",
+            "home_team": "Chicago Bulls",
+            "home_team_score": 100,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Boston Celtics",
+            "visitor_team_score": 115
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Thu 31 Dec",
+            "home_team": "Phoenix Suns",
+            "home_team_score": 123,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Philadelphia 76ers",
+            "visitor_team_score": 117
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Thu 31 Dec",
+            "home_team": "Utah Jazz",
+            "home_team_score": 111,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "New York Knicks",
+            "visitor_team_score": 115
+          },
+          {
+            "date_sydney": "2:00 PM AEDT, Thu 31 Dec",
+            "home_team": "Golden State Warriors",
+            "home_team_score": 106,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Houston Rockets",
+            "visitor_team_score": 105
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 14,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 6,
+            "team": "San Antonio Spurs"
+          },
+          {
+            "length": 5,
+            "team": "Charlotte Hornets"
+          },
+          {
+            "length": 5,
+            "team": "Dallas Mavericks"
+          },
+          {
+            "length": 4,
+            "team": "Oklahoma City Thunder"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    },
+    "NBA_reel": {
+      "alt_text": "NBA overnight recap.",
+      "beats": [
+        "Warriors pip Rockets 106-105",
+        "New Orleans Pelicans 97-115 Detroit Pistons | Washington Wizards 100-113 Toronto Raptors | Boston Celtics 115-100 Chicago Bulls (+3 more)",
+        "Full breakdown in today's carousel post",
+        "Warriors remain genuine contenders in the West"
+      ],
+      "caption": "Golden State edged Houston 106-105 in a dramatic one-point finish.\n\nBrandin Podziemski sank six triples and Charles Bassey grabbed 11 rebounds as the Warriors survived Houston's late charge. Devin Booker put up 36 points to steer Phoenix past Philadelphia 123-117, while Boston blew past Chicago 115-100. Karl-Anthony Towns also hauled down 14 rebounds to secure New York's 115-111 victory over Utah.\n\nGrinding out clutch wins like this proves Golden State remain genuine contenders in the West — agree or disagree?\n\nFollow along on Spor2u. 🏀\n\n#NBA #DubNation #Rockets #spor2u_",
+      "content_type": "overnight_reel",
+      "cover_text": "NBA: overnight in 60",
+      "format": "reel",
+      "has_real_pick": true,
+      "headline": "NBA overnight in 60",
+      "item_id": "2026-12-31-nba-overnight-reel",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2026-12-31-nba-overnight-reel",
+        "control_message_id": 465,
+        "cover": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba-overnight-reel/cover.jpg",
+        "cover_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba-overnight-reel/cover.jpg",
+        "message_ids": [
+          464,
+          465
+        ],
+        "video": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2026-12-31/2026-12-31-nba-overnight-reel/reel.mp4",
+        "video_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2026-12-31/2026-12-31-nba-overnight-reel/reel.mp4"
+      },
+      "source": {
+        "digest_caption": "Golden State edged Houston 106-105 in a dramatic one-point finish.\n\nBrandin Podziemski sank six triples and Charles Bassey grabbed 11 rebounds as the Warriors survived Houston's late charge. Devin Booker put up 36 points to steer Phoenix past Philadelphia 123-117, while Boston blew past Chicago 115-100. Karl-Anthony Towns also hauled down 14 rebounds to secure New York's 115-111 victory over Utah.\n\nGrinding out clutch wins like this proves Golden State remain genuine contenders in the West — agree or disagree?\n\nFollow along on Spor2u. 🏀\n\n#NBA #DubNation #Rockets #spor2u_",
+        "digest_item_id": "2026-12-31-nba",
+        "digest_slides": [
+          {
+            "body": "Golden State held on for a one-point victory against Houston.",
+            "kind": "stat",
+            "stat": "",
+            "title": "Warriors pip Rockets 106-105"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "New Orleans Pelicans @ Detroit Pistons",
+                "value": "97-115"
+              },
+              {
+                "label": "Washington Wizards @ Toronto Raptors",
+                "value": "100-113"
+              },
+              {
+                "label": "Boston Celtics @ Chicago Bulls",
+                "value": "115-100"
+              },
+              {
+                "label": "Philadelphia 76ers @ Phoenix Suns",
+                "value": "117-123"
+              },
+              {
+                "label": "New York Knicks @ Utah Jazz",
+                "value": "115-111"
+              },
+              {
+                "label": "Houston Rockets @ Golden State Warriors",
+                "value": "105-106"
+              }
+            ],
+            "title": "NBA Results",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Devin Booker (PHX)",
+                "rank": 1,
+                "value": "36"
+              },
+              {
+                "label": "Jaylen Brown (PHI)",
+                "rank": 2,
+                "value": "36"
+              },
+              {
+                "label": "RJ Barrett (TOR)",
+                "rank": 3,
+                "value": "35"
+              },
+              {
+                "label": "Tyrese Maxey (PHI)",
+                "rank": 4,
+                "value": "34"
+              },
+              {
+                "label": "Miles Bridges (PHX)",
+                "rank": 5,
+                "value": "33"
+              }
+            ],
+            "title": "NBA Points Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Karl-Anthony Towns (NY)",
+                "rank": 1,
+                "value": "14"
+              },
+              {
+                "label": "Nic Claxton (CHI)",
+                "rank": 2,
+                "value": "12"
+              },
+              {
+                "label": "Mo Bamba (UTAH)",
+                "rank": 3,
+                "value": "12"
+              },
+              {
+                "label": "Jalen Duren (DET)",
+                "rank": 4,
+                "value": "11"
+              },
+              {
+                "label": "Charles Bassey (GS)",
+                "rank": 5,
+                "value": "11"
+              }
+            ],
+            "title": "NBA Rebounds Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Keyonte George (UTAH)",
+                "rank": 1,
+                "value": "11"
+              },
+              {
+                "label": "Jamal Shead (TOR)",
+                "rank": 2,
+                "value": "10"
+              },
+              {
+                "label": "Jayson Tatum (BOS)",
+                "rank": 3,
+                "value": "10"
+              },
+              {
+                "label": "Trae Young (WSH)",
+                "rank": 4,
+                "value": "9"
+              },
+              {
+                "label": "Alperen Sengun (HOU)",
+                "rank": 5,
+                "value": "9"
+              }
+            ],
+            "title": "NBA Assists Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Isaiah Joe (DET)",
+                "rank": 1,
+                "value": "4"
+              },
+              {
+                "label": "Reed Sheppard (HOU)",
+                "rank": 2,
+                "value": "4"
+              },
+              {
+                "label": "Bryce McGowens (NO)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "Derik Queen (NO)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Ja'Kobe Walter (TOR)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Steals Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Duncan Robinson (DET)",
+                "rank": 1,
+                "value": "3"
+              },
+              {
+                "label": "Ausar Thompson (DET)",
+                "rank": 2,
+                "value": "3"
+              },
+              {
+                "label": "Paul Reed (DET)",
+                "rank": 3,
+                "value": "3"
+              },
+              {
+                "label": "Jabari Smith Jr. (HOU)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Allen Graves (TOR)",
+                "rank": 5,
+                "value": "2"
+              }
+            ],
+            "title": "NBA Blocks Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Devin Booker (PHX)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Zion Williamson (NO)",
+                "rank": 2,
+                "value": "5"
+              },
+              {
+                "label": "Keyonte George (UTAH)",
+                "rank": 3,
+                "value": "5"
+              },
+              {
+                "label": "Yaxel Lendeborg (GS)",
+                "rank": 4,
+                "value": "5"
+              },
+              {
+                "label": "Derik Queen (NO)",
+                "rank": 5,
+                "value": "4"
+              }
+            ],
+            "title": "Ball Security Watch",
+            "variant": "warning"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Svi Mykhailiuk (UTAH)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Miles Bridges (PHX)",
+                "rank": 2,
+                "value": "6"
+              },
+              {
+                "label": "Brandin Podziemski (GS)",
+                "rank": 3,
+                "value": "6"
+              },
+              {
+                "label": "Payton Pritchard (BOS)",
+                "rank": 4,
+                "value": "5"
+              },
+              {
+                "label": "Devin Booker (PHX)",
+                "rank": 5,
+                "value": "5"
+              }
+            ],
+            "title": "NBA 3-Pointers Made Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Boston Celtics",
+                "rank": 1,
+                "value": "W14"
+              },
+              {
+                "label": "San Antonio Spurs",
+                "rank": 2,
+                "value": "W6"
+              },
+              {
+                "label": "Charlotte Hornets",
+                "rank": 3,
+                "value": "W5"
+              },
+              {
+                "label": "Dallas Mavericks",
+                "rank": 4,
+                "value": "W5"
+              },
+              {
+                "label": "Oklahoma City Thunder",
+                "rank": 5,
+                "value": "W4"
+              }
+            ],
+            "title": "Win Streaks",
+            "variant": ""
+          },
+          {
+            "body": "Closing out Houston 106-105 proves Golden State can still win tight games. Agree or disagree?",
+            "title": "Warriors remain genuine contenders in the West"
+          }
+        ],
+        "digest_source": {
+          "assist_leaders": [],
+          "clean_sheets": [],
+          "extra": null,
+          "leaders": [
+            {
+              "leaders": [
+                {
+                  "player": "Devin Booker",
+                  "team": "PHX",
+                  "value": 36
+                },
+                {
+                  "player": "Jaylen Brown",
+                  "team": "PHI",
+                  "value": 36
+                },
+                {
+                  "player": "RJ Barrett",
+                  "team": "TOR",
+                  "value": 35
+                },
+                {
+                  "player": "Tyrese Maxey",
+                  "team": "PHI",
+                  "value": 34
+                },
+                {
+                  "player": "Miles Bridges",
+                  "team": "PHX",
+                  "value": 33
+                }
+              ],
+              "stat": "Points"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Karl-Anthony Towns",
+                  "team": "NY",
+                  "value": 14
+                },
+                {
+                  "player": "Nic Claxton",
+                  "team": "CHI",
+                  "value": 12
+                },
+                {
+                  "player": "Mo Bamba",
+                  "team": "UTAH",
+                  "value": 12
+                },
+                {
+                  "player": "Jalen Duren",
+                  "team": "DET",
+                  "value": 11
+                },
+                {
+                  "player": "Charles Bassey",
+                  "team": "GS",
+                  "value": 11
+                }
+              ],
+              "stat": "Rebounds"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Keyonte George",
+                  "team": "UTAH",
+                  "value": 11
+                },
+                {
+                  "player": "Jamal Shead",
+                  "team": "TOR",
+                  "value": 10
+                },
+                {
+                  "player": "Jayson Tatum",
+                  "team": "BOS",
+                  "value": 10
+                },
+                {
+                  "player": "Trae Young",
+                  "team": "WSH",
+                  "value": 9
+                },
+                {
+                  "player": "Alperen Sengun",
+                  "team": "HOU",
+                  "value": 9
+                }
+              ],
+              "stat": "Assists"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Isaiah Joe",
+                  "team": "DET",
+                  "value": 4
+                },
+                {
+                  "player": "Reed Sheppard",
+                  "team": "HOU",
+                  "value": 4
+                },
+                {
+                  "player": "Bryce McGowens",
+                  "team": "NO",
+                  "value": 3
+                },
+                {
+                  "player": "Derik Queen",
+                  "team": "NO",
+                  "value": 3
+                },
+                {
+                  "player": "Ja'Kobe Walter",
+                  "team": "TOR",
+                  "value": 3
+                }
+              ],
+              "stat": "Steals"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Duncan Robinson",
+                  "team": "DET",
+                  "value": 3
+                },
+                {
+                  "player": "Ausar Thompson",
+                  "team": "DET",
+                  "value": 3
+                },
+                {
+                  "player": "Paul Reed",
+                  "team": "DET",
+                  "value": 3
+                },
+                {
+                  "player": "Jabari Smith Jr.",
+                  "team": "HOU",
+                  "value": 3
+                },
+                {
+                  "player": "Allen Graves",
+                  "team": "TOR",
+                  "value": 2
+                }
+              ],
+              "stat": "Blocks"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Devin Booker",
+                  "team": "PHX",
+                  "value": 7
+                },
+                {
+                  "player": "Zion Williamson",
+                  "team": "NO",
+                  "value": 5
+                },
+                {
+                  "player": "Keyonte George",
+                  "team": "UTAH",
+                  "value": 5
+                },
+                {
+                  "player": "Yaxel Lendeborg",
+                  "team": "GS",
+                  "value": 5
+                },
+                {
+                  "player": "Derik Queen",
+                  "team": "NO",
+                  "value": 4
+                }
+              ],
+              "stat": "Turnovers"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Svi Mykhailiuk",
+                  "team": "UTAH",
+                  "value": 7
+                },
+                {
+                  "player": "Miles Bridges",
+                  "team": "PHX",
+                  "value": 6
+                },
+                {
+                  "player": "Brandin Podziemski",
+                  "team": "GS",
+                  "value": 6
+                },
+                {
+                  "player": "Payton Pritchard",
+                  "team": "BOS",
+                  "value": 5
+                },
+                {
+                  "player": "Devin Booker",
+                  "team": "PHX",
+                  "value": 5
+                }
+              ],
+              "stat": "3-Pointers Made"
+            }
+          ],
+          "league": "NBA",
+          "news": [],
+          "scoreboard": [
+            {
+              "date_sydney": "11:00 AM AEDT, Thu 31 Dec",
+              "home_team": "Detroit Pistons",
+              "home_team_score": 115,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "New Orleans Pelicans",
+              "visitor_team_score": 97
+            },
+            {
+              "date_sydney": "11:30 AM AEDT, Thu 31 Dec",
+              "home_team": "Toronto Raptors",
+              "home_team_score": 113,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Washington Wizards",
+              "visitor_team_score": 100
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Thu 31 Dec",
+              "home_team": "Chicago Bulls",
+              "home_team_score": 100,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Boston Celtics",
+              "visitor_team_score": 115
+            },
+            {
+              "date_sydney": "1:00 PM AEDT, Thu 31 Dec",
+              "home_team": "Phoenix Suns",
+              "home_team_score": 123,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Philadelphia 76ers",
+              "visitor_team_score": 117
+            },
+            {
+              "date_sydney": "1:00 PM AEDT, Thu 31 Dec",
+              "home_team": "Utah Jazz",
+              "home_team_score": 111,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "New York Knicks",
+              "visitor_team_score": 115
+            },
+            {
+              "date_sydney": "2:00 PM AEDT, Thu 31 Dec",
+              "home_team": "Golden State Warriors",
+              "home_team_score": 106,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Houston Rockets",
+              "visitor_team_score": 105
+            }
+          ],
+          "win_streaks": [
+            {
+              "length": 14,
+              "team": "Boston Celtics"
+            },
+            {
+              "length": 6,
+              "team": "San Antonio Spurs"
+            },
+            {
+              "length": 5,
+              "team": "Charlotte Hornets"
+            },
+            {
+              "length": 5,
+              "team": "Dallas Mavericks"
+            },
+            {
+              "length": 4,
+              "team": "Oklahoma City Thunder"
+            }
+          ]
+        },
+        "has_real_pick": true,
+        "league": "NBA"
+      },
+      "status": "sent_for_approval",
+      "story_poll": {
+        "question": "Closing out Houston 106-105 proves Golden State can still win tight games. Agree or disagree?"
       }
     }
   }
