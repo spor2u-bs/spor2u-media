@@ -2,12 +2,15 @@
   "date": "2027-01-01",
   "generated": [
     "EPL",
-    "EPL_reel"
+    "EPL_reel",
+    "NBA",
+    "NBA_reel"
   ],
   "last_attempt": {
     "EPL": "2027-01-01T10:31:21.908661+11:00",
     "EPL_reel": "2027-01-01T10:32:35.557282+11:00",
-    "NBA": "2027-01-01T19:01:37.152874+11:00"
+    "NBA": "2027-01-01T19:46:11.380746+11:00",
+    "NBA_reel": "2027-01-01T19:49:35.506956+11:00"
   },
   "last_notified": {
     "generate_EPL": "2027-01-01T09:02:06.831753+11:00",
@@ -2650,6 +2653,1409 @@
       "status": "sent_for_approval",
       "story_poll": {
         "question": "After fighting back at Craven Cottage, do you back the Gunners to stay in front?"
+      }
+    },
+    "NBA": {
+      "alt_text": "NBA daily update: results, news and stats.",
+      "caption": "Dyson Daniels tore Milwaukee apart with a massive seven steals.\n\nThe Australian guard set the tone on defence as Atlanta cruised to a 128-111 win over the Bucks. Nickeil Alexander-Walker provided the offensive spark with six triples and nine assists, completely unravelling Milwaukee's perimeter coverage. Across the league, Donovan Mitchell's 42-point explosion paced Cleveland past the Clippers, while Stephon Castle dished 14 assists in San Antonio's win over Charlotte.\n\nDaniels is comfortably the NBA's best perimeter defender right now. Agree or push back below.\n\nFollow along on Spor2u.\n\n#NBA #Hawks #Bucks #spor2u_",
+      "content_type": "league_digest",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NBA daily digest",
+      "item_id": "2027-01-01-nba",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2027-01-01-nba",
+        "control_message_id": 493,
+        "message_ids": [
+          481,
+          482,
+          483,
+          484,
+          485,
+          486,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          493
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_3.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_4.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_5.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_6.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_7.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_8.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_9.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_10.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_11.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba/slide_12.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_3.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_4.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_5.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_6.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_7.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_8.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_9.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_10.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_11.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba/slide_12.png"
+        ]
+      },
+      "post_time": "19:00",
+      "slides": [
+        {
+          "body": "The Australian guard led Atlanta's defence in a decisive 128-111 victory over the Bucks.",
+          "kind": "stat",
+          "stat": "7",
+          "title": "Dyson Daniels records seven steals against Milwaukee"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "San Antonio Spurs @ Charlotte Hornets",
+              "value": "115-93"
+            },
+            {
+              "label": "Milwaukee Bucks @ Atlanta Hawks",
+              "value": "111-128"
+            },
+            {
+              "label": "LA Clippers @ Cleveland Cavaliers",
+              "value": "123-135"
+            },
+            {
+              "label": "Orlando Magic @ Indiana Pacers",
+              "value": "135-110"
+            },
+            {
+              "label": "Denver Nuggets @ Minnesota Timberwolves",
+              "value": "123-114"
+            },
+            {
+              "label": "Brooklyn Nets @ Sacramento Kings",
+              "value": "129-105"
+            },
+            {
+              "label": "Los Angeles Lakers @ New Orleans Pelicans",
+              "value": "116-111"
+            },
+            {
+              "label": "Miami Heat @ Oklahoma City Thunder",
+              "value": "109-114"
+            }
+          ],
+          "title": "NBA Results (1/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "New York Knicks @ Phoenix Suns",
+              "value": "102-121"
+            }
+          ],
+          "title": "NBA Results (2/2)",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Donovan Mitchell (CLE)",
+              "rank": 1,
+              "value": "42"
+            },
+            {
+              "label": "Shai Gilgeous-Alexander (OKC)",
+              "rank": 2,
+              "value": "40"
+            },
+            {
+              "label": "Devin Booker (PHX)",
+              "rank": 3,
+              "value": "37"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 4,
+              "value": "36"
+            },
+            {
+              "label": "Austin Reaves (LAL)",
+              "rank": 5,
+              "value": "33"
+            }
+          ],
+          "title": "NBA Points Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Karl-Anthony Towns (NY)",
+              "rank": 1,
+              "value": "20"
+            },
+            {
+              "label": "Rudy Gobert (MIN)",
+              "rank": 2,
+              "value": "16"
+            },
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 3,
+              "value": "14"
+            },
+            {
+              "label": "Kel'el Ware (MIL)",
+              "rank": 4,
+              "value": "13"
+            },
+            {
+              "label": "Giannis Antetokounmpo (MIA)",
+              "rank": 5,
+              "value": "13"
+            }
+          ],
+          "title": "NBA Rebounds Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Stephon Castle (SA)",
+              "rank": 1,
+              "value": "14"
+            },
+            {
+              "label": "Jalen Suggs (ORL)",
+              "rank": 2,
+              "value": "13"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 3,
+              "value": "11"
+            },
+            {
+              "label": "Nickeil Alexander-Walker (ATL)",
+              "rank": 4,
+              "value": "9"
+            },
+            {
+              "label": "Donovan Mitchell (CLE)",
+              "rank": 5,
+              "value": "9"
+            }
+          ],
+          "title": "NBA Assists Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Dyson Daniels (ATL)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Jeremiah Fears (NO)",
+              "rank": 2,
+              "value": "5"
+            },
+            {
+              "label": "Matisse Thybulle (LAL)",
+              "rank": 3,
+              "value": "5"
+            },
+            {
+              "label": "Stephon Castle (SA)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Devin Vassell (SA)",
+              "rank": 5,
+              "value": "3"
+            }
+          ],
+          "title": "NBA Steals Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Victor Wembanyama (SA)",
+              "rank": 1,
+              "value": "4"
+            },
+            {
+              "label": "Rudy Gobert (MIN)",
+              "rank": 2,
+              "value": "4"
+            },
+            {
+              "label": "Day'Ron Sharpe (BKN)",
+              "rank": 3,
+              "value": "4"
+            },
+            {
+              "label": "Evan Mobley (CLE)",
+              "rank": 4,
+              "value": "3"
+            },
+            {
+              "label": "Moussa Diabate (CHA)",
+              "rank": 5,
+              "value": "2"
+            }
+          ],
+          "title": "NBA Blocks Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Jalen Green (NO)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Jamal Murray (DEN)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Karl-Anthony Towns (NY)",
+              "rank": 3,
+              "value": "6"
+            },
+            {
+              "label": "Austin Reaves (LAL)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Giannis Antetokounmpo (MIA)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "Ball Security Watch",
+          "variant": "warning"
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Trey Murphy III (BKN)",
+              "rank": 1,
+              "value": "7"
+            },
+            {
+              "label": "Nickeil Alexander-Walker (ATL)",
+              "rank": 2,
+              "value": "6"
+            },
+            {
+              "label": "Jared McCain (OKC)",
+              "rank": 3,
+              "value": "6"
+            },
+            {
+              "label": "Kel'el Ware (MIL)",
+              "rank": 4,
+              "value": "5"
+            },
+            {
+              "label": "Luka Doncic (LAL)",
+              "rank": 5,
+              "value": "5"
+            }
+          ],
+          "title": "NBA 3-Pointers Made Leaders",
+          "variant": ""
+        },
+        {
+          "kind": "list",
+          "league": "NBA",
+          "rows": [
+            {
+              "label": "Boston Celtics",
+              "rank": 1,
+              "value": "W14"
+            },
+            {
+              "label": "San Antonio Spurs",
+              "rank": 2,
+              "value": "W7"
+            },
+            {
+              "label": "Oklahoma City Thunder",
+              "rank": 3,
+              "value": "W5"
+            },
+            {
+              "label": "Dallas Mavericks",
+              "rank": 4,
+              "value": "W5"
+            },
+            {
+              "label": "Detroit Pistons",
+              "rank": 5,
+              "value": "W3"
+            }
+          ],
+          "title": "Win Streaks",
+          "variant": ""
+        },
+        {
+          "body": "Seven steals against Milwaukee proves his disruptive elite ceiling. Agree or push back below.",
+          "title": "Daniels is the NBA's best perimeter defender"
+        }
+      ],
+      "slot": "NBA",
+      "source": {
+        "assist_leaders": [],
+        "clean_sheets": [],
+        "extra": null,
+        "leaders": [
+          {
+            "leaders": [
+              {
+                "player": "Donovan Mitchell",
+                "team": "CLE",
+                "value": 42
+              },
+              {
+                "player": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "value": 40
+              },
+              {
+                "player": "Devin Booker",
+                "team": "PHX",
+                "value": 37
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 36
+              },
+              {
+                "player": "Austin Reaves",
+                "team": "LAL",
+                "value": 33
+              }
+            ],
+            "stat": "Points"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Karl-Anthony Towns",
+                "team": "NY",
+                "value": 20
+              },
+              {
+                "player": "Rudy Gobert",
+                "team": "MIN",
+                "value": 16
+              },
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 14
+              },
+              {
+                "player": "Kel'el Ware",
+                "team": "MIL",
+                "value": 13
+              },
+              {
+                "player": "Giannis Antetokounmpo",
+                "team": "MIA",
+                "value": 13
+              }
+            ],
+            "stat": "Rebounds"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Stephon Castle",
+                "team": "SA",
+                "value": 14
+              },
+              {
+                "player": "Jalen Suggs",
+                "team": "ORL",
+                "value": 13
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 11
+              },
+              {
+                "player": "Nickeil Alexander-Walker",
+                "team": "ATL",
+                "value": 9
+              },
+              {
+                "player": "Donovan Mitchell",
+                "team": "CLE",
+                "value": 9
+              }
+            ],
+            "stat": "Assists"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Dyson Daniels",
+                "team": "ATL",
+                "value": 7
+              },
+              {
+                "player": "Jeremiah Fears",
+                "team": "NO",
+                "value": 5
+              },
+              {
+                "player": "Matisse Thybulle",
+                "team": "LAL",
+                "value": 5
+              },
+              {
+                "player": "Stephon Castle",
+                "team": "SA",
+                "value": 3
+              },
+              {
+                "player": "Devin Vassell",
+                "team": "SA",
+                "value": 3
+              }
+            ],
+            "stat": "Steals"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Victor Wembanyama",
+                "team": "SA",
+                "value": 4
+              },
+              {
+                "player": "Rudy Gobert",
+                "team": "MIN",
+                "value": 4
+              },
+              {
+                "player": "Day'Ron Sharpe",
+                "team": "BKN",
+                "value": 4
+              },
+              {
+                "player": "Evan Mobley",
+                "team": "CLE",
+                "value": 3
+              },
+              {
+                "player": "Moussa Diabate",
+                "team": "CHA",
+                "value": 2
+              }
+            ],
+            "stat": "Blocks"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Jalen Green",
+                "team": "NO",
+                "value": 7
+              },
+              {
+                "player": "Jamal Murray",
+                "team": "DEN",
+                "value": 6
+              },
+              {
+                "player": "Karl-Anthony Towns",
+                "team": "NY",
+                "value": 6
+              },
+              {
+                "player": "Austin Reaves",
+                "team": "LAL",
+                "value": 5
+              },
+              {
+                "player": "Giannis Antetokounmpo",
+                "team": "MIA",
+                "value": 5
+              }
+            ],
+            "stat": "Turnovers"
+          },
+          {
+            "leaders": [
+              {
+                "player": "Trey Murphy III",
+                "team": "BKN",
+                "value": 7
+              },
+              {
+                "player": "Nickeil Alexander-Walker",
+                "team": "ATL",
+                "value": 6
+              },
+              {
+                "player": "Jared McCain",
+                "team": "OKC",
+                "value": 6
+              },
+              {
+                "player": "Kel'el Ware",
+                "team": "MIL",
+                "value": 5
+              },
+              {
+                "player": "Luka Doncic",
+                "team": "LAL",
+                "value": 5
+              }
+            ],
+            "stat": "3-Pointers Made"
+          }
+        ],
+        "league": "NBA",
+        "news": [],
+        "scoreboard": [
+          {
+            "date_sydney": "5:00 AM AEDT, Fri 01 Jan",
+            "home_team": "Charlotte Hornets",
+            "home_team_score": 93,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "San Antonio Spurs",
+            "visitor_team_score": 115
+          },
+          {
+            "date_sydney": "7:00 AM AEDT, Fri 01 Jan",
+            "home_team": "Atlanta Hawks",
+            "home_team_score": 128,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Milwaukee Bucks",
+            "visitor_team_score": 111
+          },
+          {
+            "date_sydney": "7:00 AM AEDT, Fri 01 Jan",
+            "home_team": "Cleveland Cavaliers",
+            "home_team_score": 135,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "LA Clippers",
+            "visitor_team_score": 123
+          },
+          {
+            "date_sydney": "7:00 AM AEDT, Fri 01 Jan",
+            "home_team": "Indiana Pacers",
+            "home_team_score": 110,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Orlando Magic",
+            "visitor_team_score": 135
+          },
+          {
+            "date_sydney": "8:00 AM AEDT, Fri 01 Jan",
+            "home_team": "Minnesota Timberwolves",
+            "home_team_score": 114,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Denver Nuggets",
+            "visitor_team_score": 123
+          },
+          {
+            "date_sydney": "10:00 AM AEDT, Fri 01 Jan",
+            "home_team": "Sacramento Kings",
+            "home_team_score": 105,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Brooklyn Nets",
+            "visitor_team_score": 129
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Fri 01 Jan",
+            "home_team": "New Orleans Pelicans",
+            "home_team_score": 111,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Los Angeles Lakers",
+            "visitor_team_score": 116
+          },
+          {
+            "date_sydney": "12:00 PM AEDT, Fri 01 Jan",
+            "home_team": "Oklahoma City Thunder",
+            "home_team_score": 114,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "Miami Heat",
+            "visitor_team_score": 109
+          },
+          {
+            "date_sydney": "1:00 PM AEDT, Fri 01 Jan",
+            "home_team": "Phoenix Suns",
+            "home_team_score": 121,
+            "postseason": false,
+            "status": "final",
+            "visitor_team": "New York Knicks",
+            "visitor_team_score": 102
+          }
+        ],
+        "win_streaks": [
+          {
+            "length": 14,
+            "team": "Boston Celtics"
+          },
+          {
+            "length": 7,
+            "team": "San Antonio Spurs"
+          },
+          {
+            "length": 5,
+            "team": "Oklahoma City Thunder"
+          },
+          {
+            "length": 5,
+            "team": "Dallas Mavericks"
+          },
+          {
+            "length": 3,
+            "team": "Detroit Pistons"
+          }
+        ]
+      },
+      "status": "sent_for_approval"
+    },
+    "NBA_reel": {
+      "alt_text": "NBA overnight recap.",
+      "beats": [
+        "Dyson Daniels records seven steals against Milwaukee",
+        "San Antonio Spurs 115-93 Charlotte Hornets | Milwaukee Bucks 111-128 Atlanta Hawks | LA Clippers 123-135 Cleveland Cavaliers (+6 more)",
+        "Full breakdown in today's carousel post",
+        "Daniels is the NBA's best perimeter defender"
+      ],
+      "caption": "Dyson Daniels tore Milwaukee apart with a massive seven steals.\n\nThe Australian guard set the tone on defence as Atlanta cruised to a 128-111 win over the Bucks. Nickeil Alexander-Walker provided the offensive spark with six triples and nine assists, completely unravelling Milwaukee's perimeter coverage. Across the league, Donovan Mitchell's 42-point explosion paced Cleveland past the Clippers, while Stephon Castle dished 14 assists in San Antonio's win over Charlotte.\n\nDaniels is comfortably the NBA's best perimeter defender right now. Agree or push back below.\n\nFollow along on Spor2u.\n\n#NBA #Hawks #Bucks #spor2u_",
+      "content_type": "overnight_reel",
+      "cover_text": "NBA: overnight in 60",
+      "format": "reel",
+      "has_real_pick": true,
+      "headline": "NBA overnight in 60",
+      "item_id": "2027-01-01-nba-overnight-reel",
+      "league": "NBA",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2027-01-01-nba-overnight-reel",
+        "control_message_id": 495,
+        "cover": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba-overnight-reel/cover.jpg",
+        "cover_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba-overnight-reel/cover.jpg",
+        "message_ids": [
+          494,
+          495
+        ],
+        "video": "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nba-overnight-reel/reel.mp4",
+        "video_path": "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nba-overnight-reel/reel.mp4"
+      },
+      "source": {
+        "digest_caption": "Dyson Daniels tore Milwaukee apart with a massive seven steals.\n\nThe Australian guard set the tone on defence as Atlanta cruised to a 128-111 win over the Bucks. Nickeil Alexander-Walker provided the offensive spark with six triples and nine assists, completely unravelling Milwaukee's perimeter coverage. Across the league, Donovan Mitchell's 42-point explosion paced Cleveland past the Clippers, while Stephon Castle dished 14 assists in San Antonio's win over Charlotte.\n\nDaniels is comfortably the NBA's best perimeter defender right now. Agree or push back below.\n\nFollow along on Spor2u.\n\n#NBA #Hawks #Bucks #spor2u_",
+        "digest_item_id": "2027-01-01-nba",
+        "digest_slides": [
+          {
+            "body": "The Australian guard led Atlanta's defence in a decisive 128-111 victory over the Bucks.",
+            "kind": "stat",
+            "stat": "7",
+            "title": "Dyson Daniels records seven steals against Milwaukee"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "San Antonio Spurs @ Charlotte Hornets",
+                "value": "115-93"
+              },
+              {
+                "label": "Milwaukee Bucks @ Atlanta Hawks",
+                "value": "111-128"
+              },
+              {
+                "label": "LA Clippers @ Cleveland Cavaliers",
+                "value": "123-135"
+              },
+              {
+                "label": "Orlando Magic @ Indiana Pacers",
+                "value": "135-110"
+              },
+              {
+                "label": "Denver Nuggets @ Minnesota Timberwolves",
+                "value": "123-114"
+              },
+              {
+                "label": "Brooklyn Nets @ Sacramento Kings",
+                "value": "129-105"
+              },
+              {
+                "label": "Los Angeles Lakers @ New Orleans Pelicans",
+                "value": "116-111"
+              },
+              {
+                "label": "Miami Heat @ Oklahoma City Thunder",
+                "value": "109-114"
+              }
+            ],
+            "title": "NBA Results (1/2)",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "New York Knicks @ Phoenix Suns",
+                "value": "102-121"
+              }
+            ],
+            "title": "NBA Results (2/2)",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Donovan Mitchell (CLE)",
+                "rank": 1,
+                "value": "42"
+              },
+              {
+                "label": "Shai Gilgeous-Alexander (OKC)",
+                "rank": 2,
+                "value": "40"
+              },
+              {
+                "label": "Devin Booker (PHX)",
+                "rank": 3,
+                "value": "37"
+              },
+              {
+                "label": "Luka Doncic (LAL)",
+                "rank": 4,
+                "value": "36"
+              },
+              {
+                "label": "Austin Reaves (LAL)",
+                "rank": 5,
+                "value": "33"
+              }
+            ],
+            "title": "NBA Points Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Karl-Anthony Towns (NY)",
+                "rank": 1,
+                "value": "20"
+              },
+              {
+                "label": "Rudy Gobert (MIN)",
+                "rank": 2,
+                "value": "16"
+              },
+              {
+                "label": "Victor Wembanyama (SA)",
+                "rank": 3,
+                "value": "14"
+              },
+              {
+                "label": "Kel'el Ware (MIL)",
+                "rank": 4,
+                "value": "13"
+              },
+              {
+                "label": "Giannis Antetokounmpo (MIA)",
+                "rank": 5,
+                "value": "13"
+              }
+            ],
+            "title": "NBA Rebounds Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Stephon Castle (SA)",
+                "rank": 1,
+                "value": "14"
+              },
+              {
+                "label": "Jalen Suggs (ORL)",
+                "rank": 2,
+                "value": "13"
+              },
+              {
+                "label": "Luka Doncic (LAL)",
+                "rank": 3,
+                "value": "11"
+              },
+              {
+                "label": "Nickeil Alexander-Walker (ATL)",
+                "rank": 4,
+                "value": "9"
+              },
+              {
+                "label": "Donovan Mitchell (CLE)",
+                "rank": 5,
+                "value": "9"
+              }
+            ],
+            "title": "NBA Assists Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Dyson Daniels (ATL)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Jeremiah Fears (NO)",
+                "rank": 2,
+                "value": "5"
+              },
+              {
+                "label": "Matisse Thybulle (LAL)",
+                "rank": 3,
+                "value": "5"
+              },
+              {
+                "label": "Stephon Castle (SA)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Devin Vassell (SA)",
+                "rank": 5,
+                "value": "3"
+              }
+            ],
+            "title": "NBA Steals Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Victor Wembanyama (SA)",
+                "rank": 1,
+                "value": "4"
+              },
+              {
+                "label": "Rudy Gobert (MIN)",
+                "rank": 2,
+                "value": "4"
+              },
+              {
+                "label": "Day'Ron Sharpe (BKN)",
+                "rank": 3,
+                "value": "4"
+              },
+              {
+                "label": "Evan Mobley (CLE)",
+                "rank": 4,
+                "value": "3"
+              },
+              {
+                "label": "Moussa Diabate (CHA)",
+                "rank": 5,
+                "value": "2"
+              }
+            ],
+            "title": "NBA Blocks Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Jalen Green (NO)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Jamal Murray (DEN)",
+                "rank": 2,
+                "value": "6"
+              },
+              {
+                "label": "Karl-Anthony Towns (NY)",
+                "rank": 3,
+                "value": "6"
+              },
+              {
+                "label": "Austin Reaves (LAL)",
+                "rank": 4,
+                "value": "5"
+              },
+              {
+                "label": "Giannis Antetokounmpo (MIA)",
+                "rank": 5,
+                "value": "5"
+              }
+            ],
+            "title": "Ball Security Watch",
+            "variant": "warning"
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Trey Murphy III (BKN)",
+                "rank": 1,
+                "value": "7"
+              },
+              {
+                "label": "Nickeil Alexander-Walker (ATL)",
+                "rank": 2,
+                "value": "6"
+              },
+              {
+                "label": "Jared McCain (OKC)",
+                "rank": 3,
+                "value": "6"
+              },
+              {
+                "label": "Kel'el Ware (MIL)",
+                "rank": 4,
+                "value": "5"
+              },
+              {
+                "label": "Luka Doncic (LAL)",
+                "rank": 5,
+                "value": "5"
+              }
+            ],
+            "title": "NBA 3-Pointers Made Leaders",
+            "variant": ""
+          },
+          {
+            "kind": "list",
+            "league": "NBA",
+            "rows": [
+              {
+                "label": "Boston Celtics",
+                "rank": 1,
+                "value": "W14"
+              },
+              {
+                "label": "San Antonio Spurs",
+                "rank": 2,
+                "value": "W7"
+              },
+              {
+                "label": "Oklahoma City Thunder",
+                "rank": 3,
+                "value": "W5"
+              },
+              {
+                "label": "Dallas Mavericks",
+                "rank": 4,
+                "value": "W5"
+              },
+              {
+                "label": "Detroit Pistons",
+                "rank": 5,
+                "value": "W3"
+              }
+            ],
+            "title": "Win Streaks",
+            "variant": ""
+          },
+          {
+            "body": "Seven steals against Milwaukee proves his disruptive elite ceiling. Agree or push back below.",
+            "title": "Daniels is the NBA's best perimeter defender"
+          }
+        ],
+        "digest_source": {
+          "assist_leaders": [],
+          "clean_sheets": [],
+          "extra": null,
+          "leaders": [
+            {
+              "leaders": [
+                {
+                  "player": "Donovan Mitchell",
+                  "team": "CLE",
+                  "value": 42
+                },
+                {
+                  "player": "Shai Gilgeous-Alexander",
+                  "team": "OKC",
+                  "value": 40
+                },
+                {
+                  "player": "Devin Booker",
+                  "team": "PHX",
+                  "value": 37
+                },
+                {
+                  "player": "Luka Doncic",
+                  "team": "LAL",
+                  "value": 36
+                },
+                {
+                  "player": "Austin Reaves",
+                  "team": "LAL",
+                  "value": 33
+                }
+              ],
+              "stat": "Points"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Karl-Anthony Towns",
+                  "team": "NY",
+                  "value": 20
+                },
+                {
+                  "player": "Rudy Gobert",
+                  "team": "MIN",
+                  "value": 16
+                },
+                {
+                  "player": "Victor Wembanyama",
+                  "team": "SA",
+                  "value": 14
+                },
+                {
+                  "player": "Kel'el Ware",
+                  "team": "MIL",
+                  "value": 13
+                },
+                {
+                  "player": "Giannis Antetokounmpo",
+                  "team": "MIA",
+                  "value": 13
+                }
+              ],
+              "stat": "Rebounds"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Stephon Castle",
+                  "team": "SA",
+                  "value": 14
+                },
+                {
+                  "player": "Jalen Suggs",
+                  "team": "ORL",
+                  "value": 13
+                },
+                {
+                  "player": "Luka Doncic",
+                  "team": "LAL",
+                  "value": 11
+                },
+                {
+                  "player": "Nickeil Alexander-Walker",
+                  "team": "ATL",
+                  "value": 9
+                },
+                {
+                  "player": "Donovan Mitchell",
+                  "team": "CLE",
+                  "value": 9
+                }
+              ],
+              "stat": "Assists"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Dyson Daniels",
+                  "team": "ATL",
+                  "value": 7
+                },
+                {
+                  "player": "Jeremiah Fears",
+                  "team": "NO",
+                  "value": 5
+                },
+                {
+                  "player": "Matisse Thybulle",
+                  "team": "LAL",
+                  "value": 5
+                },
+                {
+                  "player": "Stephon Castle",
+                  "team": "SA",
+                  "value": 3
+                },
+                {
+                  "player": "Devin Vassell",
+                  "team": "SA",
+                  "value": 3
+                }
+              ],
+              "stat": "Steals"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Victor Wembanyama",
+                  "team": "SA",
+                  "value": 4
+                },
+                {
+                  "player": "Rudy Gobert",
+                  "team": "MIN",
+                  "value": 4
+                },
+                {
+                  "player": "Day'Ron Sharpe",
+                  "team": "BKN",
+                  "value": 4
+                },
+                {
+                  "player": "Evan Mobley",
+                  "team": "CLE",
+                  "value": 3
+                },
+                {
+                  "player": "Moussa Diabate",
+                  "team": "CHA",
+                  "value": 2
+                }
+              ],
+              "stat": "Blocks"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Jalen Green",
+                  "team": "NO",
+                  "value": 7
+                },
+                {
+                  "player": "Jamal Murray",
+                  "team": "DEN",
+                  "value": 6
+                },
+                {
+                  "player": "Karl-Anthony Towns",
+                  "team": "NY",
+                  "value": 6
+                },
+                {
+                  "player": "Austin Reaves",
+                  "team": "LAL",
+                  "value": 5
+                },
+                {
+                  "player": "Giannis Antetokounmpo",
+                  "team": "MIA",
+                  "value": 5
+                }
+              ],
+              "stat": "Turnovers"
+            },
+            {
+              "leaders": [
+                {
+                  "player": "Trey Murphy III",
+                  "team": "BKN",
+                  "value": 7
+                },
+                {
+                  "player": "Nickeil Alexander-Walker",
+                  "team": "ATL",
+                  "value": 6
+                },
+                {
+                  "player": "Jared McCain",
+                  "team": "OKC",
+                  "value": 6
+                },
+                {
+                  "player": "Kel'el Ware",
+                  "team": "MIL",
+                  "value": 5
+                },
+                {
+                  "player": "Luka Doncic",
+                  "team": "LAL",
+                  "value": 5
+                }
+              ],
+              "stat": "3-Pointers Made"
+            }
+          ],
+          "league": "NBA",
+          "news": [],
+          "scoreboard": [
+            {
+              "date_sydney": "5:00 AM AEDT, Fri 01 Jan",
+              "home_team": "Charlotte Hornets",
+              "home_team_score": 93,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "San Antonio Spurs",
+              "visitor_team_score": 115
+            },
+            {
+              "date_sydney": "7:00 AM AEDT, Fri 01 Jan",
+              "home_team": "Atlanta Hawks",
+              "home_team_score": 128,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Milwaukee Bucks",
+              "visitor_team_score": 111
+            },
+            {
+              "date_sydney": "7:00 AM AEDT, Fri 01 Jan",
+              "home_team": "Cleveland Cavaliers",
+              "home_team_score": 135,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "LA Clippers",
+              "visitor_team_score": 123
+            },
+            {
+              "date_sydney": "7:00 AM AEDT, Fri 01 Jan",
+              "home_team": "Indiana Pacers",
+              "home_team_score": 110,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Orlando Magic",
+              "visitor_team_score": 135
+            },
+            {
+              "date_sydney": "8:00 AM AEDT, Fri 01 Jan",
+              "home_team": "Minnesota Timberwolves",
+              "home_team_score": 114,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Denver Nuggets",
+              "visitor_team_score": 123
+            },
+            {
+              "date_sydney": "10:00 AM AEDT, Fri 01 Jan",
+              "home_team": "Sacramento Kings",
+              "home_team_score": 105,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Brooklyn Nets",
+              "visitor_team_score": 129
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Fri 01 Jan",
+              "home_team": "New Orleans Pelicans",
+              "home_team_score": 111,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Los Angeles Lakers",
+              "visitor_team_score": 116
+            },
+            {
+              "date_sydney": "12:00 PM AEDT, Fri 01 Jan",
+              "home_team": "Oklahoma City Thunder",
+              "home_team_score": 114,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "Miami Heat",
+              "visitor_team_score": 109
+            },
+            {
+              "date_sydney": "1:00 PM AEDT, Fri 01 Jan",
+              "home_team": "Phoenix Suns",
+              "home_team_score": 121,
+              "postseason": false,
+              "status": "final",
+              "visitor_team": "New York Knicks",
+              "visitor_team_score": 102
+            }
+          ],
+          "win_streaks": [
+            {
+              "length": 14,
+              "team": "Boston Celtics"
+            },
+            {
+              "length": 7,
+              "team": "San Antonio Spurs"
+            },
+            {
+              "length": 5,
+              "team": "Oklahoma City Thunder"
+            },
+            {
+              "length": 5,
+              "team": "Dallas Mavericks"
+            },
+            {
+              "length": 3,
+              "team": "Detroit Pistons"
+            }
+          ]
+        },
+        "has_real_pick": true,
+        "league": "NBA"
+      },
+      "status": "sent_for_approval",
+      "story_poll": {
+        "question": "Seven steals against Milwaukee proves his disruptive elite ceiling. Agree or push back below."
       }
     }
   }
