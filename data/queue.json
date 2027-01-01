@@ -5,14 +5,16 @@
     "EPL",
     "EPL_reel",
     "NBA",
-    "NBA_reel"
+    "NBA_reel",
+    "NRL_preseason"
   ],
   "last_attempt": {
     "AFL_preseason": "2027-01-01T21:02:00.415874+11:00",
     "EPL": "2027-01-01T10:31:21.908661+11:00",
     "EPL_reel": "2027-01-01T10:32:35.557282+11:00",
     "NBA": "2027-01-01T19:46:11.380746+11:00",
-    "NBA_reel": "2027-01-01T19:49:35.506956+11:00"
+    "NBA_reel": "2027-01-01T19:49:35.506956+11:00",
+    "NRL_preseason": "2027-01-01T21:31:54.019164+11:00"
   },
   "last_notified": {
     "generate_EPL": "2027-01-01T09:02:06.831753+11:00",
@@ -4148,6 +4150,97 @@
       "story_poll": {
         "question": "Seven steals against Milwaukee proves his disruptive elite ceiling. Agree or push back below."
       }
+    },
+    "NRL_preseason": {
+      "alt_text": "Warriors's 2026 NRL season, and a 2027 prediction prompt.",
+      "caption": "Warriors wrapped up 2026 in 3rd spot on the NRL ladder -- 18-8 (36 pts, +298 differential). Round 1 is 58 days away (28 Feb). Where do you have Warriors finishing in 2027? Lock in your top 8 picks on Spor2u before the season starts.\n\n#nrl #spor2u_",
+      "content_type": "preseason_team_preview",
+      "format": "carousel",
+      "has_real_pick": true,
+      "headline": "NRL pre-season: Warriors",
+      "item_id": "2027-01-01-nrl-preseason-team_preview",
+      "league": "NRL",
+      "media": {
+        "bio_link_url": "https://spor2u.app/?utm_source=instagram&utm_medium=bio&utm_campaign=2027-01-01-nrl-preseason-team_preview",
+        "control_message_id": 507,
+        "message_ids": [
+          504,
+          505,
+          506,
+          507
+        ],
+        "slide_paths": [
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nrl-preseason-team_preview/slide_1.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nrl-preseason-team_preview/slide_2.png",
+          "/home/runner/work/spor2u-media/spor2u-media/docs/media/2027-01-01/2027-01-01-nrl-preseason-team_preview/slide_3.png"
+        ],
+        "slides": [
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nrl-preseason-team_preview/slide_1.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nrl-preseason-team_preview/slide_2.png",
+          "https://raw.githubusercontent.com/spor2u-bs/spor2u-media/main/docs/media/2027-01-01/2027-01-01-nrl-preseason-team_preview/slide_3.png"
+        ]
+      },
+      "post_time": "21:30",
+      "slides": [
+        {
+          "body": "Finished 3rd in 2026 -- 18-8 (36 pts).",
+          "kind": "stat",
+          "stat": "+298",
+          "title": "Warriors"
+        },
+        {
+          "kind": "list",
+          "league": "NRL",
+          "rows": [
+            {
+              "label": "Played",
+              "value": "26"
+            },
+            {
+              "label": "Won",
+              "value": "18"
+            },
+            {
+              "label": "Lost",
+              "value": "8"
+            },
+            {
+              "label": "Drawn",
+              "value": "0"
+            },
+            {
+              "label": "Points",
+              "value": "36"
+            }
+          ],
+          "title": "Warriors -- 2026 season"
+        },
+        {
+          "body": "Lock in your top 8 before Round 1 (28 Feb).",
+          "title": "Where do you have them in 2027?"
+        }
+      ],
+      "slot": "NRL_preseason",
+      "source": {
+        "last_season_row": {
+          "against": 456,
+          "differential": 298,
+          "drawn": 0,
+          "for": 754,
+          "lost": 8,
+          "played": 26,
+          "points": 36,
+          "rank": 3,
+          "team": "Warriors",
+          "won": 18
+        },
+        "last_year": 2026,
+        "league": "NRL",
+        "new_year": 2027,
+        "round1_date": "2027-02-28",
+        "team": "Warriors"
+      },
+      "status": "sent_for_approval"
     }
   }
 }
