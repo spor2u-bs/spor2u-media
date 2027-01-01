@@ -1334,7 +1334,7 @@
         "scoreboard": [],
         "win_streaks": []
       },
-      "status": "sent_for_approval"
+      "status": "approved"
     },
     "EPL_reel": {
       "alt_text": "EPL overnight recap.",
@@ -2650,7 +2650,7 @@
         "has_real_pick": true,
         "league": "EPL"
       },
-      "status": "sent_for_approval",
+      "status": "approved",
       "story_poll": {
         "question": "After fighting back at Craven Cottage, do you back the Gunners to stay in front?"
       }
@@ -3365,7 +3365,7 @@
           }
         ]
       },
-      "status": "sent_for_approval"
+      "status": "approved"
     },
     "NBA_reel": {
       "alt_text": "NBA overnight recap.",
@@ -4053,7 +4053,7 @@
         "has_real_pick": true,
         "league": "NBA"
       },
-      "status": "sent_for_approval",
+      "status": "approved",
       "story_poll": {
         "question": "Seven steals against Milwaukee proves his disruptive elite ceiling. Agree or push back below."
       }

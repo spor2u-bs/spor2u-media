@@ -10,3 +10,7 @@
 {"logged_at": "2027-01-01T05:54:35.751053+11:00", "type": "callback_query", "update_id": 969801804, "data": "approve:2026-12-31-nba", "action": "approve", "item_id": "2026-12-31-nba", "matched": false}
 {"logged_at": "2027-01-01T05:54:36.286409+11:00", "type": "callback_query", "update_id": 969801805, "data": "approve:2026-12-31-epl", "action": "approve", "item_id": "2026-12-31-epl", "matched": false}
 {"logged_at": "2027-01-01T05:54:36.811358+11:00", "type": "callback_query", "update_id": 969801806, "data": "approve:2026-12-31-epl-overnight-reel", "action": "approve", "item_id": "2026-12-31-epl-overnight-reel", "matched": false}
+{"logged_at": "2027-01-01T20:16:05.267115+11:00", "type": "callback_query", "update_id": 969801809, "data": "approve:2027-01-01-epl-overnight-reel", "action": "approve", "item_id": "2027-01-01-epl-overnight-reel", "matched": true}
+{"logged_at": "2027-01-01T20:16:05.772898+11:00", "type": "callback_query", "update_id": 969801810, "data": "approve:2027-01-01-epl", "action": "approve", "item_id": "2027-01-01-epl", "matched": true}
+{"logged_at": "2027-01-01T20:16:06.299743+11:00", "type": "callback_query", "update_id": 969801811, "data": "approve:2027-01-01-nba", "action": "approve", "item_id": "2027-01-01-nba", "matched": true}
+{"logged_at": "2027-01-01T20:16:06.901871+11:00", "type": "callback_query", "update_id": 969801812, "data": "approve:2027-01-01-nba-overnight-reel", "action": "approve", "item_id": "2027-01-01-nba-overnight-reel", "matched": true}
