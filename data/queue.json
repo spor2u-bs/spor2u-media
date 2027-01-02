@@ -3338,7 +3338,7 @@
           }
         ]
       },
-      "status": "sent_for_approval"
+      "status": "approved"
     },
     "NBA_reel": {
       "alt_text": "NBA overnight recap.",
@@ -4001,7 +4001,7 @@
         "has_real_pick": true,
         "league": "NBA"
       },
-      "status": "sent_for_approval",
+      "status": "approved",
       "story_poll": {
         "question": "With 14 straight wins and George firing, can any Eastern rival genuinely challenge the Celtics?"
       }

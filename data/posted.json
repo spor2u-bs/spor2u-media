@@ -278,5 +278,21 @@
     "league": "NBA",
     "posted_at": "2027-01-01T20:18:53.150518+11:00",
     "topic": "NBA overnight in 60"
+  },
+  {
+    "format": "carousel",
+    "ig_media_id": "18123371971818805",
+    "item_id": "2027-01-02-nba",
+    "league": "NBA",
+    "posted_at": "2027-01-02T20:02:15.921303+11:00",
+    "topic": "NBA daily digest"
+  },
+  {
+    "format": "reel",
+    "ig_media_id": "17963398080276339",
+    "item_id": "2027-01-02-nba-overnight-reel",
+    "league": "NBA",
+    "posted_at": "2027-01-02T20:03:20.949258+11:00",
+    "topic": "NBA overnight in 60"
   }
 ]
